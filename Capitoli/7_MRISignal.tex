@@ -1,0 +1,1751 @@
+\chapter{Segnale della risonanza magnetica}\label{blx:MRISignal\therefsection}
+
+\section{Segnale registrato in RMI}\label{segnale-registrato-in-rmi}
+
+Per acquisire una misura del vettore di magnetizzazione, è necessario perturbare lo stato di equilibrio degli spin nucleari nei tessuti del paziente. Tale perturbazione è ottenuta applicando un \textbf{impulso a radiofrequenza} (RF) risonante alla \textbf{frequenza di Larmor} \cite{BrownMRI}, in presenza del campo magnetico principale $B_0$. L'impulso RF inclina, trasferendo energia al sistema, la magnetizzazione dalle sue condizioni di equilibrio, generando una \textbf{componente trasversa} $\vec{M}_{xy}$ che successivamente precessa attorno alla direzione di $B_0$.
+
+Dopo l'eccitazione, la magnetizzazione ritorna progressivamente allo stato di equilibrio tramite due processi distinti: il \textbf{rilassamento longitudinale} ($T_1$), legato allo scambio di energia con l'ambiente circostante (reticolo), e il \textbf{rilassamento trasversale} ($T_2$), dovuto all'interazione tra gli spin. Tuttavia, il segnale osservato immediatamente dopo l'impulso, chiamato \textit{Free Induction Decay} (FID), decade con una costante di tempo più rapida, denominata $T_2^*$. Questa tiene conto non solo del rilassamento naturale $T_2$, ma anche delle \textbf{disomogeneità del campo magnetico statico} $B_0$ che accelerano la perdita di fase tra i singoli spin \cite{BrownMRI, haacke1999mri}.
+
+Durante la precessione e il decadimento della magnetizzazione trasversa, è possibile misurare un segnale elettrico indotto nelle bobine di ricezione.
+
+All'interno del sistema di risonanza magnetica (\autoref{fig:7_MRIScheme}) sono presenti \textbf{bobine a radiofrequenza} (\textit{RF coil}) progettate per trasmettere e/o ricevere il segnale. Nelle configurazioni \textit{whole-body}, come le \textit{birdcage coil}, l'\textbf{alimentazione in quadratura} permette di generare campi RF a \textbf{polarizzazione circolare}, ottimizzando l'efficienza dell'eccitazione e \textbf{migliorando significativamente il rapporto segnale-rumore} (SNR) in fase di ricezione.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_MRIScheme.tex}
+    \end{adjustbox}
+    \caption{Configurazione schematica del sistema di risonanza magnetica}
+    \label{fig:7_MRIScheme}
+\end{figure}
+
+Il magnete è inoltre dotato di bobine di gradiente, responsabili della generazione di variazioni lineari del campo magnetico lungo le tre direzioni spaziali. L'applicazione di un gradiente lungo l'asse $z$ modifica la frequenza di Larmor in modo controllato, consentendo di selezionare un \textbf{piano anatomico} mediante un impulso RF \textbf{selettivo in frequenza}. Il principio di base della selezione di \textit{slice} risiede proprio nella combinazione gradiente–impulso RF.
+
+Il segnale fisico viene rilevato sfruttando la \textbf{legge di Faraday-Neumann-Lenz}: la rotazione della magnetizzazione trasversa induce una \textbf{variazione del flusso magnetico} attraverso le bobine di ricezione, generando una \textbf{forza elettromotrice (f.e.m.)} oscillante. Tale segnale analogico viene infine demodulato e campionato per essere archiviato nello \textbf{spazio $k$}, la matrice dei dati grezzi che, tramite \textbf{Trasformata di Fourier}, permette la ricostruzione dell'immagine finale \cite{BrownMRI}. 
+
+
+\section{Valutazione f.e.m. indotta sulle antenne riceventi}\label{valutazione-f.e.m.-indotta-sulle-antenne-riceventi}
+
+Per la ricostruzione delle immagini RM, è fondamentale modellare come la \textbf{forza elettromotrice (f.e.m.)} indotta nelle bobine di ricezione sia legata alla dinamica del \textbf{vettore di magnetizzazione} $\vec{M}$. Il segnale utile deriva esclusivamente dalla \textbf{componente trasversa} $\vec{M}_{xy}$, la quale precessa attorno al campo principale $B_0$ e decade secondo i tempi di rilassamento caratteristici dei tessuti.
+
+Secondo la \textbf{legge di Faraday–Neumann–Lenz} \cite{halliday2004fisica2, purcell1985elettromagnetismo}, la f.e.m. indotta in una spira è pari alla variazione temporale negativa del \textbf{flusso del campo magnetico} $\vec{B}$ concatenato con la superficie $S$ della bobina stessa: 
+
+\[
+\mathrm{emf} = - \dfrac{d}{dt} \Phi_S(\vec{B}) = - \dfrac{d}{dt} \int_S \vec{B} \cdot d\vec{S}
+\]
+
+Si consideri un elemento di volume $dV'$ contenente spin nucleari. La magnetizzazione macroscopica $\vec{M}$ in tale volume genera un campo magnetico infinitesimo che si concatena con la bobina di ricezione. Durante la precessione, la \textbf{variazione del flusso magnetico} prodotta dalla rotazione della sola \textbf{magnetizzazione trasversa} induce nella bobina una f.e.m. misurabile, come schematizzato in \autoref{fig:7_DistVolCoil}.
+
+È proprio questa variazione temporale a generare il segnale oscillante (FID o Echo), la cui \textbf{frequenza di portante} corrisponde alla \textbf{frequenza di Larmor}. Mentre la frequenza dipende dall'intensità del campo magnetico locale, i processi di \textbf{rilassamento} ($T_1, T_2, T_2^*$) determinano l'ampiezza iniziale del segnale e il suo profilo di \textbf{decadimento temporale} (inviluppo). Il segnale finale registrato sarà dunque il risultato dell'integrazione dei contributi di f.e.m. provenienti da tutto il volume di interesse eccitato. 
+
+\subsection{Potenziale vettore e correnti vincolate}\label{subsec:potenziale-correnti}
+
+ 
+Il campo magnetico $\vec{B}$ prodotto dalla materia magnetizzata è espresso in funzione del \textbf{potenziale vettore} $\vec{A}$ tramite la relazione \cite{feynman1964vol2}: 
+
+\[
+\vec{B} = \vec{\nabla} \times \vec{A}
+\]
+ 
+La f.e.m. indotta in una bobina di ricezione è dunque legata alla variazione temporale del flusso del rotore di $\vec{A}$ concatenato con la superficie $S$ della spira:
+
+\[
+\mathrm{emf} = - \dfrac{d}{dt} \int_S \vec{B} \cdot d\vec{S} = - \dfrac{d}{dt} \int_S \vec{\nabla} \times \vec{A} \cdot d\vec{S}
+\]
+
+Per determinare il campo generato dalla magnetizzazione dei tessuti, si introduce il concetto di \textbf{correnti vincolate} (o correnti di legame). Una distribuzione di magnetizzazione $\vec{M}\!\left(\vec{r}'\right)$ in un volume sorgente $V'$ dà origine a una \textbf{densità di corrente vincolata di volume}:
+
+\[
+\vec{J}_{\mathrm{vinc}}\!\left(\vec{r}', t\right) = \vec{\nabla}' \times \vec{M}\!\left(\vec{r}', t\right)
+\]
+
+che rappresenta una sorgente magnetostatica equivalente, dove la notazione $(\vec{\nabla}' \times)$ indica che il rotore è valutato rispetto alla coordinata $\vec{r}'$.
+
+Il potenziale vettore risultante nel punto di osservazione $\vec{r}$ è dato dall'integrale di sovrapposizione: 
+
+\[
+\vec{A}\!\left(\vec{r}, t\right) =\dfrac{\mu_0}{4\pi}\int_{V'}\dfrac{\vec{J}_{\mathrm{vinc}}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert}\, dV'
+\]
+
+In questa espressione, $\vec{r}'$ individua un elemento di volume all'interno della regione magnetizzata, mentre $ \lVert \vec{r} - \vec{r}' \rVert $ è la distanza tra la sorgente e il punto di osservazione. Tale distanza determina il contributo elementare al potenziale vettore generato dal volumetto (\autoref{fig:7_DistVolCoil}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/7_MRISignal/7_DistVolCoil.tex}
+ \end{adjustbox}
+ \caption{Distanze tra volumetto elementare e antenna}
+ \label{fig:7_DistVolCoil}
+\end{figure}
+
+La corrente vincolata $\vec{J}_{\mathrm{vinc}}$ è quindi la sorgente del campo infinitesimo $d\vec{B}$ che contribuisce al flusso concatenato con la bobina. È fondamentale osservare che, poiché $\vec{M}$ precessa alla \textbf{frequenza di Larmor}, anche le correnti vincolate equivalenti $\vec{J}_{\mathrm{vinc}}$ diventano funzioni del tempo. Questa dinamica temporale si riflette sul potenziale vettore $\vec{A}\!\left(\vec{r}, t\right)$, la cui variazione determina il flusso variabile necessario per indurre la \textbf{f.e.m. di risonanza} nel circuito ricevente.
+
+\subsection{Teorema di Stokes e passaggio alla circuitazione}\label{subsec:stokes-circuitazione}
+
+L'espressione della f.e.m. indotta può essere rielaborata applicando il \textbf{teorema di Stokes} \cite{halliday2004fisica2}. Questo permette di trasformare il flusso del rotore del potenziale vettore $\vec{A}$ attraverso la superficie $S$ nella \textbf{circuitazione} di $\vec{A}$ lungo il contorno chiuso $\partial S$ (il conduttore della bobina) \cite{feynman1964vol2, landau1975campi}:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \dfrac{d}{dt}\int_{S} \left(\vec{\nabla} \times \vec{A}\right) \cdot d\vec{S} = - \dfrac{d}{dt}\oint_{\partial S} \vec{A} \cdot d\vec{l}
+\]
+
+Sostituendo l'espressione del potenziale vettore $\vec{A}$ generato dalla distribuzione di magnetizzazione $\vec{M}$, si ottiene:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \dfrac{d}{dt}\oint_{\partial S}{\vec{A} \cdot d\vec{l}} =  - \dfrac{d}{dt}\oint_{\partial S}\left[\dfrac{\mu_0}{4\pi}\int_{V'}\dfrac{\vec{J}_{\mathrm{vinc}}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert}\, dV'\right]\cdot d\vec{l}
+\]
+
+Considerando che la densità di corrente vincolata è definita come $\vec{J}_{\mathrm{vinc}}\!\left(\vec{r}', t\right) = \vec{\nabla}' \times \vec{M}\!\left(\vec{r}', t\right)$, l'espressione della f.e.m. indotta assume la forma integrale completa: 
+
+\[
+\mathrm{emf}\!\left(t\right) = - \dfrac{\mu_{0}}{4\pi}\dfrac{d}{dt}\oint_{\partial S}\left[\int_{V'}\dfrac{\vec{\nabla}' \times \vec{M}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert}\, dV'\right]\cdot d\vec{l}
+\]
+
+Questa formulazione mette in evidenza che la variazione temporale della magnetizzazione trasversa, tramite le correnti vincolate equivalenti, modula la circuitazione del potenziale vettore e genera così la f.e.m. misurata dalla bobina di ricezione.
+
+\subsection{Identità vettoriali e riformulazione dell'emf}\label{subsec:identita-vettoriali}
+
+Per semplificare l'espressione integrale della f.e.m. e isolare i contributi della magnetizzazione, si applica la seguente \textbf{identità vettoriale}: 
+
+\[ 
+\vec{\nabla} \times (f\vec{a}) = f(\vec{\nabla} \times \vec{a}) + (\vec{\nabla} f) \times \vec{a} \Leftrightarrow f(\vec{\nabla} \times \vec{a}) = \vec{\nabla} \times (f\vec{a}) - (\vec{\nabla} f) \times \vec{a} 
+\]
+ 
+dove $f$ è un campo scalare e $\vec{a}$ un campo vettoriale. Nel contesto del segnale RM, si identifica $f(\vec{r}') = 1/\lVert \vec{r} - \vec{r}' \rVert$ e $\vec{a}(\vec{r}') = \vec{M}(\vec{r}')$. Applicando l'operatore rotore rispetto alle coordinate della sorgente ($\vec{\nabla}'$), si ottiene: 
+
+\[
+\dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \left( \vec{\nabla}' \times \vec{M}\!\left(\vec{r}', t\right) \right) = \vec{\nabla}' \times \left[\dfrac{\vec{M}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert} \right] - \left[ \vec{\nabla}'\!\left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right)\right] \times \vec{M}\!\left(\vec{r}', t\right)
+\]
+
+Sostituendo tale identità nell'equazione della f.e.m. precedentemente derivata, l'integrale si scinde in due termini distinti: 
+ 
+\[
+\begin{aligned}
+\mathrm{emf}\!\left(t\right) &= - \dfrac{\mu_0}{4\pi}\dfrac{d}{dt}\oint_{\partial S}\left[\int_{V'}\left\{\vec{\nabla}' \times \left(\dfrac{\vec{M}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert}\right)-\left[\vec{\nabla}'\!\left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right)\right]\times\vec{M}\!\left(\vec{r}', t\right)\right\}\,dV'\right] \cdot d\vec{l} =\\[0.6em]
+&= - \dfrac{\mu_0}{4\pi} \dfrac{d}{dt}\oint_{\partial S}\left[\int_{V'}\vec{\nabla}' \times \left(\dfrac{\vec{M}\!\left(\vec{r}', t\right)}{\lVert \vec{r} - \vec{r}' \rVert}\right)dV'-\int_{V'}\left[\vec{\nabla}'\!\left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right)\right]\times\vec{M}\!\left(\vec{r}', t\right)\, dV'\right]\cdot d\vec{l}
+\end{aligned}
+\]
+
+Questa riformulazione è cruciale: il primo integrale interno (il \textbf{termine a rotore}) può essere trasformato, tramite il teorema della divergenza per il rotore, in un integrale di superficie che si annulla se la magnetizzazione è confinata all'interno del volume $V'$. Il secondo termine (il \textbf{termine a gradiente}) esprime invece il contributo diretto della magnetizzazione precessante alla variazione del potenziale vettore lungo il conduttore della bobina.  
+ 
+Tale passaggio prepara il terreno per l'applicazione del \textbf{teorema di reciprocità}, semplificando drasticamente il calcolo del segnale ricevuto.
+
+\subsection{Dall'integrale di volume all'integrale superficiale}\label{subsec:integrale-superficiale}
+
+Si consideri il primo termine dell'integrale della f.e.m.:
+
+
+\[ 
+\int_{V'} \vec{\nabla}' \times \left[ \dfrac{\vec{M}\!\left(\vec{r}', t\right)}{\lVert\vec{r} - \vec{r}' \rVert} \right] dV' 
+\] 
+
+
+Sfruttando il \textbf{teorema del rotore} (estensione del teorema della divergenza), l'integrale di volume può essere convertito in un integrale di superficie sulla frontiera $\partial V'$ che delimita la regione magnetizzata: 
+
+\[ 
+\int_{V'} \vec{\nabla}' \times \left[ \dfrac{\vec{M}(\vec{r}', t)}{\lVert\vec{r} - \vec{r}' \rVert} \right] dV' = \oint_{\partial V'} \hat{n} \times \left[ \dfrac{\vec{M}(\vec{r}', t)}{\lVert\vec{r} - \vec{r}' \rVert} \right] dS' 
+\]
+
+dove $\hat{n}$ è il versore normale uscente dalla superficie.Questa relazione è valida per qualunque volume $V'$ che racchiuda le sorgenti dipolari generate dalla magnetizzazione. Se si considera un volume di integrazione $V$ leggermente più ampio del volume fisico occupato dal paziente (\autoref{fig:7_NewVolBigger}), in modo che sulla sua frontiera $\partial V$ la magnetizzazione risulti nulla ($\vec{M} = \vec{0}$), allora l’integrale di superficie si annulla identicamente.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/7_MRISignal/7_NewVolBigger.tex}
+ \end{adjustbox}
+ \caption{Volume $V$ su cui calcolare l'integrale, leggermente più grande di $V'$ contenente gli spin}
+ \label{fig:7_NewVolBigger}
+\end{figure}
+
+Di conseguenza, nell'espressione della f.e.m. sopravvive solo il termine legato al gradiente, permettendo di riscrivere l'equazione come: 
+
+\[ 
+\mathrm{emf}\!\left(t\right) = \dfrac{\mu_0}{4\pi} \dfrac{d}{dt} \oint_{\partial S} \left\{ \int_{V'} \left[ \vec{\nabla}' \left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right) \right] \times \vec{M}\!\left(\vec{r}', t\right) \, dV' \right\} \cdot d\vec{l} 
+\]
+
+Sfruttando la linearità degli operatori, è possibile invertire l'ordine di integrazione tra la linea della bobina ($\partial S$, indicata con $l$) e il volume sorgente ($V'$):
+
+\[
+\mathrm{emf}\!\left(t\right) = \dfrac{\mu_{0}}{4\pi}\dfrac{d}{dt}\int_{V'}\!\left\{ \oint_{\partial S}\!\left[ \vec{\nabla}'\!\left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right) \times \vec{M}\!\left( \vec{r}', t\right) \right] \cdot d\vec{l} \right\} dV'
+\]
+
+Questa forma mette in luce come il segnale totale sia la somma dei contributi infinitesimi di ogni elemento di volume $dV'$, pesati dalla geometria della bobina ricevente.  
+
+\subsubsection{Prodotto misto e identità utili}\label{subsubsec:prodotto-misto}
+
+Il termine integrando della f.e.m. presenta un prodotto misto del tipo $\left[ \vec{\nabla}' f \times \vec{M}\!\left(\vec{r}', t\right) \right] \cdot d\vec{l}$, dove $f(\vec{r}') = 1 / \lVert \vec{r} - \vec{r}' \rVert$. Per semplificare tale espressione, si utilizza l'identità ciclica del \textbf{prodotto misto}:
+
+\[
+\vec{\nabla}' f \times \vec{M} \cdot d\vec{l} = \vec{M} \times d\vec{l} \cdot \vec{\nabla}' f = d\vec{l} \times \vec{\nabla}' f \cdot \vec{M}
+\]
+
+Da tali identità segue immediatamente:
+
+\[
+\vec{\nabla}' f \times \vec{M}\cdot d\vec{l} =  \vec{M} \cdot \left(  d\vec{l} \times \vec{\nabla}' f \right)
+\]
+
+poiché il prodotto vettoriale è anticommutativo, si scrive:
+
+\[
+\vec{\nabla}' f \times \vec{M} \cdot d\vec{l} = - \vec{M}\cdot \left( \vec{\nabla}' f \times d\vec{l} \right)
+\]
+
+Si consideri ora l'identità vettoriale per il rotore di un prodotto tra scalare e vettore: $\vec{\nabla} \times (f\vec{a}) = \vec{\nabla} f \times \vec{a} + f (\vec{\nabla} \times \vec{a})$. Ponendo $\vec{a} = d\vec{l}$, si ricava: 
+
+\[ 
+\vec{\nabla}' f \times d\vec{l} = \vec{\nabla}' \times (f \, d\vec{l}) - f (\vec{\nabla}' \times d\vec{l}) 
+\]
+
+Poiché l'elemento differenziale $d\vec{l}$ è definito lungo il contorno della spira (variabile di osservazione $\vec{r}$) e non dipende dalla coordinata sorgente $\vec{r}'$, il suo rotore rispetto a $\vec{r}'$ è nullo ($\vec{\nabla}' \times d\vec{l} = \vec{0}$). Pertanto, sostituendo la definizione di $f\!\left(\vec{r}'\right) = 1 / \lVert \vec{r} - \vec{r}' \rVert$:
+
+\[ 
+\vec{\nabla}' \left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \right) \times d\vec{l} = \vec{\nabla}' \times \left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} d\vec{l} \right)  
+\] 
+
+L'espressione della f.e.m. può quindi essere riscritta come: 
+
+\[
+\begin{aligned}
+    \mathrm{emf}\!\left(t\right) &= \dfrac{\mu_{0}}{4\pi}\dfrac{d}{dt}\int_{V'}\left\{ \oint_{\partial S}\left[ \vec{\nabla}'\!\left( \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert}\right) \times \vec{M}\!\left(\vec{r}', t\right) \right] \cdot d\vec{l} \right\}\, dV' = \\[0.6em]
+    &= \dfrac{\mu_0}{4\pi} \dfrac{d}{dt} \int_{V'}\left\{\oint_{\partial S}\left[-\vec{M}\!\left(\vec{r}', t\right)\cdot\vec{\nabla}' \times\left(\dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert}\, d\vec{l}\right)\right]\right\}dV'
+\end{aligned}
+\]
+
+Grazie alla linearità dell'operatore rotore e dell'integrale, e poiché la magnetizzazione $\vec{M}\!\left(\vec{r}', t\right)$ non dipende dalla variabile di linea della bobina, è possibile portare il termine di magnetizzazione e l'operatore differenziale fuori dalla circuitazione:
+ 
+\[ 
+\mathrm{emf}\!\left(t\right) = - \dfrac{\mu_0}{4\pi} \dfrac{d}{dt} \int_{V'} \vec{M}\!\left(\vec{r}', t\right) \cdot \left[ \vec{\nabla}' \times \oint_{l} \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} d\vec{l} \right] dV' 
+\]
+
+Questa formulazione è di fondamentale importanza: il termine tra parentesi quadre rappresenta, a meno di costanti, il \textbf{potenziale vettore generato dalla bobina} nella posizione dello spin. Come si vedrà, questo termine è direttamente proporzionale al campo magnetico che la bobina produrrebbe se fosse percorsa da una corrente unitaria, gettando le basi per l'applicazione del \textbf{principio di reciprocità}. 
+
+\subsection{Circuitazione e campo ricevente}\label{subsec:campo-ricevente}
+
+Nell'espressione integrale della f.e.m. precedentemente ricavata compare il termine: 
+ 
+\[ 
+\vec{A}_{\mathrm{unit}}\!(\vec{r}') = \dfrac{\mu_{0}}{4\pi} \oint_{l} \dfrac{1}{\lVert \vec{r} - \vec{r}' \rVert} \, d\vec{l} 
+\] 
+
+Dalla magnetostatica è noto che il \textbf{potenziale vettore} $\vec{A}$ generato nel punto $\vec{r}'$ da una bobina percorsa da una corrente filiforme $I$ è dato da: 
+ 
+\[ 
+\vec{A}(\vec{r}') = \dfrac{\mu_{0}}{4\pi} \oint_{\partial S} \dfrac{I}{\lVert \vec{r} - \vec{r}' \rVert} \, d\vec{l} 
+\] 
+
+Si evince pertanto che l'integrale di linea nella f.e.m. corrisponde esattamente al potenziale vettore che la spira produrrebbe nel punto $\vec{r}'$ se fosse percorsa da una \textbf{corrente unitaria} ($I = \SI{1}{\ampere}$). Sostituendo questa interpretazione nell'equazione del segnale, si ottiene:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \dfrac{d}{dt}\int_{V'} \vec{M}\!\left(\vec{r}', t\right) \cdot \left[ \vec{\nabla}' \times \vec{A}_{\mathrm{unit}}\!\left(\vec{r}'\right) \right] dV'
+\]
+
+Definendo il campo magnetico \textbf{ricevente} (o campo di sensibilità) come il rotore del potenziale vettore unitario, $\vec{B}_{\mathrm{ric}}\!\left(\vec{r}'\right) = \vec{\nabla}' \times \vec{A}_{\mathrm{unit}}\!\left(\vec{r}'\right)$, l'espressione della f.e.m. assume la forma compatta nota come \textbf{principio di reciprocità}:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \dfrac{d}{dt} \int_{V'} \vec{M}\!\left(\vec{r}', t\right) \cdot \vec{B}_{\mathrm{ric}}(\vec{r}') \, dV'
+\]
+
+In questa formulazione, $\vec{B}_{\mathrm{ric}}$ rappresenta il campo magnetico che la bobina genererebbe nel volume $V'$ se agisse come trasmettitore con corrente unitaria. Grazie alla reciprocità elettromagnetica, tale campo descrive l'efficienza con cui la bobina pesa il contributo della magnetizzazione locale durante la fase di ricezione.
+
+Assumendo che la geometria del sistema sia stazionaria, è possibile portare l'operatore di derivazione all'interno dell'integrale, applicandolo esclusivamente alla magnetizzazione:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \int_{V'} \dfrac{\partial }{\partial t} \vec{M}\!\left(\vec{r}', t\right)\cdot \vec{B}_{\mathrm{ric}}\!\left(\vec{r}'\right) \, dV'
+\]
+
+Poiché $\vec{B}_{\mathrm{ric}}$ è una proprietà deterministica legata alla progettazione dell'antenna, questa equazione stabilisce il legame diretto tra la dinamica degli spin nucleari (l'incognita dell'esame RM) e la tensione misurabile ai capi della bobina.
+
+\subsection{Dominanza delle componenti trasverse}\label{subsec:dominanza-trasversa}
+
+Durante un esperimento RM, l'impulso a radiofrequenza inclina il vettore di magnetizzazione macroscopica rispetto alla direzione del campo statico principale $B_0$. Nel successivo ritorno all'equilibrio, la \textbf{variazione temporale della magnetizzazione} induce una f.e.m. nella bobina ricevente, con un'ampiezza proporzionale alla rapidità di tale variazione.
+
+Sviluppando esplicitamente il prodotto scalare all'interno dell'integrale della f.e.m., si ottiene:
+
+\[
+\mathrm{emf}\!\left(t\right) = - \int_{V'} \left( \dfrac{\partial M_x}{\partial t} B_{\mathrm{ric},x} + \dfrac{\partial M_y}{\partial t} B_{\mathrm{ric},y} + \dfrac{\partial M_z}{\partial t} B_{\mathrm{ric},z} \right) dV'
+\]
+
+Le componenti trasverse $M_x$ e $M_y$ precessano attorno all'asse $z$ alla \textbf{frequenza di Larmor} $\omega_0$ e decadono con costante di tempo $T_2^*$. Nel sistema di riferimento del laboratorio, la loro dinamica è descritta dalla magnetizzazione complessa $M_{\perp} = M_x + jM_y$:
+
+\[
+M_{\perp}\!\left(t\right) \propto M_0  \exp\!\left(-\dfrac{t}{T_2^*}\right) \exp\!\left(j\omega_0 t\right)
+\]
+
+Le derivate temporali di queste componenti presentano un termine proporzionale a $\omega_0$:
+
+\[
+\left| \dfrac{\partial M_{\perp}}{\partial t} \right| \propto \omega_0 M_{0} \exp\left( - \dfrac{t}{T_2^*} \right)
+\]
+
+Al contrario, la componente longitudinale $M_z$ evolve lentamente secondo il \textbf{rilassamento spin-reticolo} con costante di tempo $T_1$:
+
+\[
+M_z\!\left(t\right) = M_0 \left( 1 - \exp\!\left( - \dfrac{t}{T_1} \right) \right)
+\]
+
+Di conseguenza, la sua derivata temporale è:
+
+\[
+\dfrac{\partial M_z}{\partial t} = \dfrac{M_0}{T_1} \exp\left( - \dfrac{t}{T_1} \right)
+\]
+
+Per un campo magnetico di $\SI{1.5}{\tesla}$, la frequenza di Larmor del protone è $f_0 = \SI{64}{\mega\hertz}$ ($\omega_0 = \SI{4e8}{\radian/\second}$), mentre nei tessuti biologici $T_1$ è dell'ordine del secondo. Risulta evidente che:
+
+\[
+\omega_{0} \gg \dfrac{1}{T_{1}}
+\]
+
+Poiché la frequenza di precessione è circa 8-9 ordini di grandezza superiore alla rapidità del rilassamento longitudinale, il contributo di $\partial M_z / \partial t$ alla f.e.m. è totalmente trascurabile. L'espressione del segnale si riduce quindi alla sola \textbf{componente trasversa}:
+
+\[
+\mathrm{emf}\!\left(t\right) \propto \dfrac{\partial M_x}{\partial t} B_{\mathrm{ric},x} + \dfrac{\partial M_y}{\partial t} B_{\mathrm{ric},y}
+\]
+
+Questa conclusione semplifica drasticamente la modellazione del segnale: la f.e.m. registrata (FID o \textit{echo}) è una diretta manifestazione della \textbf{precessione trasversa}, la cui oscillazione coerente alla frequenza di Larmor costituisce la portante del segnale RM che verrà successivamente demodulato e campionato per la ricostruzione dell'immagine.
+
+\subsection{Rappresentazione nel piano trasverso}\label{subsec:fasore}
+
+In conclusione, il segnale ricevuto dall'antenna e indotto dalle variazioni della magnetizzazione macroscopica all'interno del volume $V'$ è proporzionale a \cite{BrownMRI}:
+
+\[
+\mathrm{emf}\!\left(t\right) \propto \int_{V'} \left( \dfrac{\partial M_x}{\partial t} B_{\mathrm{ric},x} + \dfrac{\partial M_y}{\partial t} B_{\mathrm{ric},y} \right) dV'
+\]
+
+dove $\vec{B}_{\mathrm{ric}}\!\left(\vec{r}'\right)$ è il campo di sensibilità della bobina (genererebbe nel punto $\vec{r}'$ se percorsa da una corrente unitaria),  determinato unicamente dalla sua geometria (\autoref{fig:7_RicField}). Il volume $V'$ deve essere sufficientemente grande da produrre un segnale rilevabile (SNR adeguato), ma contenuto entro i limiti della risoluzione spaziale del sistema.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/7_MRISignal/7_RicField.tex}
+ \end{adjustbox}
+ \caption{Rappresentazione del vettore di magnetizzazione e del campo ricevuto}
+ \label{fig:7_RicField}
+\end{figure}
+
+ 
+L'evoluzione temporale della magnetizzazione nel piano trasverso può essere descritta efficacemente tramite il \textbf{fasore complesso} $M_+$, che unifica le componenti reali $M_x$ e $M_y$:
+
+\[
+M_+\!\left(\vec{r}, t\right) = M_x\!\left(\vec{r}, t\right) + j M_y\!\left(\vec{r}, t\right)
+\]
+
+Da questa definizione seguono immediatamente:
+
+\[
+M_x\!\left(\vec{r}, t\right) = \Re\{M_+\!\left(\vec{r}, t\right)\}, \quad M_y\!\left(\vec{r}, t\right) = \Im\{M_+\!\left(\vec{r}, t\right)\}
+\]
+
+In regime di \textbf{Free Induction Decay (FID)}, il fasore trasverso evolve secondo la dinamica di precessione e decadimento: 
+
+\[
+M_{+}\!\left(\vec{r}, t\right) = M_{+}\!\left(\vec{r}, 0\right) \exp\!\left(-j\omega_0 t\right)\exp\!\left(-\dfrac{t}{T_2}\right)
+\]
+
+Esplicitando l'ampiezza e la fase iniziali, l'equazione assume la forma:
+
+\[
+M_{+}\!\left(\vec{r}, t\right) = \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert \exp\!\left(j\phi_0\!\left(\vec{r}\right)\right) \exp\!\left(-j\omega_0 t\right) \exp\!\left(-\dfrac{t}{T_2}\right)
+\]
+
+dove i parametri fondamentali sono: 
+ 
+\begin{itemize}[noitemsep]
+\item $\lvert M_{+}\!\left(\vec{r}, 0\right) \rvert$: ampiezza iniziale della magnetizzazione trasversa dopo l'impulso RF; 
+\item $\phi_0\!\left(\vec{r}\right)$: fase iniziale determinata dal processo di eccitazione e dalla geometria della bobina; 
+\item $\omega_0\!\left(\vec{r}\right) = \gamma B\!\left(\vec{r}\right)$: frequenza di Larmor locale, che include eventuali contributi dei gradienti di campo; 
+\item $T_2^*\!\left(\vec{r}\right)$: costante di rilassamento trasversale effettiva, che domina il decadimento del segnale registrato. 
+\end{itemize}
+ 
+Questa rappresentazione cattura l'intera informazione oscillatoria e l'attenuazione del segnale. La f.e.m. finale misurata sarà dunque proporzionale alla parte reale del prodotto tra questo fasore e il campo di sensibilità della bobina, opportunamente integrato su tutto il volume eccitato.
+
+\subsection{Dal fasore al segnale misurato}\label{subsec:segnale-derivato}
+
+Dalla definizione di fasore trasverso, $M_{+}(\vec{r},t) = M_x(\vec{r},t) + j M_y(\vec{r},t)$, si ricavano le componenti reali nel sistema di riferimento del laboratorio. Per la parte reale:
+
+\[
+\Re\!\left\{ M_{+}\!\left(\vec{r}, t\right) \right\} = \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert\exp\!\left( - \dfrac{t}{T_{2}^*\!\left(\vec{r}\right)} \right)\cos\!\left( \omega_{0}\!\left(\vec{r}\right)t - \phi_{0}\!\left(\vec{r}\right) \right)
+\]
+
+Per la parte immaginaria:
+
+\[
+\Im\!\left\{ M_{+}\!\left(\vec{r}, t\right) \right\} = - \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert \exp\!\left( - \dfrac{t}{T_{2}^*\!\left(\vec{r}\right)} \right) \sin\!\left( \omega_{0}\!\left(\vec{r}\right)t - \phi_{0}\!\left(\vec{r}\right) \right)
+\]
+
+Le componenti reali nel sistema di riferimento del laboratorio sono, dunque: 
+ 
+\[ 
+\begin{cases} 
+M_x\!\left(\vec{r}, t\right) = \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \cos\left( \omega_0\!\left(\vec{r}\right)t - \phi_0\!\left(\vec{r}\right) \right) \\ 
+M_y\!\left(\vec{r}, t\right) = - \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \sin\left( \omega_0\!\left(\vec{r}\right)t - \phi_0\!\left(\vec{r}\right) \right) 
+\end{cases} 
+\] 
+
+Integrando sul volume considerando esplicitamente la dispersione di fase spaziale $\omega_0\!\left(\vec{r}\right)$, il decadimento intrinseco di ogni singolo isocromato nel punto $\vec{r}$ è dettato da $T_2$, non da $T_2^*$. Il tempo $T_2^*$ è un parametro macroscopico che emerge proprio integrando isocromati con frequenze di Larmor diverse. Inserire $T_2^*$ in un integrale che contiene già la dipendenza della posizione della frequenza di Larmor significa considerare doppiamente l'effetto di sfasamento dovuto alle disomogeneità del campo. Per questo motivo, in questa fase di sviluppo, è più corretto mantenere $T_2$ come costante di rilassamento intrinseco di ogni isocromato, riservando l'introduzione di $T_2^*$ alla fase finale di modellazione del segnale integrato.
+
+La magnetizzazione trasversa può quindi essere espressa come:
+
+\[
+\vec{M}_{\perp}\!\left(\vec{r},t\right) = \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert\exp\!\left( - \dfrac{t}{T_{2}\!\left(\vec{r}\right)} \right)\left( \cos\!\left( \omega_{0}\!\left(\vec{r}\right)t - \phi_{0}\!\left(\vec{r}\right) \right) \hat{\imath}_x -  \sin\!\left( \omega_{0}\!\left(\vec{r}\right)t - \phi_{0}\!\left(\vec{r}\right) \right) \hat{\imath}_y \right)
+\]
+
+Il prodotto scalare con il campo di sensibilità della bobina $\vec{B}_{\mathrm{ric}}$ (stazionario) risulta:
+
+\[ 
+\vec{M}_{\perp} \cdot \vec{B}_{\mathrm{ric}} = \lvert M_{+}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \left( B_{\mathrm{ric},x} \cos\left(\omega_0 t - \phi_0\right) - B_{\mathrm{ric},y} \sin\left(\omega_0 t - \phi_0\right) \right)
+\]
+
+Poiché il dominio $V'$ è fisso nel tempo, è possibile portare la derivata dentro l'integrale:
+
+\[
+\mathrm{emf}\!\left(t\right) \propto \int_{V'} {\dfrac{\partial}{\partial t}\left(\lvert M_{\perp}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \left( B_{\mathrm{ric},x} \cos\left(\omega_0 t - \phi_0\right) - B_{\mathrm{ric},y} \sin\left(\omega_0 t - \phi_0\right) \right)\right)}\, dV'
+\]
+
+La f.e.m. indotta è proporzionale alla derivata temporale di tale quantità integrata sul volume $V'$. Applicando la regola del prodotto $\left(fg\right)' = f'g + fg'$ e considerando che $\omega_0 \gg 1/T_2$, il termine $fg'$ (derivata del termine oscillante) domina nettamente sul termine $f'g$ (derivata dell'inviluppo). Svolgendo i calcoli per l'elemento infinitesimo: 
+ 
+\[ 
+\begin{aligned} 
+\dfrac{\partial}{\partial t} (\vec{M}_{\perp} \cdot \vec{B}_{\mathrm{ric}}) \simeq  \lvert M_{\perp}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \left( -\omega_0 B_{\mathrm{ric},x} \sin\left(\omega_0 t - \phi_0\right) - \omega_0 B_{\mathrm{ric},y} \cos\left(\omega_0 t - \phi_0\right) \right) 
+\end{aligned} 
+\] 
+ 
+Raccogliendo $-\omega_0$ e integrando su tutto il volume sorgente, l'espressione finale della f.e.m. assume la forma: 
+
+\[
+\begin{aligned}
+\mathrm{emf}\!\left(t\right) \simeq &- \int_{V'} \omega_0\!\left(\vec{r}\right) \lvert M_{\perp}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \big( B_{\mathrm{ric},x}\!\left(\vec{r}\right) \sin\left(\omega_0 t - \phi_0\right) + \\
+&+ B_{\mathrm{ric},y}\!\left(\vec{r}\right) \cos\left(\omega_0 t - \phi_0\right) \big) dV'
+\end{aligned}
+\] 
+ 
+Questa formulazione evidenzia come il segnale registrato sia una sovrapposizione di contributi oscillanti provenienti da tutto il volume, dove la \textbf{frequenza} porta l'informazione sulla posizione (se in presenza di gradienti) e l'\textbf{ampiezza} riflette le proprietà dei tessuti ($\rho, T_1, T_2$) e la sensibilità dell'antenna. 
+ 
+\subsection{Approssimazione ad alta frequenza}\label{subsec:alta-frequenza}
+
+L'espressione della f.e.m. può essere semplificata considerando gli ordini di grandezza in gioco. Poiché la frequenza di Larmor è diversi ordini di grandezza superiore all'inverso del tempo di rilassamento trasversale: 
+
+\[
+\omega_0\!\left(\vec{r}\right) \gg \dfrac{1}{T_2\!\left(\vec{r}\right)}
+\]
+
+il termine proporzionale a $1/T_2$ nella derivata del segnale risulta trascurabile rispetto a quello proporzionale a $\omega_0$. Si può quindi approssimare la f.e.m. mantenendo unicamente i termini ad alta frequenza (dominanti), che rappresentano il contributo effettivo al segnale RM: 
+
+\[
+\begin{aligned}
+\mathrm{emf}\!\left(t\right) \simeq &- \int_{V'} \omega_0\!\left(\vec{r}\right) \lvert M_{\perp}\!\left(\vec{r}, 0\right) \rvert \exp\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \big( B_{\mathrm{ric},x}\!\left(\vec{r}\right) \sin\left(\omega_0 t - \phi_0\right) +\\
+&+ B_{\mathrm{ric},y}\!\left(\vec{r}\right) \cos\left(\omega_0 t - \phi_0\right) \big) dV'
+\end{aligned}
+\] 
+
+All'interno dell'integrale compaiono esclusivamente quantità dipendenti dalla posizione: la fase iniziale $\phi_0\!\left(\vec{r}\right)$, la frequenza di Larmor locale $\omega_0\!\left(\vec{r}\right)$, il tempo di rilassamento $T_2^*\!\left(\vec{r}\right)$, la magnetizzazione iniziale trasversa $\lvert M_\perp\!\left(\vec{r},0\right) \rvert$ e il campo di sensibilità della bobina $\vec{B}_{\mathrm{ric}}\!\left(\vec{r}\right)$. 
+
+L'approssimazione ad alta frequenza dimostra che il segnale misurato è una \textbf{sinusoide smorzata} dominata dalla precessione della magnetizzazione trasversa. Tale segnale è modulato spazialmente sia dalle proprietà intrinseche dei tessuti ($\rho, T_2^*, \phi_0$) sia dal profilo di sensibilità dell'antenna ricevente, costituendo la base informativa per la successiva fase di \textbf{codifica spaziale} e ricostruzione dell'immagine. 
+
+\subsection{Orientazione del campo ricevente nel piano trasverso}\label{subsec:orientazione-ric}
+
+Si assuma che il campo di sensibilità della bobina $\vec{B}_{\mathrm{ric}}$ agisca prevalentemente nel piano trasverso e possa essere decomposto nelle sue componenti spaziali:
+
+\[
+\vec{B}_{\mathrm{ric}}\!\left(\vec{r}\right) = B_\perp\!\left(\vec{r}\right) \cos\!\left( \vartheta\!\left(\vec{r}\right) \right) \hat{\imath}_x + B_\perp\!\left(\vec{r}\right) \sin\!\left( \vartheta\!\left(\vec{r}\right) \right) \hat{\imath}_y
+\]
+
+Inserendo tale espressione nell'approssimazione ad alta frequenza ottenuta in precedenza, il segnale ricevuto assume la forma:
+
+\[ 
+\begin{aligned} 
+\mathrm{emf}\!\left(t\right) \propto -& \int_{V'} \omega_0\!\left(\vec{r}\right) \lvert M_{\perp}\!\left(\vec{r}, 0\right) \rvert B_{\perp}\!\left(\vec{r}\right) \exp\!\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \Big( \cos\left(\vartheta\!\left(\vec{r}\right)\right) \sin\left(\omega_0 t - \phi_0\right) + \\
++&\sin\left(\vartheta\!\left(\vec{r}\right)\right) \cos\left(\omega_0 t - \phi_0\right) \Big) \, dV' 
+\end{aligned} 
+\]
+
+Sfruttando la formula di addizione del seno, $\sin\!\left(\alpha + \beta\right) = \sin\alpha \cos\beta + \cos\alpha \sin\beta$, con $\alpha = \omega_0 t - \phi_0$ e $\beta = \vartheta(\vec{r})$, l'integrando si semplifica notevolmente:
+
+\[
+\cos\!\left(\vartheta\!\left(\vec{r}\right)\right) \sin\!\left(\omega_0\!\left(\vec{r}\right) t - \phi_0\right) + \sin\!\left(\vartheta\!\left(\vec{r}\right)\right) \cos\!\left(\omega_0\!\left(\vec{r}\right) t - \phi_0\right) =
+\sin\!\left(\omega_0\!\left(\vec{r}\right) t - \phi_0 + \vartheta\!\left(\vec{r}\right)\right)
+\]
+
+Trascurando il segno globale negativo (irrilevante ai fini dell'estrazione dell'informazione di fase), si ricava la forma compatta della f.e.m.:
+
+\begin{equation}\label{eq:7_emf-orientazione-ric}
+\mathrm{emf}\!\left(t\right) \propto \int_{V'} \omega_0\!\left(\vec{r}\right)
+\lvert M_{\perp}\!\left(\vec{r},0\right)\rvert B_\perp\!\left(\vec{r}\right)
+\exp\!\left(-\dfrac{t}{T_2\!\left(\vec{r}\right)}\right) \sin\!\left(\omega_0\!\left(\vec{r}\right)t - \phi_0\!\left(\vec{r}\right) + \vartheta\!\left(\vec{r}\right)\right)\, dV'
+\end{equation}
+
+In questa espressione, l'angolo $\vartheta\!\left(\vec{r}\right)$ incorpora l'orientazione locale del campo ricevente e agisce come un \textbf{termine di fase additivo}. Questa derivazione evidenzia che la fase del segnale RM registrato non dipende solo dalla fisica degli spin ($\phi_0$), ma anche dalla \textbf{configurazione geometrica dell'antenna} rispetto al volume d'interesse.
+
+\subsection{Variazioni spaziali della frequenza di Larmor e fattorizzazione}\label{subsec:variazioni-larmor}
+
+Le variazioni spaziali della frequenza di Larmor $\omega_0\!\left(\vec{r}\right)$ sono tipicamente molto piccole rispetto al valore medio di risonanza. È possibile quindi decomporre la pulsazione locale come:
+
+\[
+\omega_0\!\left(\vec{r}\right) = \omega_0 + \Delta \omega_0\!\left(\vec{r}\right), \qquad \Delta \omega_0 \ll \omega_0
+\]
+
+In un sistema clinico a $\SI{1.5}{\tesla}$, le variazioni tipiche $\Delta f = \Delta\omega_0/(2\pi)$ dovute a disomogeneità di campo o gradienti sono dell'ordine dei $\si{\kilo\hertz}$, a fronte di una frequenza portante di circa $\SI{64}{\mega\hertz}$. Pertanto, come fattore moltiplicativo dell'ampiezza, si può assumere con ottima approssimazione:
+
+\[
+\omega_0\!\left(\vec{r}\right) \simeq \omega_0
+\]
+
+Fattorizzando la pulsazione media fuori dall'integrale, la f.e.m. diventa: 
+
+\[
+\mathrm{emf}\!\left(t\right) \propto \omega_0 \int_{V'} \lvert M_{\perp}\!\left(\vec{r}, 0\right)\rvert B_\perp\!\left(\vec{r}\right) \exp\!\left(- \dfrac{t}{T_2\!\left(\vec{r}\right)}\right)\sin\!\left( \omega_0\!\left(\vec{r}\right) t - \phi_0\!\left(\vec{r}\right) + \vartheta\!\left(\vec{r}\right) \right) \, dV'
+\]
+
+È cruciale osservare che le variazioni $\omega_0\!\left(\vec{r}\right)$ rimangono invece \textbf{determinanti} all'interno dell'argomento della funzione seno, poiché controllano l'evoluzione della fase di precessione e permettono, in seguito, la codifica spaziale del segnale.
+
+\subsection{Caso di campione omogeneo}\label{subsec:campione-omogeneo}
+
+Il segnale misurato dipende localmente da una serie di parametri fisici, biochimici e geometrici: 
+ 
+\begin{itemize}[noitemsep] 
+\item Il tempo di rilassamento trasversale effettivo $T_2^*\!\left(\vec{r}\right)$; 
+\item La fase iniziale $\phi_0\!\left(\vec{r}\right)$ (indotta dall'eccitazione RF); 
+\item L'ampiezza iniziale della magnetizzazione trasversa $\lvert M_{\perp}\!\left(\vec{r},0\right)\rvert$ (legata alla densità protonica); 
+\item Il campo di sensibilità ricevente $B_\perp\!\left(\vec{r}\right)$, determinato dalla geometria dell'antenna. 
+\end{itemize} 
+
+Per un piccolo campione omogeneo (ad esempio un \textit{phantom} d'acqua), queste quantità possono essere considerate costanti su tutto il volume sorgente. In questa condizione ideale, le variabili non dipendono più dalla posizione $\vec{r}$ e l'integrale si semplifica notevolmente. Indicando con $V_s$ il volume del campione, si ottiene: 
+
+\[
+\begin{aligned}
+\mathrm{emf}\!\left(t\right) &\propto \omega_0 \int_{V_s}\lvert M_{\perp} \rvert B_\perp\exp\!\left(-\dfrac{t}{T_2^*}\right) \sin\!\left(\omega_0 t - \phi_0 + \vartheta\right)\, dV' =
+\\
+&= \omega_0 \lvert M_{\perp} \rvert B_\perp V_s
+\exp\!\left(-\dfrac{t}{T_2^*}\right)
+\sin\!\left(\omega_0 t - \phi_0 + \vartheta\right)
+\end{aligned}
+\]
+
+Affinché la frequenza di precessione rimanga rigorosamente costante in tutto il volume, è necessario che il campo principale $B_0$ sia perfettamente uniforme (omogeneità del magnete). 
+
+In questa espressione, la fase iniziale $\phi_0$ e l'angolo $\vartheta$ (legato all'orientazione del campo ricevente) sono parametri critici: se si considerassero più campioni, le loro differenze di fase potrebbero produrre interferenze costruttive o distruttive nel segnale totale. Al contrario, le grandezze $\omega_0$ e $B_\perp$ sono determinate esclusivamente dall'apparato sperimentale e definiscono la portante e l'efficienza di ricezione del sistema RM. 
+
+Per un campione omogeneo, l'estrazione dell'informazione di ampiezza e fase risulta particolarmente diretta. Poiché la frequenza di Larmor $\omega_0$ è nota e imposta dall'apparato sperimentale, il metodo d'elezione per l'elaborazione del segnale è la \textbf{demodulazione coerente} (o in quadratura).
+
+Questa tecnica consiste nel moltiplicare il segnale ricevuto $\mathrm{emf}\!\left(t\right)$ per due segnali di riferimento generati localmente dall'oscillatore di sistema: uno in fase ($\cos\left(\omega_0 t\right)$) e uno in quadratura ($\sin\left(\omega_0 t\right)$). Il processo di demodulazione persegue due obiettivi fondamentali:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Traslazione in banda base}: sposta il contenuto informativo dalle radiofrequenze (decine di \si{\mega\hertz}) a una banda di frequenze molto più bassa (pochi \si{\kilo\hertz}), facilitando il campionamento digitale;
+    \item \textbf{Rappresentazione complessa}: permette di ricostruire il segnale come una funzione complessa $S\!\left(t\right) = I\!\left(t\right) + jQ\!\left(t\right)$, dove $I$ (\textit{In-phase}) e $Q$ (\textit{Quadrature}) catturano rispettivamente le componenti reale e immaginaria della magnetizzazione trasversa. 
+\end{enumerate} 
+
+Eliminando la portante ad alta frequenza tramite filtri passa-basso post-moltiplicazione, le informazioni residue riflettono esclusivamente la dinamica della magnetizzazione nel \textbf{sistema di riferimento rotante}. In questo modo, il segnale campionato non risente della rapidissima precessione di Larmor, ma solo delle variazioni locali di fase e del decadimento indotto dai rilassamenti tissutali.
+
+\section{Demodulazione del segnale registrato}\label{subsec:demodulazione}
+
+Le rapide oscillazioni alla frequenza di Larmor $\omega_0 = \gamma B_0$ catturate dalle antenne devono essere rimosse mediante un processo di \textbf{demodulazione coerente}. Questa operazione equivale a traslare il segnale in banda base, permettendo di osservare la dinamica degli spin dal sistema di riferimento rotante.
+
+Il segnale reale $s(t)$ registrato per un campione omogeneo, includendo il decadimento trasversale $T_2^*$ e un eventuale offset di frequenza $\delta\omega_0$, è espresso come: 
+
+\[
+s\!\left(t\right) \propto M_\perp \exp\!{\left(-\dfrac{t}{T_2^*}\right)} \sin\!\left(\omega_{\mathrm{eff}} t + \vartheta - \phi_0\right)
+\]
+
+dove $\omega_{\mathrm{eff}} = \omega_0 + \delta\omega_0$ è la frequenza effettiva di precessione, che può differire leggermente da quella dell'oscillatore locale $\omega_0$. Trascurando temporaneamente l'inviluppo esponenziale, il segnale può essere approssimato come:
+
+\[
+s\!\left(t\right) \propto \sin\!\left(\omega_0 t + \delta\omega_0 t + \vartheta - \phi_0\right)
+\]
+
+Il segnale $s\!\left(t\right)$ possiede uno spettro centrato sulle frequenze $\pm\omega_{\mathrm{eff}} = \pm(\omega_0 + \delta\omega_0)$ (\autoref{fig:7_PureSpectrum}). Per un campione omogeneo, lo spettro risulta composto da due impulsi attorno a tali frequenze.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_PureSpectrum.tex}
+    \end{adjustbox}
+    \caption{Spettro del segnale acquisito dalle antenne per materiale omogeneo}
+    \label{fig:7_PureSpectrum}
+\end{figure}
+
+La demodulazione coerente consiste nel moltiplicare il segnale $s\!\left(t\right)$ per due oscillazioni locali in fase ($\sin\!\left(\omega_0 t\right)$) e in quadratura ($\cos\!\left(\omega_0 t\right)$), come mostrato in \autoref{fig:7_Demodul_scheme}. Il segnale viene sdoppiato e inviato a due moltiplicatori analogici (mixer) alimentati dall'oscillatore locale del sistema (\autoref{fig:7_DemodulQuad}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_Demodul_scheme.tex}
+    \end{adjustbox}
+    \caption{Demodulazione del segnale acquisito dalle antenne}
+    \label{fig:7_Demodul_scheme}
+\end{figure}
+
+Si consideri prima il canale \textit{In-phase} che moltiplica il segnale $s\!\left(t\right)$ per $\sin\!\left(\omega_0 t\right)$:
+
+\[
+s\!\left(t\right)\sin\!\left(\omega_0 t\right) \propto \sin\!\left(\omega_0 t + \delta\omega_0 t + \vartheta - \phi_0\right)\sin\!\left(\omega_0 t\right)
+\]
+
+Applicando l'identità trigonometrica $2\sin\varphi\sin\theta = \cos\!\left(\varphi - \theta\right) - \cos\!\left(\varphi + \theta\right)$ si ottiene:
+
+\[
+s\!\left(t\right)\sin\!\left(\omega_0 t\right) \propto \dfrac{1}{2}\left(\cos\!\left(\delta\omega_0 t + \vartheta - \phi_0\right) - \cos\!\left(2\omega_0 t + \delta\omega_0 t + \vartheta - \phi_0\right)\right)
+\]
+
+Il segnale risultante è composto da due contributi: uno a bassa frequenza $\delta\omega_0$ e uno ad alta frequenza $2\omega_0 + \delta\omega_0$. Poiché in generale $2f_0 \gg \delta f_0$ (dove $f_0 \simeq \SI{64}{\mega\hertz}$ mentre $\delta f_0$ è dell'ordine $\si{\kilo\hertz}$), un filtro passa-basso (LPF) elimina il termine ad alta frequenza (\autoref{fig:7_LPFilterSpectrum}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_LPFilterSpectrum.tex}
+    \end{adjustbox}
+    \caption{Filtraggio a valle del moltiplicatore}
+    \label{fig:7_LPFilterSpectrum}
+\end{figure}
+
+Il secondo canale (\textit{Quadrature}) moltiplica il segnale $s\!\left(t\right)$ per $\cos\!\left(\omega_0 t\right)$:
+
+\[
+s\!\left(t\right)\cos\!\left(\omega_0 t\right) \propto \sin\!\left(\omega_0 t + \delta\omega_0 t + \vartheta - \phi_0\right)\cos\!\left(\omega_0 t\right)
+\]
+
+Utilizzando l'identità $2\sin\alpha\cos\beta = \sin\!\left(\alpha+\beta\right) + \sin\!\left(\alpha-\beta\right)$, si ricava:
+
+\[
+s\!\left(t\right)\cos\!\left(\omega_0 t\right) \propto \dfrac{1}{2}\left(\sin\!\left(\delta\omega_0 t + \vartheta - \phi_0\right) + \sin\!\left(2\omega_0 t + \delta\omega_0 t + \vartheta - \phi_0\right)\right)
+\]
+
+Anche in questo caso, il filtro passa-basso (LPF) isola la componente a bassa frequenza $\delta\omega_0$, che rappresenta la parte immaginaria del segnale complesso. 
+
+Tenendo conto del tempo di rilassamento $T_2^*$, lo spettro non è più impulsivo ma risulta allargato attorno alle frequenze $\delta f_0$ e $2f_0 + \delta f_0$. Il filtraggio consente di isolare il contributo a bassa frequenza.
+
+Nel dominio del tempo, il segnale registrato è una sinusoide ad alta frequenza modulata in ampiezza da $\exp(-t/T_2^*)$ (\autoref{fig:7_SignedAcq}). Dopo la demodulazione, si ottiene una sinusoide a frequenza $\delta f_0$, ancora modulata dallo stesso inviluppo (\autoref{fig:7_SignalDemodul}). Studiando l'inviluppo del segnale ottenuto a frequenza \(\delta\omega_{0}\), è possibile ottenere informazioni sulla quantità \(T_{2}^*\).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+            \input{Image/7_MRISignal/7_SignedAcq.tex}
+        \end{adjustbox}
+        \caption{Segnale registrato dalle antenne}
+        \label{fig:7_SignedAcq}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+            \input{Image/7_MRISignal/7_SignalDemodul.tex}
+        \end{adjustbox}
+        \caption{Segnale a valle della demodulazione}
+        \label{fig:7_SignalDemodul}
+    \end{subfigure}
+    
+    \caption{Confronto tra segnale acquisito e segnale demodulato}
+    \label{fig:7_confronto_segnali}
+\end{figure}
+
+Per ricostruire il segnale complesso, il segnale $s\!\left(t\right)$ viene sdoppiato e inviato a due moltiplicatori analogici (mixer) alimentati dall'oscillatore locale del sistema (\autoref{fig:7_DemodulQuad}). Il filtraggio LPF estrae la componente in fase: 
+ 
+\[ 
+s_I\!\left(t\right) \propto \dfrac{M_\perp}{2} \exp\left( - \dfrac{t}{T_2^*} \right) \cos\!\left(\delta\omega_0 t + \theta\right) 
+\]
+
+e in quadratura:
+
+\[ 
+s_Q\!\left(t\right) \propto \dfrac{M_\perp}{2} \exp\!\left( - \dfrac{t}{T_2^*} \right) \sin(\delta\omega_0 t + \theta) 
+\]
+
+Combinando i due canali mediante la relazione $s\!\left(t\right) = s_I\!\left(t\right) + js_Q\!\left(t\right)$: 
+ 
+\[ 
+\begin{aligned}
+    s\!\left(t\right) &\propto  \dfrac{M_\perp}{2} \exp\left( - \dfrac{t}{T_2^*} \right) \cos\!\left(\delta\omega_0 t + \theta\right) +j \dfrac{M_\perp}{2} \exp\!\left( - \dfrac{t}{T_2^*} \right) \sin(\delta\omega_0 t + \theta) = \\
+    &=\dfrac{M_\perp}{2} \exp\left( - \dfrac{t}{T_2^*} \right) \left(\cos\!\left(\delta\omega_0 t + \theta\right)  + j\sin(\delta\omega_0 t + \theta)\right)
+\end{aligned}
+\] 
+
+applicando la formula di Eulero ($\exp\!\left(jx\right) = \cos x + j \sin x$), si ottiene il segnale RM in banda base:
+
+\[ 
+s\!\left(t\right) \propto \dfrac{M_\perp}{2} \exp\!\left( - \dfrac{t}{T_2^*} \right) \exp\!\left( j\left(\delta\omega_0 t + \theta\right) \right) 
+\] 
+
+Questa formulazione dimostra che la demodulazione estrae esclusivamente le componenti di \textbf{magnetizzazione trasversa} nel sistema di riferimento rotante. La componente longitudinale $M_z$, essendo parallela al campo statico $B_0$, non produce variazioni di flusso nelle bobine e rimane dunque invisibile al processo di ricezione. 
+
+La demodulazione a due canali consente quindi di ricostruire completamente il segnale complesso $M_\perp$, ovvero le sue componenti reale e immaginaria.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DemodulQuad.tex}
+    \end{adjustbox}
+    \caption{Demodulazione a due canali}
+    \label{fig:7_DemodulQuad}
+\end{figure}
+
+Poiché i due canali elettronici ricevono lo stesso segnale, il rumore rimane correlato, peggiorando il rapporto segnale/rumore.
+
+Sebbene la demodulazione possa essere eseguita elettronicamente su un singolo canale lineare, l'impiego di \textbf{antenne in quadratura} (come le bobine \textit{birdcage}) offre un vantaggio fisico intrinseco. Due antenne orientate ortogonalmente catturano segnali sfasati di $\pi/2$ (\autoref{fig:7_AntenneQuad}):
+
+\[
+s_1\!\left(t\right) \propto \cos\!\left(\omega_0 t - \phi_0\right),\qquad
+s_2\!\left(t\right) \propto \sin\!\left(\omega_0 t - \phi_0\right)
+\]
+
+Il fasore si ricostruisce combinando linearmente i due canali:
+
+\[
+s_{\mathrm{quad}}\!\left(t\right) = s_1\!\left(t\right) + j s_2\!\left(t\right)
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_AntenneQuad.tex}
+    \end{adjustbox}
+    \caption{Antenne in quadratura}
+    \label{fig:7_AntenneQuad}
+\end{figure}
+
+Poiché il rumore termico catturato dai due sensori fisicamente distinti è \textbf{incorrelato}, la loro combinazione lineare $s_{\mathrm{quad}} = s_1 + j s_2$ migliora il rapporto segnale-rumore (SNR) di un fattore $\sqrt{2}$: 
+
+\[ 
+\mathrm{SNR}_{\mathrm{quad}} = \dfrac{S_1 + S_2}{\sqrt{\sigma_1^2 + \sigma_2^2}} = \dfrac{2S}{\sqrt{2\sigma^2}} = \sqrt{2} \cdot \mathrm{SNR}_{\mathrm{lineare}} \simeq 1.41\, \mathrm{SNR}_{\mathrm{lineare}} 
+\]
+
+dove $S_1$ e $S_2$ sono i valori di picco dei segnale registrati. Oltre all'incremento del $41\%$ nel SNR, questo setup richiede circa la metà della potenza RF in fase di trasmissione per produrre il medesimo angolo di \textit{flip}, migliorando l'efficienza complessiva dell'esame. 
+
+
+\section{Acquisizione con sequenza Free Induction Decay}\label{acquisizione-con-sequenza-free-induction-Decay}
+
+Il segnale ricevuto dall'antenna, indicato con $s\!\left(t\right)$, è il risultato macroscopico della dinamica microscopica dei momenti magnetici nucleari. Tale segnale dipende sia dalle proprietà intrinseche del tessuto (densità protonica $\rho$, tempi di rilassamento $T_1, T_2$), sia dalla modalità con cui vengono applicati i campi magnetici esterni tramite una specifica sequenza di impulsi.
+
+La sequenza più elementare è il \textbf{decadimento libero dell'induzione}, o \textit{Free Induction Decay} (FID). Essa consiste nell'applicazione di un singolo impulso a radiofrequenza $\vec{B}_1\!\left(t\right)$ con angolo di inclinazione (\textit{flip angle}) $\alpha$, tipicamente pari a $\pi/2$ (\SI{90}{\degree}) per massimizzare la magnetizzazione trasversa.
+
+ 
+Subito dopo l'impulso RF, la magnetizzazione macroscopica $\vec{M}$ viene inclinata nel piano trasversale ($xy$). In accordo con le equazioni di Bloch, in assenza di ulteriori impulsi, la componente trasversa $\vec{M}_\perp$ precessa alla frequenza di Larmor $\omega_0 = \gamma B_0$ e decade esponenzialmente. Il segnale registrato dalla bobina deriva direttamente da questa precessione e dal relativo decadimento (\autoref{fig:7_FIDLabSystem}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_FIDLabSystem.tex}
+    \end{adjustbox}
+    \caption{Sequenza FID nel sistema fisso del laboratorio.}
+    \label{fig:7_FIDLabSystem}
+\end{figure}
+
+Nel \textbf{sistema rotante} alla frequenza $\omega$, se la condizione di risonanza è perfetta ($\omega = \omega_0$), la magnetizzazione appare stazionaria lungo l'asse di eccitazione (ad esempio $y'$) e subisce solo il decadimento trasversale (\autoref{fig:7_FIDRotSystem}). Se invece esiste un offset di frequenza $\delta\omega = \omega_0 - \omega$, la magnetizzazione ruota lentamente nel sistema rotante alla frequenza $\delta\omega$ (\autoref{fig:7_FIDRotSystemNoResonance}).
+
+\begin{figure}[H]
+    \centering
+    % Prima sottofigura
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+            \input{Image/7_MRISignal/7_FIDRotSystem.tex}
+        \end{adjustbox}
+        \caption{Sequenza FID nel sistema rotante.}
+        \label{fig:7_FIDRotSystem}
+    \end{subfigure}
+    \hfill
+    % Seconda sottofigura
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+            \input{Image/7_MRISignal/7_FIDRotSystemNoResonance.tex}
+        \end{adjustbox}
+        \caption{Sequenza FID con \(\delta\omega = \omega_{0} - \omega \neq 0\).}
+        \label{fig:7_FIDRotSystemNoResonance}
+    \end{subfigure}
+
+    \caption{Confronto tra sequenze FID nel sistema rotante.}
+    \label{fig:7_FIDRotSystemComparison}
+\end{figure}
+
+Il segnale rilevato dalla bobina, dopo la demodulazione coerente e il filtraggio, viene rappresentato come un segnale complesso in banda base $s_{\mathrm{bb}}\!\left(t\right)$. Per un campione omogeneo, l'espressione analitica è ricavabile dall'integrale del flusso concatenato: 
+
+\[
+s_{\mathrm{bb}}\!\left(t\right) \propto \omega_{0}\exp\left( - \dfrac{t}{T_{2}^*} \right) \int_{V} \lvert \vec{B}_{\perp} \rvert \lvert \vec{M}_{\perp} \rvert \exp\left( -j \left( \delta\omega t + \phi_0^{\mathrm{eff}} \right) \right) \, dV 
+\]
+
+Assumendo il modulo del prodotto scalare costante in tutto il volume, il segnale può essere semplificato come: 
+
+\[  
+s_{\mathrm{bb}}\!\left(t\right) \propto M_0 \sin(\alpha) \omega_0 \exp\left( - \dfrac{t}{T_2^*} \right) \exp\left( -j \left( \delta\omega t + \phi_0^{\mathrm{eff}} \right) \right)
+\]
+
+Dove:
+
+\begin{itemize}[noitemsep]
+    \item $\sin(\alpha)$ rappresenta la dipendenza dall'angolo di \textit{flip} (massimo per $\alpha = \pi/2$);
+    \item $M_0$ è la magnetizzazione di equilibrio (proporzionale alla densità protonica $\rho$);
+    \item $\phi_0^{\mathrm{eff}} = \phi_0 - \vartheta_B$ è la fase netta. 
+\end{itemize}
+
+La fase $\phi_0$ è determinata dalla fase dell'impulso RF di eccitazione, mentre $\vartheta_B$ rappresenta la \textbf{fase geometrica del campo di sensibilità della bobina ricevente} (legata alla sua orientazione spaziale), definito come l'angolo oltre il quale l'intensità della sorgente si riduce del $10\%$. La differenza tra questi due angoli definisce la fase iniziale del segnale complesso campionato dal convertitore analogico-digitale.
+
+Nella realtà clinica, l'attenuazione del segnale è governata dalla costante di tempo $T_2^*$. Questo parametro riflette non solo le \textbf{interazioni} microscopiche spin-spin ($T_2$), ma anche le disomogeneità del campo magnetico statico $\Delta B\!\left(\vec{r}\right)$, che causano uno sfasamento accelerato degli spin (\textit{dephasing}). 
+
+Il campo magnetico principale non è omogeneo in tutto lo spazio occupato dal paziente, quindi ogni spin percepisce localmente un campo $B\!\left(\vec{r}\right) = B_0 + \Delta B\!\left(\vec{r}\right)$. Tali variazioni, tipicamente dell'ordine di $\SI{1}{ppm}$, inducono frequenze di precessione differenti tra voxel adiacenti o persino all'interno dello stesso voxel:
+
+\[ 
+\omega_1 = \omega_0 + \gamma \Delta B_1, \quad \omega_2 = \omega_0 + \gamma \Delta B_2 
+\]
+
+La fase del segnale registrato dalle antenne in ricezione è:
+
+\[
+\phi\!\left( t \right) = \left( \omega_{0} - \omega_{\mathrm{loc}} \right)t + \phi_{0}
+\]
+
+dove \(\omega_{\mathrm{loc}} = \gamma B_{0} + \gamma \Delta B\) e $\Delta B=B_{\mathrm{loc}} - B_{0}$. Le fasi locali evolvono come $\phi\!\left(t\right) \propto \gamma \Delta B t$. Quando si considera il contributo di un intero voxel, la somma vettoriale di magnetizzazioni con fasi distribuite casualmente porta a una rapida cancellazione del segnale macroscopico. Il tempo complessivo $T_2^*$ è definito dalla relazione:
+
+\[ 
+\dfrac{1}{T_{2}^{*}} = \dfrac{1}{T_{2}} + \dfrac{1}{T_{2}'} 
+\] 
+
+dove $T_2'$ è il contributo dovuto alle disomogeneità statiche (imperfezioni del magnete o effetti di suscettività del paziente). Poiché $T_2^* \ll T_2$, il segnale FID decade molto più rapidamente di quanto previsto dai soli processi molecolari (\autoref{fig:7_DifTempRelax}). 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DifTempRelax.tex}
+    \end{adjustbox}
+    \caption{Andamento dello sfasamento al variare del tempo di rilassamento}
+    \label{fig:7_DifTempRelax}
+\end{figure}
+
+L'analisi del segnale FID nel dominio delle frequenze rivela lo spettro di risonanza del campione. Matematicamente, un decadimento esponenziale nel tempo corrisponde, tramite \textbf{trasformata di Fourier}, a una riga spettrale di forma \textbf{Lorentziana}, la cui larghezza a metà altezza (FWHM) è inversamente proporzionale a $T_2^*$:  
+ 
+\[  
+\Delta f_{\mathrm{FWHM}} = \dfrac{1}{\pi T_2^*}  
+\]
+
+L'esperimento FID è lo strumento fondamentale per la procedura di \textbf{shimming}, che consiste nel regolare le correnti in bobine ausiliarie al fine di ottimizzare l'omogeneità del campo $B_0$. Uno \textit{shimming} accurato massimizza $T_2^*$, restringendo i picchi spettrali e garantendo che le frequenze di precessione dipendano correttamente dai gradienti di codifica spaziale. Un campo non omogeneo introduce infatti forti incertezze sulla localizzazione dei voxel e degrada il rapporto segnale-rumore (SNR). 
+
+\subsection{Origine fisica del rilassamento trasversale effettivo}
+\label{origine-del-tempo-mathbft_mathbf2mathbf}
+
+L'obiettivo di questa analisi è derivare rigorosamente la relazione tra il tempo di rilassamento trasversale intrinseco ($T_2$) e quello osservato ($T_2^*$), evidenziando come le disomogeneità del campo magnetico influenzino la coerenza di fase del segnale.
+
+Il segnale ricevuto dall'antenna, prima della demodulazione, è il risultato dell'integrazione dei contributi di tutti i volumetti elementari (\textbf{isocromati}) all'interno del volume $V$: 
+ 
+\[ 
+s\!\left( t \right) \propto \omega_0 \int_V \exp\!\left( - \dfrac{t}{T_2\!\left(\vec{r}\right)} \right) \vec{B}_\perp\!\left(\vec{r}\right) \cdot \vec{M}_\perp\!\left(\vec{r}, 0\right) \sin\!\left( \omega_0\!\left(\vec{r}\right) t + \phi_0\!\left(\vec{r}\right) \right)\, dV 
+\]
+
+In un campione reale, sia il tempo $T_2$ che la frequenza di Larmor $\omega_0$ variano spazialmente a causa delle disomogeneità locali $\Delta B\!\left(\vec{r}\right)$. La demodulazione coerente, effettuata moltiplicando il segnale per $\exp\!\left(-j\omega t\right)$, dove $\omega$ è la velocità angolare del sistema rotante generato dalla strumentazione (\autoref{fig:7_DemodulQuadImm}), permette di spostare l'analisi nel sistema di riferimento rotante.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DemodulQuadImm.tex}
+    \end{adjustbox}
+    \caption{Demodulazione coerente a frequenza \(\omega\)}
+    \label{fig:7_DemodulQuadImm}
+\end{figure}
+
+Il segnale demodulato può essere trattato nella sua forma complessa:
+
+\[
+s\left( t \right) = \Re\left\{ s\!\left( t \right) \right\} + j\Im\left\{ s\!\left( t \right) \right\}
+\]
+
+Si pone \(s_{R}\!\left( t \right) = \Re\left\{ s\!\left( t \right) \right\}\) e \(s_{I}\!\left( t \right) = \Im\left\{ s\!\left( t \right) \right\}\), per cui:
+
+\[
+s\!\left( t \right) = s_{R}\!\left( t \right) + js_{I}\!\left( t \right)
+\]
+
+A valle della demodulazione, il segnale assume la forma:
+
+\[
+s\!\left( t \right) \propto \omega_{0}\int_{V}{\exp\!\left( - \dfrac{t}{T_{2}\!\left( \vec{r} \right)} \right){\vec{B}}_{\perp}\!\left( \vec{r} \right) \cdot {\vec{M}}_{\perp}\!\left( \vec{r},0 \right)\exp\!\left( - j\left( \left( \omega - \omega_{0}\!\left(\vec{r}\right) \right)t + \phi_{0}\!\left( \vec{r} \right) \right) \right) \, dV}
+\]
+
+Il segnale \(s\!\left( t \right)\) è proporzionale a un'oscillazione complessa \(\exp\!\left(j\Delta\omega t\right)\).
+
+Assumendo per semplicità un campione omogeneo ($T_2$ costante), un'antenna ideale ($B_\perp$ costante) e fase iniziale nulla ($\phi_0 = 0$), il segnale complesso in banda base diventa: 
+
+\[ 
+s_{bb}(t) \propto \omega_0 \exp\!\left( - \dfrac{t}{T_2} \right) B_\perp \int_V M_\perp\!\left(\vec{r}, 0\right) \exp\!\left(j \Delta\omega\!\left(\vec{r}\right) t\right) \, dV 
+\]
+
+dove $\Delta\omega\!\left(\vec{r}\right) = \omega_0\!\left(\vec{r}\right) - \omega$ rappresenta l'offset di frequenza locale dovuto alle imperfezioni del campo.
+
+ 
+Le variazioni di campo $\Delta B$ introducono una dispersione delle frequenze di precessione nell'ordine dei $\si{\kilo\hertz}$. È possibile modellare questa dispersione tramite una funzione di densità di probabilità (PDF), $p\!\left(\Delta\omega\right)$, di tipo gaussiana o lorentziana. 
+
+
+La distribuzione gaussiana che meglio descrive le variazioni di frequenza \({\Delta}\omega\) presenta una media nulla e una varianza dipendente dalla disomogeneità del campo magnetico. Gli spin che presentano una differenza di frequenza positiva, ovvero \(\Delta\omega > 0 \Leftrightarrow \omega_{0} - \omega > 0\), presentano una velocità maggiore rispetto al sistema di riferimento; mentre quelli per cui la differenza di frequenza è negativa, ovvero \(\Delta\omega < 0 \Leftrightarrow \omega_{0} - \omega < 0\), presentano una velocità inferiore dell'oscillatore (\autoref{fig:7_DistrGauss}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DistrGauss.tex}
+    \end{adjustbox}
+    \caption{Distribuzione gaussiana delle frequenze di precessione degli isocromati}
+    \label{fig:7_DistrGauss}
+\end{figure}
+
+Un'altra possibile distribuzione, che può essere attribuita alla variazione della frequenza di precessione, è la lorentziana, descritta dalla \(\mathrm{pdf}\):
+
+\[ 
+    p\!\left(\Delta f\right) = \dfrac{2T_2'}{1 + \left(2\pi \Delta f\right)^2 \left(T_2'\right)^2} 
+\]
+
+Qui, il parametro $T_2'$ quantifica l'ampiezza delle disomogeneità: una distribuzione più larga (campo meno omogeneo) corrisponde a un $T_2'$ più piccolo (\autoref{fig:7_DistrLorentz}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DistrLorentz.tex}
+    \end{adjustbox}
+    \caption{Distribuzione lorentziana delle frequenze di precessione degli isocromati}
+    \label{fig:7_DistrLorentz}
+\end{figure}
+
+Sebbene la distribuzione reale sia spesso intermedia tra gaussiana e lorentziana, si utilizza frequentemente la \textbf{distribuzione lorentziana} per la sua trattabilità analitica.
+
+Il segnale totale è dato dalla sovrapposizione di tutti gli isocromati pesata dalla loro distribuzione di frequenza:
+
+\[ 
+s_{bb}\!\left(t\right) \propto \omega_0 \exp\!\left( - \dfrac{t}{T_2} \right) B_\perp \int_{-\infty}^{+\infty} p\!\left(\Delta\omega\right) \exp\!\left(j \Delta\omega t\right) \, d\omega 
+\]
+
+Esplicitando la $\mathrm{pdf}$ lorentziana, si ottiene:
+
+\[
+s\left( t \right) \propto \omega_{0}\exp\left( - \dfrac{t}{T_{2}} \right)B_{\perp}\int_{- \infty}^{+ \infty}{\dfrac{2T_{2}'}{1 + (2\pi{\Delta}f)^{2}{T_{2}'}^{2}}\exp(j2\pi{\Delta}ft)\,df}
+\]
+
+La densità di probabilità degli isocromati è massima per \(\Delta f = 0\), dove assume il valore \(2T_{2}'\); mentre tende a zero per \(\Delta f \rightarrow \pm \infty\).
+
+L'integrale rappresenta la \textbf{trasformata di Fourier} della PDF lorentziana. È un risultato noto che la trasformata di una lorentziana sia un decadimento esponenziale:
+
+\[
+\int_{- \infty}^{+ \infty}{\dfrac{2T_{2}'}{1 + \left(2\pi{\Delta}f\right)^{2}{T_{2}'}^{2}}\exp\!\left(j2\pi{\Delta}ft\right)\,df} = \exp\!\left( - \dfrac{\left|t\right|}{T_{2}'} \right)
+\]
+
+Per $t > 0$, sostituendo questo risultato nell'equazione del segnale, si ricava:
+
+\[
+s_{bb}\!\left( t \right) \propto \omega_{0}\exp\!\left( - \dfrac{t}{T_{2}} \right)\exp\!\left( - \dfrac{t}{T_{2}'} \right) = \omega_{0}\exp\!\left( - t\left( \dfrac{1}{T_{2}} + \dfrac{1}{T_{2}'} \right) \right)
+\]
+
+Si definisce quindi il tempo di rilassamento trasversale osservato, o \textbf{effettivo}, $T_2^*$: 
+
+\[
+\dfrac{1}{T_{2}^{*}} = \dfrac{1}{T_{2}} + \dfrac{1}{T_{2}'}
+\]
+
+In sintesi, mentre $T_2$ è legato alle interazioni stocastiche spin-spin irreversibili, $T_2'$ descrive la perdita di coerenza macroscopica dovuta a sfasamenti statici. 
+
+Il modello lorentziano, pur essendo un'approssimazione (la distribuzione gaussiana è spesso più fedele alla realtà fisica dei magneti moderni), fornisce una giustificazione elegante alla somma dei tassi di rilassamento ($R_2^* = R_2 + R_2'$). La distribuzione gaussiana rende l'analisi più complessa, poiché non esiste una primitiva della PDF. Nei modelli simulati si preferisce utilizzare la distribuzione gaussiana in quanto di più semplice implementazione.
+
+\section{Sequenza spin-echo}\label{sequenza-spin-echo}
+
+Anche in seguito a un accurato intervento di \textit{shimming}, il campo magnetico principale $B_0$ presenta inevitabilmente una disomogeneità residua dell'ordine di $\Delta B \simeq \SI{1}{ppm}$. Per un sistema a $\SI{1.5}{\tesla}$, ciò si traduce in una variazione locale di circa $\SI{1.5}{\micro\tesla}$ che, sebbene minima, è sufficiente a causare un rapido sfasamento della magnetizzazione trasversa poiché paragonabile alle oscillazioni locali del campo prodotte dagli spin.
+
+Questa disomogeneità è la causa dominante del decadimento $T_2^*$, il quale risulta molto più rapido del rilassamento intrinseco $T_2$. Ad esempio, un tessuto con $T_2 \simeq \SI{100}{\milli\second}$ può mostrare un segnale FID che scompare in soli $\SI{5}{\milli\second}$ a causa del \textit{dephasing} indotto da una disomogeneità del campo di \SI{1}{ppm}. Per recuperare questa informazione e misurare il tempo di rilassamento intrinseco $T_2$, si utilizza la \textbf{sequenza Spin-Echo}, introdotta da Erwin Hahn nel 1950 \cite{hahn1950spin}.
+
+La sequenza si articola in due fasi principali definite dall'applicazione di impulsi a radiofrequenza (\autoref{fig:7_SpinEchoSequenceRF}):
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Impulso di eccitazione} ($\pi/2$): ruota la magnetizzazione lungo l'asse longitudinale verso il piano trasverso $x'y'$. Se l'impulso è applicato lungo $x'$ è indicato con $\left( \pi/2\right)_{x'}$, la magnetizzazione si allinea inizialmente lungo $y'$ (dall'equazione di Bloch $\gamma\vec{M} \times {\vec{B}_{\mathrm{eff}}}$, se $\vec{M}$ è orientato verso $\hat{\imath}_z$ e $\vec{B}_{\mathrm{eff}}=\hat{\imath}_{x'}$, il prodotto vettoriale è diretto lungo $\hat{\imath}_{y'}$);
+    \item \textbf{Impulso di rifocalizzazione} ($\pi$): applicato dopo un tempo $\tau$, ruota i vettori di magnetizzazione di $\pi$ ($\SI{180}{\degree}$) attorno a un asse del sistema rotante (solitamente lo stesso asse $x'$ dell'eccitazione). In base alla scelta dell'asse di applicazione l'impulso è indicato con $\left(\pi\right)_{x'}$ e $\left(\pi\right)_{y'}$.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.8, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_SpinEchoSequenceRF.tex}
+    \end{adjustbox}
+    \caption{Sequenza spin-echo con impulsi a radiofrequenza}
+    \label{fig:7_SpinEchoSequenceRF}
+\end{figure}
+
+Subito dopo l'impulso a $\pi/2$, gli isocromati iniziano a precessare a frequenze leggermente diverse $\omega\!\left(\vec{r}\right) = \omega_0 + \Delta\omega\!\left(\vec{r}\right)$ e il segnale decresce con costante di tempo $T_2^*$. Assumendo che $\Delta\omega$ sia positivo se la rotazione avviene in senso antiorario e negativo se avviene in senso orario, nel sistema rotante:
+
+\begin{itemize} [noitemsep]
+    \item Gli isocromati con $\Delta\omega > 0$ (\textbf{veloci}) avanzano in senso antiorario;
+    \item Gli isocromati con $\Delta\omega < 0$ (\textbf{lenti}) restano indietro, muovendosi in senso orario;
+    \item Gli spin con $\Delta \omega = 0$ precessano alla frequenza \(\omega_{0}\) e risultano quindi stazionari nel sistema di riferimento rotante.
+\end{itemize} 
+
+Al tempo $\tau$, gli spin hanno acquisito angoli di fase diversi, formando una distribuzione continua attorno al piano trasverso ("a ventaglio"). Non c'è più coerenza di fase e quindi il segnale osservato si riduce. L'applicazione dell'impulso a $\pi$ inverte le componenti di fase degli spin in modo speculare: esso inverte istantaneamente la fase accumulata da ciascun isocromato. Gli spin che erano in anticipo si trovano ora in ritardo di una quantità esattamente uguale, e viceversa.  
+ 
+Poiché le disomogeneità $\Delta B$ sono statiche (dipendendo unicamente dalle imperfezioni costruttive del magnete principale o dalla suscettività dei tessuti), la velocità di precessione di ogni isocromato rimane invariata dopo l'impulso. Di conseguenza, gli spin veloci (ora anticipano l'asse di focalizzazione) inizieranno a recuperare lo svantaggio, mentre quelli lenti (ora avanti l'asse di rifocalizzazione) verranno raggiunti. Il \textit{dephasing} accumulato nella prima parte della sequenza viene così compensato nella seconda.
+
+Dopo un ulteriore intervallo $\tau$ dall'impulso di rifocalizzazione (ovvero al tempo $t = 2\tau$, definito \textbf{tempo di echo} o $TE$), tutti gli isocromati convergono simultaneamente lungo l'asse $y'$. Questo fenomeno di \textbf{rifocalizzazione} produce un segnale macroscopico misurabile chiamato \textbf{echo} (\autoref{fig:7_SpinEchoSequence}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_SpinEchoSequence.tex}
+    \end{adjustbox}
+    \caption{Movimento degli spin nella sequenza spin-echo}
+    \label{fig:7_SpinEchoSequence}
+\end{figure}
+
+È fondamentale notare la distinzione tra i tempi di rilassamento nel segnale acquisito (\autoref{fig:7_EchoSignal}): 
+
+\begin{itemize} [noitemsep]
+    \item La \textbf{forma} dell'echo (la sua crescita e il successivo decadimento attorno al massimo) è governata da $T_2^*$, poiché riflette lo sfasamento e rifocalizzazione dovuti al campo;
+    \item L'\textbf{ampiezza massima} dell'echo al tempo $TE$ è invece determinata esclusivamente dal decadimento \textbf{$T_2$ intrinseco}.  
+\end{itemize}
+
+La sequenza spin-echo permette quindi di ridurre gli errori sistematici del magnete, rendendo possibile la misura delle proprietà biologiche pure dei tessuti, indipendentemente dalla qualità dello \textit{shimming}. 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_EchoSignal.tex}
+    \end{adjustbox}
+    \caption{Segnale registrato dopo l'applicazione dell'impulso a \(\pi\)}
+    \label{fig:7_EchoSignal}
+\end{figure}
+
+\subsection{Spin-echo nel sistema fisso del laboratorio}
+
+Nel sistema di riferimento fisso (di laboratorio) la magnetizzazione trasversa totale $\vec{M}_\perp\!\left(t\right)$ è la somma vettoriale, nel piano $xy$, dei contributi dei diversi isocromati:
+
+\[
+\vec{M}_\perp\!\left(t\right)=\sum_k \vec{M}_{\perp,k}\!\left(t\right), \qquad
+\left|\vec{M}_\perp\!\left(t\right)\right|=\sqrt{M_x^2\!\left(t\right)+M_y^2\!\left(t\right)}
+\]
+
+Ciascun contributo $\vec{M}_{\perp,k}\!\left(t\right)$ ruota nel piano trasverso alla frequenza di Larmor propria dello spin. Se, a causa di disomogeneità statiche del campo $B_0$, le frequenze differiscono leggermente tra isocromati, le fasi relative divergono nel tempo: la somma vettoriale diventa meno coerente e il modulo $\left|\vec{M}_\perp\!\left(t\right)\right|$ diminuisce (FID), con una costante apparente $T_2^*$.
+
+Applicando un impulso a $\pi$ al tempo $\tau$, i vettori trasversi dei singoli isocromati vengono ribaltati di $\pi$ nel piano trasverso (equivalentemente: le fasi vengono invertite). Se gli scarti di frequenza sono stazionari (disomogeneità statiche), la successiva evoluzione fa sì che gli isocromati, pur continuando a ruotare nel sistema fisso, recuperino progressivamente la stessa fase relativa che avevano perso prima dell'impulso: la somma vettoriale nel piano $xy$ torna quindi a crescere in modulo.
+
+Al tempo di echo $T_E=2\tau$ si verifica un istante di massima coerenza di fase (rifocalizzazione): i contributi trasversi risultano nuovamente allineati in fase (a meno di una fase globale comune), e il modulo $\left|\vec{M}_\perp\right|$ raggiunge un massimo, generando l'echo di spin.
+
+È essenziale distinguere tra sfasamento reversibile e decadimento irreversibile. L'impulso a $\pi$ rifocalizza lo sfasamento dovuto a disomogeneità statiche (responsabile di $T_2^*$), ma non recupera la perdita di coerenza trasversa causata dalle interazioni spin-spin, che è descritta dal tempo intrinseco $T_2$. Per questo motivo l'ampiezza del massimo dell'echo decade tipicamente come:
+
+\[
+M_{\text{echo}}\!\left(T_E\right)\propto \exp\!\left(-\dfrac{T_E}{T_2}\right)
+\]
+
+anche se il meccanismo di rifocalizzazione compensa gli effetti delle disomogeneità statiche.
+
+Dopo il massimo a $T_E$, gli isocromati ricominciano a divergere in fase e il modulo $\left|\vec{M}_\perp\right|$ diminuisce nuovamente. La scomparsa della magnetizzazione trasversa non implica il ristabilimento dell'equilibrio termodinamico: il recupero della magnetizzazione longitudinale $M_z\to M_0$ avviene su scala temporale $T_1$.
+
+In conclusione, la sequenza \textit{spin-echo} (impulsi $\pi/2$ e $\pi$) sfrutta la rifocalizzazione
+per eliminare l'effetto delle disomogeneità statiche di campo sull'ampiezza del segnale, consentendo,
+in condizioni ideali, una misura del rilassamento trasversale intrinseco $T_2$.
+
+\subsection{Analisi della fase} \label{Analisi-della-fase}
+
+È possibile descrivere matematicamente il meccanismo di rifocalizzazione della sequenza \textit{spin-echo} studiando l'evoluzione della fase degli isocromati nel sistema di riferimento rotante.
+
+Si assuma che l'istante $t = \SI{0}{\second}$ coincida con il termine dell'impulso di eccitazione a $\pi/2$. La fase accumulata da uno spin soggetto a una disomogeneità locale di campo statico $\Delta B$ evolve linearmente nel tempo secondo la legge:
+
+\[
+\phi\!\left(t\right) = -\gamma \Delta B\, t
+\]
+
+dove $\gamma$ è il rapporto giromagnetico. Dopo un intervallo di tempo $\tau$, immediatamente prima dell'applicazione dell'impulso di rifocalizzazione, la fase accumulata è:
+
+
+\[
+\phi\!\left(\tau^-\right) = -\gamma\Delta B\,\tau
+\]
+
+L'impulso a $\pi$, tipicamente applicato lungo l'asse $x'$, agisce come una riflessione nel piano trasverso rispetto a tale asse. Questo comporta l'inversione istantanea della fase dello spin:
+
+\[
+\phi\!\left(\tau^+\right) = -\phi\!\left(\tau^-\right) = \gamma \Delta B\, \tau
+\]
+
+Poiché l'impulso RF non altera le disomogeneità statiche del campo principale ($\Delta B$ rimane costante), terminato l'impulso la fase riprende a evolvere con la medesima pendenza negativa. Utilizzando $\phi(\tau^+)$ come nuova condizione iniziale, l'evoluzione temporale per $t > \tau$ diventa:
+
+\[
+\phi\!\left( t \right) = -\gamma \Delta B \left(t - \tau\right) + \gamma \Delta B\, \tau = \gamma \Delta B \left(2\tau - t\right)
+\]
+
+\[
+\phi(t) = \phi(\tau^+) - \gamma \Delta B (t - \tau) = \gamma \Delta B \, \tau - \gamma \Delta B \, t + \gamma \Delta B \, \tau = \gamma \Delta B (2\tau - t)
+\]
+
+Rappresentando questa evoluzione in un diagramma temporale (\autoref{fig:7_SpinEchoImpPhase}), si distinguono due tratti rettilinei paralleli per ogni isocromato:
+
+\begin{itemize}[noitemsep]
+    \item Il primo tratto, per $t \in [0, \tau]$, descrive lo sfasamento (\textit{dephasing}) da $0$ a $-\gamma \Delta B \tau$;
+    \item Il secondo tratto, per $t > \tau$, rappresenta il recupero della fase (\textit{rephasing}), partendo dal valore positivo simmetrico $\gamma \Delta B \tau$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_SpinEchoImpPhase.tex}
+    \end{adjustbox}
+    \caption{Diagrammi della fase dopo l'applicazione dell'impulso a \(\pi/2\)}
+    \label{fig:7_SpinEchoImpPhase}
+\end{figure}
+
+Sebbene ogni spin percepisca un $\Delta B$ diverso (e dunque una diversa pendenza nel diagramma), le rette che descrivono l'evoluzione post-impulso sono tutte destinate a intersecare l'asse delle ascisse nel medesimo istante, producendo l'\textit{echo} (\autoref{fig:7_PhasesNullEcho}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_PhasesNullEcho.tex}
+    \end{adjustbox}
+    \caption{Per tutti gli spin le fasi si annullano nello stesso istante}
+    \label{fig:7_PhasesNullEcho}
+\end{figure}
+
+Imponendo matematicamente la condizione di fase nulla, si ottiene:
+
+\[
+\phi\left( t \right) = 0 \Leftrightarrow \Delta B(2\tau - t) = 0 \Leftrightarrow t = 2\tau
+\]
+
+Indipendentemente dal valore di $\Delta B$, l'istante in cui la fase di ciascuno spin si annulla è esattamente $t = 2\tau$. In questo preciso momento, tutte le componenti della magnetizzazione trasversa tornano ad allinearsi perfettamente, massimizzando il segnale macroscopico e generando l'\textbf{echo} al tempo $T_E = 2\tau$.
+
+
+In sintesi, la dinamica della sequenza può essere così schematizzata:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Generazione e dephasing ($0 < t \leq \tau$)}: l'impulso a $\pi/2$ genera la magnetizzazione trasversa, che decade rapidamente seguendo un inviluppo esponenziale con costante di tempo $T_2^*$;
+    \item \textbf{Inversione ($t = \tau$)}: l'impulso a $\pi$ inverte il segno delle fasi senza alterare le frequenze di precessione;
+    \item \textbf{Rephasing ($\tau < t \leq 2\tau$)}: gli spin recuperano progressivamente lo sfasamento accumulato; il segnale ricomincia a crescere seguendo specularmente l'inviluppo $T_2^*$.
+    \item \textbf{Formazione dell'echo ($t = TE = 2\tau$)}: avviene la rifocalizzazione completa. L'ampiezza massima raggiunta dal segnale di echo non dipende dalle disomogeneità statiche, ma è dettata esclusivamente dal decadimento intrinseco $T_2$ (\autoref{fig:7_SpinEchoSignalSequence}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_SpinEchoSignalSequence.tex}
+    \end{adjustbox}
+    \caption{Sequenza spin-echo e segnale registrato}
+    \label{fig:7_SpinEchoSignalSequence}
+\end{figure}
+
+La \autoref{fig:hahn_echo_grid} illustra, attraverso una sequenza di \textit{frame}, il movimento tridimensionale degli isocromati durante l'intera applicazione della sequenza \textit{spin-echo}.
+
+\input{Data/7_MRISignal_SpinEcho}
+
+\subsection{Misura sperimentale del tempo di rilassamento trasversale}
+\label{subsec:misura-T2}
+
+In una sequenza spin-echo, durante l'evoluzione libera successiva all'impulso a $\pi/2$, l'inviluppo del segnale decresce con la costante di tempo apparente $T_2^*$. Poiché questo parametro è dominato dal contributo delle disomogeneità del campo statico ($T_2'$) molto maggiori delle interazioni spin-spin ($T_2$), la semplice acquisizione della \textit{Free Induction Decay} (FID) non consente di valutare il \textbf{vero tempo di rilassamento trasversale intrinseco} del tessuto, $T_2$. Gli spin all'interno del campione, pur appartenendo a isocromati che precessano alla stessa frequenza, presentano fasi iniziali influenzate dalle disomogeneità di campo $\Delta B$, che causano un rapido sfasamento e una conseguente perdita di coerenza macroscopica.
+
+Tuttavia, le disomogeneità statiche non influenzano i processi stocastici e microscopici di interazione spin-spin. Pertanto, il decadimento irreversibile governato da $T_2$ agisce ininterrottamente in \textit{background} durante l'intera esecuzione della sequenza, sia nella fase di sfasamento che in quella di rifocalizzazione. L'ampiezza del segnale è dunque modulata da un fattore esponenziale che dipende da $T_2$:
+
+\[
+M_{\perp}\!\left(t\right) \propto \exp\!\left(-\dfrac{t}{T_2}\right)
+\]
+
+Il processo di rifocalizzazione della sequenza spin-echo compensa esattamente il \textit{dephasing} spaziale al tempo $t = T_E = 2\tau$, ma non può in alcun modo invertire la perdita di coerenza termodinamica spin-spin. Ne consegue che l'ampiezza massima del segnale di echo non recupera il valore di magnetizzazione iniziale, ma risulta modulata (e attenuata) dal tempo $T_2$:
+
+\[
+M_{\perp}\!\left(T_E\right) \propto \exp\!\left(-\dfrac{T_E}{T_2}\right)
+\]
+
+Questo fenomeno fornisce la strategia risolutiva per la \textbf{misura sperimentale di $T_2$}. Il metodo standard consiste nell'acquisire il segnale ripetendo la sequenza per diversi valori del tempo di echo $T_E$ (variando l'intervallo $\tau$). In alternativa, si possono generare treni di echi consecutivi mediante sequenze multi-echo (come la \textit{Carr-Purcell-Meiboom-Gill}, o CPMG). L'intensità del segnale di echo, registrata dalle antenne, segue infatti un andamento esponenziale decrescente con costante di tempo $T_2$.
+
+Il segnale ricevuto dalle bobine viene demodulato, campionato dal convertitore a\-na\-lo\-gi\-co-di\-gi\-ta\-le (ADC) e analizzato (\autoref{fig:7_AntenneQuadConf}). Estraendo l'intensità di picco dei vari echi misurati a differenti $T_E$, si ottiene una serie di punti che descrivono l'andamento della magnetizzazione trasversa modulata da $T_2$.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_AntenneQuadConf.tex}
+    \end{adjustbox}
+    \caption{Elaborazione del segnale registrato}
+    \label{fig:7_AntenneQuadConf}
+\end{figure}
+
+Attraverso un'operazione di \textit{curve fitting} (regressione esponenziale) sui valori massimi registrati, è possibile stimare con precisione la costante di decadimento $T_2$ specifica del tessuto investigato, depurata da qualsiasi artefatto introdotto dal parametro $T_2^*$. In sintesi, l'applicazione strategica degli impulsi a radiofrequenza permette di separare la perdita di coerenza reversibile (dovuta ai limiti strumentali della macchina) dalla perdita irreversibile (legata alle proprietà biofisiche del campione).
+
+\section{Multiple spin-echo}\label{multiple-spin-echo}
+
+Esistono due principali strategie per la stima del tempo di rilassamento trasversale $T_{2}$ mediante sequenze di tipo \textit{spin-echo}, entrambe basate sull'acquisizione di segnali con tempi di eco differenti.  L'idea generale è che, rifocalizzando ripetutamente la magnetizzazione mediante impulsi a $\pi$, sia possibile ottenere una serie di echi successivi la cui ampiezza segue una legge esponenziale decrescente dominata dal vero tempo di rilassamento trasversale $T_2$.
+
+Le due famiglie principali di sequenze basate su questo principio sono: 
+ 
+\begin{enumerate}[noitemsep] 
+    \item \textbf{Multiple Spin-Echo tradizionale (Carr-Purcell)}: si basa sulla ripetizione della sequenza spin echo, con impulsi di rifocalizzazione applicati lungo lo stesso asse dell'impulso di eccitazione (es. tutti lungo l'asse $x'$). Applicando gli impulsi a $\pi$ agli istanti $\tau, 3\tau, 5\tau, \dots$, si genera una serie di echi ai tempi: 
+          \[
+          T_{E,1}=2\tau,\quad T_{E,2}=4\tau,\quad T_{E,3}=6\tau,\quad \dots
+          \]
+    dove $\tau$ è l'intervallo temporale tra l'impulso iniziale a $\pi/2$ e il primo impulso a $\pi$. 
+           
+    \item \textbf{Sequenza CPMG (Carr–Purcell–Meiboom–Gill)}: rappresenta un'evoluzione più robusta e oggi universalmente adottata. La differenza fondamentale risiede nella fase degli impulsi di rifocalizzazione: se l'eccitazione avviene lungo l'asse $x'$, gli impulsi a $\pi$ vengono applicati lungo l'asse ortogonale $y'$. Questa variazione strategica compensa le inevitabili imperfezioni strumentali nell'angolo di \textit{flip} degli impulsi RF, prevenendo l'accumulo sistematico di errori di fase e garantendo un segnale molto più stabile per un numero elevato di echi. 
+\end{enumerate} 
+
+
+In entrambe le sequenze, l'ampiezza del $k$-esimo eco può essere modellata analiticamente come: 
+
+\[
+s\!\left(T_{E,k}\right) \propto \exp\!\left(-\dfrac{T_{E,k}}{T_2}\right)
+\]
+
+L'analisi dell'inviluppo che unisce i picchi degli echi (tramite un'operazione di \textit{curve fitting} esponenziale) permette di ricavare il valore di $T_2$ del tessuto, eliminando completamente l'influenza delle disomogeneità statiche del campo magnetico ($T_2'$). 
+
+\subsection{Applicazione multipla della sequenza spin-echo}\label{applicazione-multipla-della-sequenza-spin-echo}
+
+Una strategia classica per misurare il tempo di rilassamento trasversale $T_2$ consiste nell'eseguire due distinte sequenze \textit{spin-echo} sullo stesso volume, variando esclusivamente il tempo di interazione tra gli impulsi, dunque con tempi di \textit{echo} diversi (\autoref{fig:7_DoubleSpinEcho}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_DoubleSpinEcho.tex}
+    \end{adjustbox}
+    \caption{Sequenze spin-echo con tempi di eco diversi}
+    \label{fig:7_DoubleSpinEcho}
+\end{figure}
+
+Assumendo che la magnetizzazione longitudinale sia completamente recuperata prima di ogni eccitazione, l'ampiezza dei segnali di \textit{echo} registrati ($s_1$ e $s_2$) è proporzionale alla magnetizzazione trasversa residua: 
+
+\[
+s\!\left(T_{E_1}\right) \propto M_\perp\!\left(T_{E_1}\right) \propto \exp\!\left(-\dfrac{T_{E_1}}{T_2}\right), \quad
+s\!\left(T_{E_2}\right) \propto M_\perp\!\left(T_{E_2}\right) \propto \exp\!\left(-\dfrac{T_{E_2}}{T_2}\right)
+\]
+
+Poiché entrambe le sequenze iniziano dalla medesima magnetizzazione trasversa (dopo completo recupero longitudinale), i fattori di proporzionalità sono identici (\(\exp\!\left( - t/T_{2} \right)\)). Effettuando il rapporto tra le due ampiezze, si eliminano le costanti legate alla densità protonica e alla sensibilità della bobina, isolando la dipendenza dal rilassamento:
+
+\[
+\dfrac{s\!\left(T_{E_2}\right)}{s\!\left(T_{E_1}\right)} = \dfrac{\exp\!\left(-\dfrac{T_{E_2}}{T_2}\right)}{\exp\!\left(-\dfrac{T_{E_1}}{T_2}\right)} = \exp\!\left(-\dfrac{T_{E_2}-T_{E_1}}{T_2}\right)
+\]
+
+Definendo per semplicità di notazione \(s_{1} = s\!\left(T_{E_1}\right)\) e \(s_{2} = s\!\left(T_{E_2}\right)\), si ottiene:
+
+\[
+\dfrac{s_{2}}{s_{1}} = \dfrac{\exp\left( - \dfrac{T_{E_{2}}}{T_{2}} \right)}{\exp\left( - \dfrac{T_{E_{1}}}{T_{2}} \right)} = \exp\left( - \dfrac{T_{E_{2}} - T_{E_{1}}}{T_{2}} \right)
+\]
+
+Invertendo la relazione tramite l'operatore logaritmico, si ricava la formula per la stima sperimentale di $T_2$:
+
+\[
+T_{2} = -\dfrac{T_{E_{2}} - T_{E_{1}}}{\log\left( \dfrac{s_{2}}{s_{1}} \right)} = -\dfrac{T_{E_{2}} - T_{E_{1}}}{\log\left( s_{2} \right) - \log\left( s_{1} \right)}
+\]
+
+Questa relazione consente una stima sperimentale di $T_2$ a partire da due sole misure del segnale echo.
+
+Sebbene analiticamente semplice, questa metodica presenta due vincoli critici per la precisione della misura: 
+ 
+\begin{itemize}[noitemsep] 
+    \item \textbf{Recupero della magnetizzazione ($T_R$)}: affinché il fattore di proporzionalità $M_0$ sia identico in entrambe le acquisizioni, è necessario attendere un tempo di ripetizione $T_R \geq 5T_1$ tra le sequenze. Un'attesa inferiore comporterebbe una pesatura in $T_1$ differente, invalidando il rapporto tra i segnali; 
+    \item \textbf{Sensibilità al rumore}: la stima è estremamente sensibile all'errore stocastico. Se il rapporto segnale/rumore (SNR) è basso, specialmente per il secondo echo ($s_2$), la fluttuazione del logaritmo può introdurre una forte incertezza nel calcolo di $T_2$. 
+\end{itemize} 
+
+Per ovviare a questi limiti, nella pratica moderna si preferiscono le sequenze multi-echo (CPMG), che campionano l'intera curva di decadimento in un unico $T_R$, riducendo i tempi di scansione e migliorando la robustezza statistica della stima. 
+
+\subsection{Sequenze multi-echo e treno di echi}
+
+Per ottimizzare la stima del tempo di rilassamento trasversale $T_2$ e campionare l'intera curva di decadimento in un'unica acquisizione, si utilizzano sequenze in grado di generare un cosiddetto \textbf{treno di echi} (\textit{echo train}). L'idea fondamentale è che, applicando una serie di impulsi di rifocalizzazione a $\pi$ dopo un'unica eccitazione a $\pi/2$, sia possibile ottenere una successione di segnali la cui ampiezza massima è governata esclusivamente dal decadimento $T_2$ intrinseco.
+
+Dopo l'impulso iniziale a $\pi/2$, la magnetizzazione trasversa:
+
+\[
+M_\perp\!\left(t\right) = M_\perp\!\left(0\right) \exp\!\left(-\dfrac{t}{T_2}\right)
+\]
+
+viene rifocalizzata periodicamente da impulsi a $\pi$, a istanti $\tau_k$, producendo echi diversi ai tempi:
+
+\[
+T_{E_1} = 2\tau_1, \
+T_{E_2} = 2\left(\tau_1 + \tau_2\right), \
+T_{E_3} = 2\left(\tau_1 + \tau_2 + \tau_3\right), \ \dots \ , T_{E_N}=2\left(\tau_1 + \tau_2 + \tau_3 + \dots+\tau_N\right)
+\]
+
+Nel caso standard di impulsi equispaziati, l'intervallo tra l'eccitazione e il primo impulso di rifocalizzazione è $\tau$, mentre l'intervallo tra gli impulsi a $\pi$ successivi è $2\tau$ (\autoref{fig:7_MultipleSpinEcho}). I tempi di echo ($T_{E,k}$) formano quindi una progressione lineare:
+
+\[
+T_{E_k} = 2k\tau
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_MultipleSpinEcho.tex}
+    \end{adjustbox}
+    \caption{Sequenza multiple spin-echo}
+    \label{fig:7_MultipleSpinEcho}
+\end{figure}
+
+Esistono due varianti principali per l'implementazione di questo treno di echi, che differiscono per la gestione della fase degli impulsi RF: 
+ 
+\begin{enumerate}[noitemsep]
+    \item \textbf{Sequenza di Carr-Purcell (CP)}: gli impulsi di rifocalizzazione sono applicati lungo lo stesso asse dell'eccitazione (es. tutti lungo $x'$). Questo causa un'inversione della polarità della magnetizzazione a ogni echo ($\hat{\imath}_{y'} \to -\hat{\imath}_{y'} \to \hat{\imath}_{y'}$). Tuttavia, questa sequenza è estremamente sensibile alle imperfezioni degli impulsi RF: piccoli errori nell'angolo di rotazione si accumulano, portando a una stima errata di $T_2$;
+     
+    \item \textbf{Sequenza CPMG (Carr–Purcell–Meiboom–Gill)}: è la variante utilizzata nella pratica clinica. Gli impulsi a $\pi$ sono sfasati di $\pi/2$ rispetto all'eccitazione (es. eccitazione su $x'$, rifocalizzazione su $y'$). Questa configurazione (\autoref{fig:MultiSpinEchoFrame}) permette di compensare gli errori di \textit{flip angle} a ogni echo di ordine pari, garantendo una rifocalizzazione stabile anche per treni di echi molto lunghi (oltre 50-100 echi) \cite{meiboom1958modified, carr1954effects}. 
+\end{enumerate}
+
+L'acquisizione di un intero treno di echi offre vantaggi significativi rispetto al metodo a due punti: 
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Robustezza statistica}: disponendo di molti punti sperimentali, la stima di $T_2$ tramite regressione esponenziale (o \textit{curve fitting}) minimizza l'impatto del rumore elettronico su ogni singolo echo;
+    \item \textbf{Efficienza temporale}: si ottiene l'intera curva di decadimento in un unico Tempo di ripetizione ($T_R$), riducendo drasticamente la durata complessiva dell'esame. 
+    \item \textbf{Risoluzione}: scegliendo un $\tau$ breve (es. \SI{10}{\milli\second}), è possibile mappare con precisione tessuti con tempi di rilassamento molto diversi tra loro. 
+\end{itemize} 
+ 
+L'inviluppo risultante dal treno di echi rappresenta il decadimento esponenziale regolato dalla costante di tempo $T_2$, isolato dalle disomogeneità statiche del campo magnetico che caratterizzano invece il tempo apparente $T_2^*$.
+
+\input{Data/7_MRISignal_Rifoc}
+
+\subsection{Stima del tempo di rilassamento trasversale con OLS}
+\label{stima-tempo-T2-n-misurazioni}
+
+L'acquisizione di un treno di $N$ echi fornisce una serie di campioni della magnetizzazione trasversa agli istanti discreti $t_i = i T_E$ (con $i = 1, \dots, N$ e $T_E$ il tempo di echo). Poiché ogni echo è rifocalizzato mediante un impulso a $\pi$, le disomogeneità statiche del campo principale non contribuiscono al decadimento del segnale, che è governato unicamente dal tempo di rilassamento trasversale $T_2$. Pertanto, l'inviluppo degli echi segue il modello esponenziale:
+
+\[
+s\!\left(t\right) \propto M_\perp\!\left(t\right) = M_0 \exp\!\left(-\dfrac{t}{T_2}\right)
+\]
+
+Il segnale \(s_m\!\left( t \right)\) misurato coincide con il modello scelto per descrivere il comportamento del vettore di magnetizzazione ($s\!\left(t\right)$), a cui si somma un termine di errore $\varepsilon$, supposto essere additivo:
+
+\[
+s_m\!\left( t \right) = M_0 \exp\left( - \dfrac{t}{T_{2}} \right) + \varepsilon
+\]
+
+Il modello non corrisponde esattamente alle misure sperimentali. Campionando il segnale ai tempi $t_i = iT_E$, si ottiene:
+
+\[
+s_i = s_m\!\left(t_i\right) = M_0 \exp\!\left(-\dfrac{iT_E}{T_2}\right) + \varepsilon_i
+\]
+
+dove $\varepsilon_i$ rappresenta un errore additivo dovuto a rumore elettronico, incertezza di misura e approssimazioni del modello. Assumendo $M_0$ costante (tutti gli echi provengono dalla medesima eccitazione), il modello è una classica esponenziale decrescente perturbata da rumore.
+
+\subsubsection{Soluzione ai minimi quadrati e proprietà statistiche}
+
+Per stimare il tempo $T_2$ dalle $N$ misurazioni si applica il metodo degli \textbf{Ordinary Least Squares (OLS)}. Per linearizzare la relazione tra il segnale misurato e il parametro di interesse, si applica il logaritmo naturale ai dati (limitatamente ai campioni $s_i > 0$):
+
+\[
+y_i = \log\!\left(s_i\right), \quad i = 1, \ldots, N
+\]
+
+si ottiene il modello approssimato:
+
+\[
+y_i \simeq \log\!\left(M_0\right) - \dfrac{iT_E}{T_2} + \varepsilon'_i, \quad i = 1, \ldots, N
+\]
+
+dove \(\varepsilon_{i}'\) è un termine di errore additivo dipendente dal logaritmo dell'errore \(\varepsilon_{i}\). 
+
+Si definiscono  le variabili del modello lineare $y = mx + q$ come segue: 
+
+\begin{itemize}[noitemsep] 
+    \item $x_i = i T_E$ (variabile indipendente, il tempo); 
+    \item $m = -1/T_2$ (pendenza della retta); 
+    \item $q = \log\!\left(M_0\right)$ (intercetta, legata alla densità protonica). 
+\end{itemize}
+
+Mediante \(N\) misurazioni si ottiene un campione di $N$ coppie \(\left( y_{i},x_{i} \right), i=1,2,\dots, N\), legati dalla relazione:
+
+\[
+y_i = mx_i + q + \varepsilon_i, \quad i = 1, \ldots, N
+\]
+
+Per ogni campione si ottiene una relazione lineare tra \(y\) e i coefficienti \(m\) e \(q\) della regressione. Il sistema di equazioni può essere scritto in forma matriciale:
+
+\[
+\begin{cases}
+y_{1} = mx_{1} + q + \varepsilon_{1} \\
+y_{2} = mx_{2} + q + \varepsilon_{2} \\
+\dots \\
+y_{N} = mx_{N} + q + \varepsilon_{N}
+\end{cases} 
+\]
+
+Si introduce il \textbf{vettore delle misure}:
+
+\[
+\vec{y} =
+\begin{pmatrix}
+y_1 \\
+y_2 \\
+\vdots \\
+y_N
+\end{pmatrix}
+\]
+
+Si introduce la matrice dei coefficienti o \textbf{design matrix} ($N \times 2$):
+
+\[
+\mathbf{X} =
+\begin{pmatrix}
+x_1 & 1 \\
+x_2 & 1 \\
+\vdots & \vdots \\
+x_N & 1
+\end{pmatrix}
+\]
+
+si definisce il \textbf{vettore delle incognite}, spesso indicato con il simbolo \(\vec{\vartheta}\), con due sole componenti:
+
+\[
+\vec{\vartheta} =
+\begin{pmatrix}
+m \\
+q
+\end{pmatrix}
+\]
+
+Infine, si introduce il vettore degli errori:
+
+\[
+\vec{\varepsilon} =
+\begin{pmatrix}
+\varepsilon_1 \\
+\varepsilon_2 \\
+\vdots \\
+\varepsilon_N
+\end{pmatrix}
+\]
+
+Il modello lineare è:
+
+\[
+\vec{y} = \mathbf{X} \vec{\vartheta} + \vec{\varepsilon}
+\]
+
+In generale, questa equazione è valida per ogni tipologia di regressione lineare e, dunque, anche il metodo proposto per valutare \(T_{2}\) è valido.
+
+Poiché la matrice $\mathbf{X}$, essendo del tipo \(N \times 2\), non è invertibile, dunque il sistema è sovradeterminato (avendo più equazioni che incognite e, in presenza di rumore, nessuna soluzione esatta). Bisogna individuare lo stimatore $\hat{\vec{\vartheta}}$ che minimizza la norma quadratica dei residui $S\!\left(\vec{\vartheta}\right) =\left\|\vec{y} - \vec{\hat{y}} \right\|^2 = \left\|\vec{y} - \mathbf{X}\vec{\vartheta}\right\|^2$. In generale, la matrice dei coefficienti nel metodo dei minimi quadrati è di \(N \times M\), dove \(M\) è il numero delle incognite ed \(N\) quello delle misure. In generale, risulta:
+
+\[
+\mathbf{X}\in\mathbb{R}^{N \times M}, \quad \vec{\vartheta}\in\mathbb{R}^{M}, \quad \vec{y}\in\mathbb{R}^{N}, \quad N > M
+\]
+
+Sia \({\vec{\vartheta}}^{*}\) il valore vero dei parametri incogniti; la seguente equazione rappresenta il valore vero delle osservazioni:
+
+\[
+{\vec{y}}^{*} = \mathbf{X}{\vec{\vartheta}}^{*}
+\]
+
+Gli elementi del vettore delle misure \(\vec{y}\) sono affetti da rumore approssimabile a variabili aleatorie \(\varepsilon_{i}\). Si vuole trovare il vettore \(\hat{\vec{\vartheta}}\) tale da minimizzare l'errore quadratico medio tra le previsioni teoriche e i dati sperimentali, ovvero:
+
+\[
+\hat{\vec{\vartheta}} = {\arg{\min_{\vec{\vartheta}}\left\| \vec{\varepsilon} \right\|}^{2}} = \arg{\min_{\vec{\vartheta}}\left\| \vec{y} - \mathbf{X}\vec{\vartheta} \right\|^{2}}
+\]
+
+I parametri \(\hat{\vec{\vartheta}}\) devono rendere minima la distanza tra le misure \(\vec{y}\) e le previsioni del modello \(\mathbf{X}\vec{\vartheta}\).
+
+La quantità \(\left\| \vec{y} - \mathbf{X}\vec{\vartheta} \right\|^{2}\) può essere scritta in forma matriciale come:
+
+\[
+\left\| \vec{y} - \mathbf{X}\vec{\vartheta} \right\|^{2} = \left( \vec{y} - \mathbf{X}\vec{\vartheta} \right)^{T}\left( \vec{y} - \mathbf{X}\vec{\vartheta} \right)
+\]
+
+Si indica con \(S\!\left( \vec{\vartheta} \right) = \left\| \vec{y} - \mathbf{X}\vec{\vartheta} \right\|^{2}\), l'ultima relazione si scrive come:
+
+\[
+S\!\left( \vec{\vartheta} \right) = \left( \vec{y} - \mathbf{X}\vec{\vartheta} \right)^{T}\left( \vec{y} - \mathbf{X}\vec{\vartheta} \right)
+\]
+
+Svolgendo il trasposto e i prodotti si ha:
+
+\[
+S\!\left( \vec{\vartheta} \right) = \left( \vec{y} - \mathbf{X}\vec{\vartheta} \right)^{T}\left( \vec{y} - \mathbf{X}\vec{\vartheta} \right) = \left( {\vec{y}}^{T} - {\vec{\vartheta}}^{T}{\mathbf{X}}^{T} \right)\left( \vec{y} - \mathbf{X}\vec{\vartheta} \right) = {\vec{y}}^{T}\vec{y} - {\vec{y}}^{T}\mathbf{X}\vec{\vartheta} - {\vec{\vartheta}}^{T}{\mathbf{X}}^{T}\vec{y} + {\vec{\vartheta}}^{T}{\mathbf{X}}^{T}\mathbf{X}\vec{\vartheta}
+\]
+
+Poiché $S(\vec{\vartheta})$ è uno scalare, ogni suo termine deve essere uno scalare. Si nota che:
+
+\[
+\vec{y}^T\mathbf{X}\vec{\vartheta} = (\vec{y}^T\mathbf{X}\vec{\vartheta})^T = \vec{\vartheta}^T\mathbf{X}^T\vec{y}
+\]
+
+Le quantità \({\vec{y}}^{T}\mathbf{X}\vec{\vartheta}\) e \({\vec{\vartheta}}^{T}{\mathbf{X}}^{T}\vec{y}\) possono essere sommati tra loro, ottenendo:
+
+\[
+S\!\left(\vec{\vartheta}\right) = \vec{y}^T\vec{y} - 2\vec{\vartheta}^T\mathbf{X}^T\vec{y} + \vec{\vartheta}^T\mathbf{X}^T\mathbf{X}\vec{\vartheta}
+\]
+
+Minimizzare il valore quadratico medio equivale a uguagliare a zero la derivata della quantità \(S\!\left( \vec{\vartheta} \right)\):
+
+\[
+\dfrac{\partial S\!\left( \vec{\vartheta} \right)}{\partial\vec{\vartheta}} = 0 \Leftrightarrow 2\mathbf{X}^T\mathbf{X}\vec{\vartheta} - 2\mathbf{X}^T\vec{y}  = 0 \Leftrightarrow \mathbf{X}^T\mathbf{X}\vec{\vartheta} = \mathbf{X}^T\vec{y}
+\]
+
+Moltiplicando a destra e a sinistra per \(\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}\), si ottiene l'equazione per la soluzione \textit{ordinary least squares}:
+
+\[
+\hat{\vec{\vartheta}} = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\vec{y}
+\]
+
+Assumendo errore a media nulla:
+
+\[
+E\left[ \vec{\varepsilon} \right] = \vec{0}
+\]
+
+La covarianza della stima è:
+
+\[
+E\left[ \vec{\varepsilon}{\vec{\varepsilon}}^{T} \right] = \sigma^{2}\mathbf{I}
+\]
+
+Si dimostra che la media della soluzione OLS coincide con il valore vero dei parametri incogniti \({\vec{\vartheta}}^{*}\), infatti la media di \(\hat{\vec{\vartheta}}\) è data da:
+
+\[
+E\left[ \hat{\vec{\vartheta}} \right] = E\left[ \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\vec{y} \right]
+\]
+
+Ma \(\vec{y} = \mathbf{X}{\vec{\vartheta}}^{*} + \vec{\varepsilon}\); inoltre la matrice di design non contiene variabili aleatorie, quindi, può essere portato fuori dall'operazione di media statistica:
+
+\[
+E\left[ \hat{\vec{\vartheta}} \right] = E\left[ \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\vec{y} \right] = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}E\left[ \vec{y} \right] = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}E\left[ \mathbf{X}{\vec{\vartheta}}^{*} + \vec{\varepsilon} \right] =
+\]
+
+Per la linearità dell'operatore valor medio si ha:
+
+\[
+= \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\left( \mathbf{X}E\left[ {\vec{\vartheta}}^{*} \right] + E\left[ \vec{\varepsilon} \right] \right)
+\]
+
+Il valore vero delle incognite \({\vec{\vartheta}}^{*}\) è un parametro fisso, dunque, non è affetto da rumore e non è una variabile aleatoria, per cui, la media di \({\vec{\vartheta}}^{*}\) coincide con il suo valore reale. Per ipotesi il rumore è a media nulla, per cui:
+
+\[
+E\left[ \hat{\vec{\vartheta}} \right] = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\mathbf{X}{\vec{\vartheta}}^{*}
+\]
+
+Per definizione di matrice inversa risulta:
+
+\[
+E\left[ \hat{\vec{\vartheta}} \right] = {\vec{\vartheta}}^{*}
+\]
+La stima di $T_2$ tramite regressione lineare standard (OLS) risulta matematicamente non polarizzata (unbiased) solo nel modello puramente lineare. Tuttavia, l'operazione di linearizzazione tramite logaritmo introduce una distorsione. Per la disuguaglianza di Jensen, il valore atteso del logaritmo non coincide con il logaritmo del valore atteso. Il termine di rumore trasformato assume una media non nulla, introducendo un bias eteroschedastico che porta a sottostimare sistematicamente $T_2$. Per analisi rigorose, l'uso di algoritmi di regressione non lineare (NLLS) risulta quindi preferibile.
+
+Si calcola, ora, la matrice di covarianza; secondo la definizione si ha:
+
+\[
+\begin{aligned}
+E\!\left[\left(\hat{\vec{\vartheta}} - \vec{\vartheta}^{*}\right)\left(\hat{\vec{\vartheta}} - \vec{\vartheta}^{*}\right)^{T}\right]=&E\Big[\left(\left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\left( \mathbf{X}\vec{\vartheta}^{*} + \vec{\varepsilon} \right) - \vec{\vartheta}^{*}\right)\Big(\left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\Big( \mathbf{X}\vec{\vartheta}^{*} + \\
+& + \vec{\varepsilon} \Big)- \vec{\vartheta}^{*}\Big)^{T}\Big] =
+\end{aligned}
+\]
+
+Svolgendo i prodotti si ha:
+
+\[
+\begin{aligned}
+&= E\Big[
+    \left(\left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\mathbf{X}\,\vec{\vartheta}^{*} + \left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\vec{\varepsilon} - \vec{\vartheta}^{*}\right) \Big(\left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\mathbf{X}\,\vec{\vartheta}^{*} + \\
+    & + \left( \mathbf{X}^{T}\mathbf{X} \right)^{-1}\mathbf{X}^{T}\vec{\varepsilon} - \vec{\vartheta}^{*}\Big)^{T}\Big] =
+\end{aligned}
+\]
+
+Per la proprietà della matrice inversa, si ha:
+
+\[
+= E\left[ \left( {\vec{\vartheta}}^{*} + \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\vec{\varepsilon} - {\vec{\vartheta}}^{*} \right)\left( {\vec{\vartheta}}^{*} + \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\vec{\varepsilon} - {\vec{\vartheta}}^{*} \right)^{T} \right]=
+\]
+
+Semplificando e svolgendo i prodotti si ha:
+
+\[\begin{aligned}
+&= E\left[ 
+  \left( (\mathbf{X}^{T}\mathbf{X})^{-1}\mathbf{X}^{T}\vec{\varepsilon} \right)
+  \left( (\mathbf{X}^{T}\mathbf{X})^{-1}\mathbf{X}^{T}\vec{\varepsilon} \right)^{T} 
+\right] = E\left[ 
+  \left( (\mathbf{X}^{T}\mathbf{X})^{-1}\mathbf{X}^{T}\vec{\varepsilon} \right)
+  \left( \vec{\varepsilon}^{T}\mathbf{X}(\mathbf{X}^{T}\mathbf{X})^{-T} \right)
+\right] = \\
+&= 
+\left(\mathbf{X}^{T}\mathbf{X}\right)^{-1}\mathbf{X}^{T}
+E\!\left[ \vec{\varepsilon}\vec{\varepsilon}^{T} \right]
+\mathbf{X}(\mathbf{X}^{T}\mathbf{X})^{-T}
+\end{aligned}\]
+
+
+Ma, per ipotesi \(E\left[ \vec{\varepsilon}{\vec{\varepsilon}}^{T} \right] = \sigma^{2}\mathbf{I}\), per cui:
+
+\[
+E\left[ \left( \hat{\vec{\vartheta}} - {\vec{\vartheta}}^{*} \right)\left( \hat{\vec{\vartheta}} - {\vec{\vartheta}}^{*} \right)^{T} \right] = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\sigma^{2}\mathbf{I}\mathbf{X}\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- T} = \sigma^{2}\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\mathbf{X}\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- T}
+\]
+
+Dove \({\mathbf{X}}^{T}\mathbf{X}\) è una matrice simmetrica, per cui l'inversa è anch'essa simmetrica, ovvero:
+
+\[
+\left[ \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1} \right]^{T} = \left[ \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{T} \right]^{- 1} = \left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}
+\]
+
+Per cui:
+
+\[
+\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}{\mathbf{X}}^{T}\mathbf{X} = \mathbf{I}
+\]
+
+Di conseguenza:
+
+\[
+E\left[ \left( \hat{\vec{\vartheta}} - {\vec{\vartheta}}^{*} \right)\left( \hat{\vec{\vartheta}} - {\vec{\vartheta}}^{*} \right)^{T} \right] = \sigma^{2}\left( {\mathbf{X}}^{T}\mathbf{X} \right)^{- 1}
+\]
+
+\subsubsection{Considerazioni sull'affidabilità della stima}
+
+La precisione nel calcolo di $T_2$ non dipende solo dall'algoritmo, ma dalla qualità dei dati acquisiti (\autoref{fig:7_expFitting}). In particolare, la stima è considerata affidabile quando:
+
+\begin{itemize}[noitemsep]
+    \item Il numero di echi $N$ è sufficientemente elevato da mediare il rumore;
+    \item Il rapporto segnale/rumore (SNR) è alto, specialmente per gli echi tardivi;
+    \item I tempi di echo coprono un intervallo temporale confrontabile con il valore atteso di $T_2$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \includegraphics{media/7_MRISignal/7_expFitting.eps}
+    \end{adjustbox}
+    \caption{Fitting della curva esponenziale}
+    \label{fig:7_expFitting}
+\end{figure}
+
+Nonostante esistano metodi di \textit{fitting} non lineare più complessi, la regressione OLS sui logaritmi rimane lo standard per la sua velocità computazionale e robustezza nel processamento di mappe parametriche $T_2$ \textit{pixel-by-pixel}.
+
+\section{Inversion Recovery}\label{inversion-recovery}
+
+Le sequenze FID e \textit{spin-echo} sono ottimizzate per la stima dei tempi di rilassamento trasversale $T_2$ e $T_2^*$, ma non permettono una misura diretta e accurata del tempo di rilassamento longitudinale $T_1$. Per la caratterizzazione del $T_1$, la tecnica d'elezione è la sequenza \textit{Inversion Recovery} (IR).
+
+La sequenza IR inizia con un impulso di inversione a $\pi$ ($\SI{180}{\degree}$) che ribalta la magnetizzazione longitudinale lungo l'asse $-z$. Segue un intervallo di tempo libero denominato \textbf{tempo di inversione} ($T_I$), durante il quale la magnetizzazione evolve per tornare all'equilibrio termico. Al termine di $T_I$, viene applicato un impulso a $\pi/2$ ($\SI{90}{\degree}$) per portare la magnetizzazione residua nel piano trasversale e permetterne la rilevazione, spesso completando l'acquisizione con una struttura \textit{spin-echo} (\autoref{fig:7_InversionRecoverySpinEcho}). 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_inversionRecoverySpinEcho.tex}
+    \end{adjustbox}
+    \caption{Sequenza Inversion Recovery con spin-echo}
+    \label{fig:7_InversionRecoverySpinEcho}
+\end{figure}
+
+\subsection{Evoluzione della magnetizzazione longitudinale}
+
+L'evoluzione della componente $M_z$ durante l'intervallo $T_I$ è governata dall'equazione di Bloch per il rilassamento longitudinale:
+
+\[
+\dfrac{dM_z}{dt} = \dfrac{1}{T_1}\left( M_0 - M_z \right)
+\]
+
+dove $M_0$ è il valore di equilibrio della magnetizzazione e $T_1$ il tempo di rilassamento longitudinale.
+
+Assumendo che il tempo di ripetizione della sequenza sia sufficientemente lungo ($T_R \gg T_1$) da permettere il completo recupero della magnetizzazione prima di ogni inversione, la condizione iniziale è $M_z\!\left(0\right) = -M_0$ (\autoref{fig:7_InversionMagnetic}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_InversionMagnetic.tex}
+    \end{adjustbox}
+    \caption{Inversione della magnetizzazione dopo l'impulso a \(\pi\)}
+    \label{fig:7_InversionMagnetic}
+\end{figure}
+
+La soluzione dell'equazione differenziale descrive un recupero esponenziale:
+
+\[
+M_z\!\left(t\right) = M_0 \left[ 1 - 2\exp\left( -\dfrac{t}{T_1} \right) \right]
+\]
+
+L'istante $t=\SI{0}{\second}$ coincide con la fine dell'impulso  $\pi$. L'evoluzione della magnetizzazione trasversa, al variare di $T_1$ è descritta dalla \autoref{fig:7_InversionRecoveryLongMagn}.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_InversionRecoveryLongMagn.tex}
+    \end{adjustbox}
+    \caption{Andamento della componente longitudinale nel tempo.}
+    \label{fig:7_InversionRecoveryLongMagn}
+\end{figure}
+
+Al tempo $t = T_I$, l'impulso a $\pi/2$ trasla l'ampiezza istantanea di $M_z\!\left(T_I\right)$ nel piano trasversale. Il segnale misurato risulta quindi modulato dal valore di recupero longitudinale: 
+
+\[
+s\!\left(T_I\right) \propto \left| M_z\!\left(T_I\right) \right| = M_0 \left| 1 - 2\exp\!\left( -\dfrac{T_I}{T_1} \right) \right| 
+\] 
+
+\subsection{Punto di nullo e la soppressione dei tessuti}
+Dall'analisi del modello di \textit{Inversion Recovery} emerge l'esistenza di un istante critico in cui la magnetizzazione longitudinale, nel suo percorso di ritorno all'equilibrio dopo l'inversione, attraversa lo zero. Se l'impulso di lettura a $\pi/2$ viene applicato esattamente in questo istante, non viene generata alcuna magnetizzazione trasversa: il vettore di magnetizzazione, essendo nullo, non può essere ribaltato nel piano di scansione, e il segnale risultante è nullo.
+
+Poiché ogni tessuto è caratterizzato da un tempo di rilassamento $T_1$ specifico, questa proprietà permette di ottenere un'elevata selettività. Scegliendo opportunamente il tempo di inversione $T_I$, è possibile sopprimere il contributo di un tessuto specifico (ad esempio il grasso o i liquidi), annullandone la magnetizzazione longitudinale ($M_z\!\left(T_I\right) = 0$) prima della fase di lettura. Ne discende che, in un'immagine ottenuta con questa tecnica, il tessuto in questione apparirà scuro, mentre gli altri tessuti, con tempi di rilassamento diversi, contribuiranno al segnale con intensità variabile a seconda del loro $T_1$.
+
+Si consideri l'evoluzione della magnetizzazione longitudinale dopo l'impulso a $\pi$ applicato a $t=0$. Assumendo un recupero completo tra le ripetizioni ($T_R \gg T_1$), la magnetizzazione, al termine dell'impulso di inversione, è orientata lungo $-z$:
+
+\[
+M\!\left(0^{+}\right) = -M_0
+\]
+
+Per $0 < t < T_I$, la magnetizzazione longitudinale evolve secondo la soluzione dell'equazione di Bloch, descritta da:
+
+\[
+M_z\!\left(t\right) = M_0\left[ 1 - 2\exp\left( -\dfrac{t}{T_1} \right) \right], \quad 0 < t < T_I
+\]
+
+Al tempo $t = T_I$, la magnetizzazione longitudinale raggiunge un valore specifico:
+
+\[
+M_z\!\left(T_I\right) = M_0\left( 1 - 2\exp\left( -\dfrac{T_I}{T_1} \right) \right)
+\]
+
+L'impulso a $\pi/2$ ribalta la magnetizzazione residua nel piano trasversale. L'ampiezza iniziale della magnetizzazione trasversa $M_{\perp}$ (e di conseguenza l'intensità del segnale misurato) è proporzionale al valore assoluto della magnetizzazione longitudinale all'istante $T_I$:
+
+
+\[
+M_{\perp}\!\left(T_I^+\right) = \left| M_z\!\left(T_I\right) \right| = M_0 \left| 1 - 2\exp\!\left( -\dfrac{T_I}{T_1} \right) \right|
+\]
+
+Il segnale registrato decade poi con costante $T_2^*$ (o $T_2$ in caso di rifocalizzazione):
+
+\[
+s\!\left(t\right) \propto M_{\perp}\!\left(t\right) =  M_0 \left| 1 - 2\exp\!\left( -\dfrac{T_I}{T_1} \right) \right| \exp\!\left( -\dfrac{t - T_I}{T_2^*} \right), \quad t \ge T_I
+\]
+
+L'ampiezza del segnale misurato è modulata da un fattore dipendente dal tempo di rilassamento longitudinale \(T_1\), \(\left| M_0\left[ 1 - 2\exp\!\left( -T_I/T_1 \right) \right] \right|\). 
+
+Il segnale si annulla (condizione di \textit{null point}) quando il termine tra moduli è pari a zero:
+
+\[
+\left| M_0\left[ 1 - 2\exp\!\left( -\dfrac{T_I}{T_1} \right) \right] \right| = 0 \Leftrightarrow 
+\exp\!\left( -\dfrac{T_I}{T_1} \right) = \dfrac{1}{2}
+\]
+
+Risolvendo rispetto a $T_I$ tramite il logaritmo naturale, si ottiene la relazione fondamentale:
+
+\[
+-\dfrac{T_I}{T_1} = \log\!\left( \dfrac{1}{2} \right)
+\quad \Leftrightarrow \quad
+\dfrac{T_I}{T_1} = \log(2)
+\]
+
+o, in forma esplicita:
+
+\[
+T_I = T_1 \log\!\left(2\right) \simeq 0.693  T_1
+\]
+
+Il tempo di inversione nullo è quindi proporzionale al tempo di rilassamento longitudinale del tessuto che si desidera sopprimere. Questo risultato è noto come \textbf{condizione di null point} ed è alla base di molte sequenze di soppressione selettiva in MRI. Scegliendo un tempo di inversione pari a circa il $69\%$ del $T_1$ del tessuto che si desidera eliminare, il suo contributo all'immagine finale viene rimosso (\autoref{fig:7_InversionRecoveryTransv}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+    \input{Image/7_MRISignal/7_MagnTrasInversionRecovery.tex}
+    \end{adjustbox}
+    \caption{Andamento della componente trasversale nel tempo nell'inversion recovery}
+    \label{fig:7_InversionRecoveryTransv}
+\end{figure}
+
+Mediante la sequenza \textit{inversion recovery}, seguita da una \textit{spin-echo}, note le caratteristiche del tessuto, è possibile calcolare il tempo di inversione necessario per annullarne il contributo alla magnetizzazione trasversale, ottenendo così la soppressione selettiva del segnale indesiderato.
+
+Questa tecnica è alla base di sequenze cliniche fondamentali come la \textbf{STIR} (\textit{Short $T_I$ Inversion Recovery}), utilizzata per la soppressione del grasso, e la \textbf{FLAIR} (\textit{Fluid Attenuated Inversion Recovery}), utilizzata per annullare il segnale dei liquidi stazionari come il liquor cerebrospinale.
+
+\subsection{Uso dell'inversion recovery per la misura del tempo di rilassamento longitudinale}
+
+La sequenza \textit{Inversion Recovery} rappresenta il \textit{gold standard} per la stima quantitativa del tempo di rilassamento longitudinale. Acquisendo una serie di immagini con diversi tempi di inversione $T_I$, è possibile campionare la curva di recupero della magnetizzazione e stimare $T_1$ mediante algoritmi di \textit{fitting} non lineare.
+
+Il modello teorico del segnale in funzione di $T_I$ è espresso da:
+
+\[
+s\!\left(T_I\right) \propto M_0\left[ 1 - 2\exp\!\left(-\dfrac{T_I}{T_1}\right)\right]
+\]
+
+Per ottenere una stima accurata e non polarizzata, la procedura deve soddisfare i seguenti requisiti:
+
+\begin{itemize}
+    \item \textbf{Tempo di ripetizione ($T_R$)}: tra un impulso a $\pi$ e il successivo deve intercorrere un tempo sufficiente a garantire il ritorno all'equilibrio termico della magnetizzazione longitudinale ($TR \gtrsim 5T_1$). In caso contrario, è necessario utilizzare un modello di \textit{fitting} più complesso che includa il termine di recupero incompleto: 
+    \[
+    M_z\!\left(T_I\right) = M_0 \left( 1 - 2\exp\!{\left(-\dfrac{T_I}{T_1}\right)} + \exp\!{\left(-\dfrac{T_R}{T_1}\right)} \right)
+    \]
+    \item \textbf{Problema della magnitudine}: la maggior parte dei sistemi MRI ricostruisce immagini in modulo (\textit{magnitude images}). Questo trasforma la curva di recupero (che passa da valori negativi a positivi) in una curva con spigolo a $T_I = T_1 \log\!\left(2\right)$, rendendo il modello non lineare e più complesso da stimare. In questo caso, la relazione tra segnale e $T_1$ diventa:
+    \[
+    \left|s(T_I)\right| \propto M_0 \left| 1 - 2\exp\left( -\dfrac{T_I}{T_1} \right) \right|
+    \]
+    Per un \textit{fitting} corretto, è necessario recuperare il segno dei campioni acquisiti prima del \textit{null point} ($T_I < T_1 \log\!\left(2\right)$) o utilizzare algoritmi di \textit{fitting} che tengano conto della natura non lineare del modulo;
+    \item \textbf{Campionamento}: per una stima robusta, i valori di $T_I$ devono essere scelti in modo da campionare adeguatamente sia la regione vicina al punto di nullo (massima sensibilità a $T_1$) sia la regione di plateau (per una stima corretta di $M_0$).
+\end{itemize}
+
+L'uso di questa tecnica, sebbene accurato, è limitato nella pratica clinica di routine dagli elevati tempi di scansione richiesti per le acquisizioni multiple, venendo spesso sostituito da metodi più rapidi come il \textit{Variable Flip Angle} (VFA). Tuttavia, rimane la metodologia di riferimento per studi quantitativi e di ricerca che richiedono una stima precisa del tempo di rilassamento longitudinale.

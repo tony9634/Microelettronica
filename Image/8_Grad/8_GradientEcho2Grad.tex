@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=1cm, y=1cm, line width=1pt, >=stealth]
+
+  % --- COORDINATE TEMPORALI ---
+  \def\xStart{0}
+  \def\xRFs{1.5}    % Inizio RF
+  \def\xRFe{3}      % Fine RF
+  \def\xTzero{2.25} % Centro RF (t0)
+  \def\xTone{4.5}   % Inizio de-fase
+  \def\xTtwo{5.8}   % Fine de-fase
+  \def\xTthree{7.5} % Inizio re-fase
+  \def\xTe{9.0}     % Tempo di Eco (TE)
+  \def\xTfour{10.5} % Fine re-fase
+  \def\xEnd{12}
+
+  % --- LIVELLI VERTICALI ---
+  \def\yRF{4}
+  \def\yGz{1}
+
+  % --- TRACCIA RF ---
+  \node[anchor=east] at (-0.2, \yRF) {$RF$};
+  \draw (\xStart, \yRF) -- (\xRFs, \yRF) -- (\xRFs, \yRF+1) -- (\xRFe, \yRF+1) -- (\xRFe, \yRF) -- (\xEnd, \yRF);
+  \node[above] at (\xTzero, \yRF+1) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+  % --- TRACCIA Gz(t) ---
+  \node[anchor=east] at (-0.2, \yGz) {$G_z\!\left(t\right)$};
+  
+  % Disegno del gradiente: base -> de-fase negativo -> base -> re-fase positivo -> base
+  \draw (\xStart, \yGz) -- (\xTone, \yGz) 
+        -- (\xTone, \yGz-0.8) -- (\xTtwo, \yGz-0.8) -- (\xTtwo, \yGz) 
+        -- (\xTthree, \yGz) 
+        -- (\xTthree, \yGz+0.8) -- (\xTfour, \yGz+0.8) -- (\xTfour, \yGz) 
+        -- (\xEnd, \yGz);
+
+  % --- ETICHETTE TEMPORALI E LINEE TRATTEGGIATE ---
+  
+  % t0
+  \draw[dashed, thin] (\xTzero, \yRF+1) -- (\xTzero, \yGz-0.2) node[below] {$t_0$};
+  
+  % t1 e t2
+  \node[above] at (\xTone, \yGz) {$t_1$};
+  \node[above] at (\xTtwo, \yGz) {$t_2$};
+  
+  % t3 e t4
+  \node[below] at (\xTthree, \yGz) {$t_3$};
+  \node[below] at (\xTfour, \yGz) {$t_4$};
+  
+  % TE (Tempo di Eco)
+  \draw[dashed, thin] (\xTe, \yGz+0.8) -- (\xTe, \yGz-0.2) node[below] {$T_E$};
+
+\end{tikzpicture}

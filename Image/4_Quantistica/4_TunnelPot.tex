@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.1]
+
+%--- Assi
+\draw[->] (-4,0) -- (6,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,3) node[above] {$V\left(x\right)$};
+
+%--- Parametri
+\def\U{2.2}
+\def\E{1.2}
+\def\L{3}
+
+%--- Potenziale
+\draw[thick]
+  (0,0) -- (0,\U) -- (\L,\U) -- (\L,0);
+
+%--- Livello di energia
+\draw[dashed] (-4,\E) -- (6,\E) node[right] {$E$};
+
+
+% Etichette
+
+\node at (-0.3,\U+0.25) {$V_0$};
+\node at (\L,-0.2) {$a$};
+\node at (0,-0.2) {$0$};
+
+\end{tikzpicture}

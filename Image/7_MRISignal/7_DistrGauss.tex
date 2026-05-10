@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=stealth]
+
+    % Assi con coordinate fisse per evitare overflow
+    \draw[->] (-5.5,0) -- (6,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,4);
+
+    % Usiamo l'opzione 'domain' ristretta e 'samples' bilanciati
+    % La funzione gaussiana scalata per stare nei limiti di TikZ
+    \draw[very thick, blue] plot[domain=-5:5, samples=100] 
+        (\x, {3.5*exp(-(\x*\x)/3)}); % x*x invece di \x^2 è più stabile
+
+    % Indicatori (2-sigma e 4-sigma)
+    \draw[dashed] (1.2,0) -- (1.2,2.15);
+    \draw[dashed] (-1.2,0) -- (-1.2,2.15);
+    \draw[<->] (-1.2,2.15) -- node[fill=white, font=\small] {$2\sigma$} (1.2,2.15);
+
+    \draw[dashed] (2.4,0) -- (2.4,0.5);
+    \draw[dashed] (-2.4,0) -- (-2.4,0.5);
+    \draw[<->] (-2.4,0.5) -- node[fill=white, font=\small] {$4\sigma$} (2.4,0.5);
+
+\end{tikzpicture}

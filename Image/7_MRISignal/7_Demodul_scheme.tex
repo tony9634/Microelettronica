@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=latex,thick]
+
+% Nodes
+\node (in) at (0,0) {$s(t)$};
+\node[mixer, draw, circle] (mix) at (2,0) {};
+\node[draw, minimum width=16mm, minimum height=10mm] (lpf) at (5,0) {LPF};
+\node (out) at (8,0) {$s_{de}(t)$};
+
+% Connections
+\draw (in) -- (mix);
+\draw (mix) -- (lpf);
+\draw (lpf) -- (out);
+
+% Local oscillator input
+\draw (mix) -- ++(0,-1.5);
+\node at (2,-2.2) {$\cos(\omega_0 t)$};
+\node at (2,-3.0) {$\sin(\omega_0 t)$};
+
+% Mixer symbol: circle with cross
+\draw (mix) node {$\otimes$};
+
+\end{tikzpicture}

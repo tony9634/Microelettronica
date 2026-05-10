@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=stealth, line cap=round]
+
+% Parametri (rinominati per evitare conflitti con \x)
+\def\YTop{2.2}      % y di E_a
+\def\YBottom{0.0}   % y di E_b
+\def\XLeft{-5.0}    % estensione linea a sinistra
+\def\XRight{5.0}    % estensione linea a destra
+\def\XOne{-1.2}     % x della colonna sinistra (transizione)
+\def\XTwo{ 1.2}     % x della colonna destra (transizione)
+
+% Linee dei livelli energetici
+\draw[thick] (\XLeft,\YTop) -- (\XRight,\YTop);
+\draw[thick] (\XLeft,\YBottom) -- (\XRight,\YBottom);
+
+% Etichette dei livelli
+\node[font=\large] at (0,\YTop+0.35) {$E_a$};
+\node[font=\large] at (0,\YBottom-0.35) {$E_b$};
+
+% Colonne (due linee verticali)
+\draw[thick] (\XOne,\YBottom) -- (\XOne,\YTop);
+\draw[thick] (\XTwo,\YBottom) -- (\XTwo,\YTop);
+
+% Freccia di assorbimento (verso l'alto sulla colonna sinistra)
+\draw[thick,->] (\XOne,\YBottom) -- (\XOne,\YTop);
+
+% Freccia di emissione (verso il basso sulla colonna destra)
+\draw[thick,->] (\XTwo,\YTop) -- (\XTwo,\YBottom);
+
+% Onde serpentine (fotoni)
+% Assorbimento: da sinistra verso la freccia sinistra
+\draw[thick,->,decorate, decoration={snake, amplitude=1.8pt, segment length=7pt}]
+      (\XLeft+0.3,0.40) -- (\XOne-0.10,1.10);
+\node[font=\itshape] at (\XLeft+1.6,1.40) {assorbimento};
+
+% Emissione: dalla freccia destra verso destra
+\draw[thick,->,decorate, decoration={snake, amplitude=1.8pt, segment length=7pt}]
+      (\XTwo+0.10,1.10) -- (\XRight-0.4,0.40);
+\node[font=\itshape] at (\XRight-1.5,1.40) {emissione};
+
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[
+    axis/.style={very thick,->},
+    dashedline/.style={thick,dashed}
+]
+
+% Origine
+\coordinate (O) at (0,0);
+
+% Assi
+\draw[axis] (O) -- (6,0) node[right] {$k_x$};
+\draw[axis] (O) -- (0,6) node[above] {$k_y$};
+
+% Linee tratteggiate
+\draw[dashedline] (0.6,2) -- (5.5,2);
+\draw[dashedline] (0.6,4) -- (5.5,4);
+
+\end{tikzpicture}

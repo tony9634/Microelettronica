@@ -1,0 +1,241 @@
+%!TEX bibfile = bibliografia.bib
+
+\documentclass[a4paper,12pt,oneside]{report}
+%\flushbottom
+\raggedbottom
+
+% --- Impostazioni di base ---
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlength{\textfloatsep}{15pt plus 5pt minus 2pt} % Regola la distanza tra figure e testo
+\pagestyle{plain}
+
+\usepackage{titlesec}
+
+% Capitolo centrato, stile report classico
+\titleformat{\chapter}
+  {\normalfont\centering\bfseries\Huge}
+  {\thechapter\hspace{0.5em}}
+  {0pt}
+  {}
+\titlespacing*{\chapter}{0pt}{-1em}{1.5em}
+
+% Sezioni simili allo screenshot
+\titleformat{\section}
+  {\normalfont\bfseries\Large}
+  {\thesection}
+  {0.5em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\large}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titlespacing*{\section}{0pt}{1em}{0pt}
+\titlespacing*{\subsection}{0pt}{0.75em}{0pt}
+\titlespacing*{\subsubsection}{0pt}{0.5em}{0pt}
+
+\usepackage{geometry}
+\geometry{a4paper, top=2.5cm, bottom=2cm, left=2cm, right=2cm, bindingoffset=0mm}
+
+\usepackage{graphicx}
+
+% --- FONT UNIFORMI SU TUTTI I MOTORI ---
+% Buona pratica per l'output in PDF
+\usepackage[T1]{fontenc}   % codifica T1
+\usepackage[utf8]{inputenc}% (inutile sulle versioni LaTeX nuove, ma ok con pdflatex)
+\usepackage{lmodern}       % opzionale, per monospazio compatibile
+
+% New Century Schoolbook come roman (pnc)
+\usepackage{newcent}
+
+% --- MICROTIPOGRAFIA DISATTIVATA (per uniformità) ---
+\usepackage[protrusion=false,expansion=false]{microtype}
+
+% --- Pacchetti vari ---
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pgf-spectra} % fornisce \pgfspectra
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{circuitikz}
+\usetikzlibrary{backgrounds, arrows.meta}
+\usetikzlibrary{angles,quotes,calc,positioning,shapes.geometric,patterns}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.markings}
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\tdplotsetmaincoords{70}{120}
+\usepackage{siunitx}
+
+
+
+% --- Listings (MATLAB) ---
+\lstset{
+  language=Matlab,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=5pt,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true,
+  captionpos=b,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2
+}
+
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{csquotes}
+
+\usepackage[
+  % Scegli una delle 2 righe seguenti:
+  % figurewithin=section,  % numerazione per sezione (1.1, 1.2, ... in ogni sezione)
+  figurewithin=chapter,    % numerazione per capitolo (più usuale per 'report')
+  labelsep=colon,          % "Figura 1.1:"
+  justification=centering,
+  singlelinecheck=false
+]{caption}
+
+% Stile: piccolo, corsivo, grigio scuro
+\captionsetup{
+  font={footnotesize,it,color=darkgray},
+  labelfont={it,color=darkgray},
+  skip=0pt             % spazio sotto la didascalia (puoi scendere a 2pt o 0pt)
+}
+
+\setlength{\abovecaptionskip}{10pt}   % spazio sopra la didascalia
+\setlength{\belowcaptionskip}{0pt}   % spazio sotto la didascalia
+
+\usepackage{subcaption}
+
+% --- Matematica ---
+\usepackage{amsmath,amssymb,mathtools}
+
+\usepackage{esint}
+
+% --- Grafici e tabelle ---
+\usepackage{pgfplotstable}
+\usepackage{pgfplots}
+\pgfplotsset{
+  compat=newest, % TikZ coordinates <-> axes coordinates
+  /pgf/number format/1000 sep={},
+  legend image code/.code={
+    \draw[mark repeat=2,mark phase=2]
+    plot coordinates {(0cm,0cm) (0.22cm,0cm) (0.44cm,0cm)};%
+  }
+} 
+
+% --- Lingua ---
+\usepackage[italian]{babel}
+
+% --- Hyperref + PDF uniformi ---
+\usepackage{hyperref}
+\hypersetup{
+  pdfauthor={Antonio Ausilio},
+  pdftitle={Appunti del Corso di Strumentazione Avanzata per la Diagnosi e Terapia},
+  pdfcreationdate={\today},
+  pdfmoddate={}
+}
+
+
+% --- MiniToc ---
+\usepackage{minitoc}
+\nomtcrule
+\addto{\captionsitalian}{
+  \renewcommand{\mtctitle}{Sommario}
+}
+\setcounter{secnumdepth}{5}
+
+% --- Bibliografia ---
+\usepackage[
+  sorting=none,
+  backend=biber,
+  refsegment=chapter
+]{biblatex}
+\defbibheading{bibbysubsect}{}
+\addbibresource{bibliografia.bib}
+
+% --- Varie ---
+\usepackage{svg}
+\usepackage{csvsimple}
+\usepackage{fancyhdr}
+\usepackage[export]{adjustbox}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{lscape}
+\usepackage{wrapfig}
+\usepackage{pgffor}
+\usepackage[version=4]{mhchem}
+\usepackage{chemfig}
+
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{supertabular}
+\usepackage{blindtext}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% --- Comandi personalizzati ---
+\newcommand{\gbar}{\mathrlap{\raisebox{0.5ex}{\rule{0.5em}{0.1pt}}}\gamma}
+
+\newcommand{\bra}[1]{\left\langle #1 \right|}
+\newcommand{\ket}[1]{\left| #1 \right\rangle}
+\newcommand{\braket}[2]{\left\langle #1 \middle| #2 \right\rangle}
+
+%Da qui in poi inizia il documento.
+\begin{document}
+\include{Copertina.tex}
+
+\dominitoc
+\tableofcontents
+
+\include{Capitoli/1_Meccanica}
+\include{Capitoli/2_Relatività}
+\include{Capitoli/3_Elettromagnetismo}
+\include{Capitoli/4_Quantistica}
+\include{Capitoli/5_MecStatistica}
+
+\include{Capitoli/6_IntroMRI}
+\include{Capitoli/7_MRISignal}
+\include{Capitoli/8_Grad}
+\include{Capitoli/9_Ric2D}
+\include{Capitoli/10_Ric3D}
+\include{Capitoli/11_SNR}
+\include{Capitoli/12_FatSupp}
+\include{Capitoli/13_FastImm}
+\include{Capitoli/14_FuncImm}
+\include{Capitoli/15_HWRMI}
+
+\include{Capitoli/16_PrincFis}
+\include{Capitoli/17_Detettori}
+\include{Capitoli/18_PTM}
+\include{Capitoli/19_Circuiti}
+\include{Capitoli/20_ElaDati}
+\include{Capitoli/21_RicImmPET}
+\include{Capitoli/22_PrestazioniPET}
+\include{Capitoli/23_DualEn}
+\include{Capitoli/24_VisualImm}
+
+\medskip
+
+\newpage
+\printbibheading[
+heading=bibintoc,
+title={Bibliografia}
+]
+\bibbysection[heading=bibbysubsect]
+
+\end{document}

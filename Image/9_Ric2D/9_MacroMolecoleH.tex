@@ -1,0 +1,108 @@
+\begin{tikzpicture}[
+  % --- stili base ---
+  orbit/.style={draw=gray!55, line width=0.4pt},
+  coreR/.style={fill=red!70, draw=black!25, line width=0.3pt},
+  coreB/.style={fill=black!70, draw=black!25, line width=0.3pt},
+  eDisk/.style={fill=black!75, draw=black!30, line width=0.3pt},
+  eCore/.style={fill=red!70, draw=none},
+  spinLine/.style={black!85, line width=1.2pt},
+  spinArrow/.style={-{Triangle[length=7pt,width=8pt]}, black!85, line width=1.2pt},
+  >=Triangle
+]
+
+% =========================
+% Macro: elettrone con spin
+% =========================
+% #1 = coordinate (x,y)
+% #2 = 1 (freccia su) oppure -1 (freccia giù)
+\newcommand{\electron}[2]{%
+  % dimensioni
+  \def\rE{0.17}   % raggio disco nero
+  \def\rEi{0.07}  % raggio centro rosso
+  \def\hRod{0.35} % semi-altezza asta
+  \def\hArr{0.35} % lunghezza freccia oltre l’asta
+
+  % disco
+  \path (#1) coordinate (E);
+  \fill[eDisk] (E) circle (\rE);
+  \fill[eCore] (E) circle (\rEi);
+
+  % asta verticale
+  \draw[spinLine] ($(E)+(0,-\hRod)$) -- ($(E)+(0,\hRod)$);
+
+  % freccia su o giù
+  \ifnum#2=1
+    \draw[spinArrow] ($(E)+(0,\hRod)$) -- ($(E)+(0,\hRod+\hArr)$);
+  \else
+    \draw[spinArrow] ($(E)+(0,-\hRod)$) -- ($(E)+(0,-\hRod-\hArr)$);
+  \fi
+}
+
+% =========================
+% Macro: nucleone (pallina)
+% =========================
+% #1 = stile (coreR o coreB)
+% #2 = coordinate
+% #3 = raggio
+\newcommand{\nucleon}[3]{%
+  \path (#2) coordinate (N);
+  \fill[#1] (N) circle (#3);
+}
+
+% =========================
+% ATOMO SINISTRO (tipo "2 elettroni")
+% =========================
+\begin{scope}[xshift=0cm]
+  % orbita singola
+  \def\R{2.55}
+  \draw[orbit] (0,0) circle (\R);
+
+  % nucleo (3 nucleoni, stile come in figura)
+  \nucleon{coreB}{-0.12, 0.06}{0.16}
+  \nucleon{coreR}{ 0.10, 0.04}{0.16}
+  \nucleon{coreR}{ 0.00,-0.12}{0.16}
+
+  % elettroni: su e giù
+  \electron{0,\R}{1}
+  \electron{0,-\R}{-1}
+\end{scope}
+
+% =========================
+% ATOMO DESTRO (tipo "8 elettroni" + più orbite)
+% =========================
+\begin{scope}[xshift=6.3cm]
+  % orbita interna grande
+  \def\Rin{2.10}
+  \draw[orbit] (0,0) circle (\Rin);
+
+  % "fascia" di orbite esterne ravvicinate (come nell’immagine)
+  \foreach \Rout in {2.60,2.78,2.96,3.14}{
+    \draw[orbit] (0,0) circle (\Rout);
+  }
+
+  % nucleo (cluster di nucleoni, abbastanza simile visivamente)
+  % puoi aumentare/diminuire qui per somigliare di più al tuo
+  \def\rN{0.18}
+  \nucleon{coreB}{-0.25, 0.10}{\rN}
+  \nucleon{coreR}{-0.05, 0.20}{\rN}
+  \nucleon{coreR}{ 0.18, 0.18}{\rN}
+  \nucleon{coreB}{ 0.35, 0.05}{\rN}
+  \nucleon{coreR}{ 0.20,-0.10}{\rN}
+  \nucleon{coreB}{ 0.00,-0.18}{\rN}
+  \nucleon{coreR}{-0.20,-0.12}{\rN}
+  \nucleon{coreR}{-0.35, 0.00}{\rN}
+  \nucleon{coreB}{ 0.05, 0.00}{\rN}
+  \nucleon{coreR}{ 0.00, 0.12}{\rN}
+  \nucleon{coreB}{-0.10, 0.00}{\rN}
+  \nucleon{coreR}{ 0.12,-0.02}{\rN}
+
+  % elettroni (8) su una circonferenza "media"
+  \def\Re{2.78} % raggio dove metto gli elettroni
+  % angoli e spin alternati (personalizza come vuoi)
+  \foreach \ang/\sp in {0/1,45/-1,90/-1,135/1,180/1,225/-1,270/1,315/1}{
+    \path (0,0) ++(\ang:\Re) coordinate (P);
+    \electron{P}{\sp}
+  }
+\end{scope}
+
+\end{tikzpicture}

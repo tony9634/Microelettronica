@@ -1,0 +1,129 @@
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.05]
+  % ---------- STILI & COLORI (leggibilità) ----------
+  \colorlet{edgeCol}{black}
+  \colorlet{topFace}{black!5}
+  \colorlet{sideFace}{black!10}
+  \colorlet{innerFace}{black!15}
+  \colorlet{redlab}{red!80!black}
+  \colorlet{arrowblue}{blue!70!cyan}
+  \tikzset{
+    edge/.style={edgeCol, line width=1.0pt},
+    edgeBold/.style={edgeCol, line width=1.3pt},
+    Arr/.style={arrowblue, -latex, line width=2.2pt}, % punta grande e visibile
+    labelBlk/.style={font=\bfseries\large, text=black,
+                     inner sep=1.5pt, fill=white, fill opacity=1, rounded corners=1pt},
+    labelRed/.style={font=\bfseries\large, text=redlab,
+                     inner sep=1.5pt, fill=white, fill opacity=1, rounded corners=1pt},
+    numRed/.style={font=\bfseries\Large, text=redlab,
+                   inner sep=1.5pt, fill=white, fill opacity=1, rounded corners=1pt},
+    legendNum/.style={text=red!80!black, font=\bfseries},
+    legendText/.style={text=black, font=\normalsize},
+  }
+
+  % ---------- VERSORI ASSONOMETRICI ----------
+  \coordinate (ey) at (1,0);            % asse y (destra)
+  \coordinate (ex) at (-0.75,-0.50);    % asse x (giù/sinistra)
+  \coordinate (ez) at (0,1);            % asse z (su)
+
+  % ---------- DIMENSIONI PARALLELEPIPEDO ----------
+  \def\Lx{3.2}   % lungo x (verso ex)
+  \def\Ly{4.2}   % lungo y (verso ey)
+  \def\Hz{5.2}   % altezza z (verso ez)
+
+  % ---------- BASE (punto A) ----------
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ($(A)+\Ly*(ey)$);
+  \coordinate (D) at ($(A)+\Lx*(ex)$);
+  \coordinate (C) at ($(D)+\Ly*(ey)$);
+
+  % ---------- TOP ----------
+  \coordinate (A1) at ($(A)+\Hz*(ez)$);  % A'
+  \coordinate (B1) at ($(B)+\Hz*(ez)$);  % B'
+  \coordinate (C2) at ($(C)+\Hz*(ez)$);  % C''
+  \coordinate (D1) at ($(D)+\Hz*(ez)$);  % D'
+
+  % ---------- CAVITÀ SUL TOP ----------
+  \def\inY{0.9}   % rientro lungo y
+  \def\inX{0.8}   % rientro lungo x
+  \def\depth{1.2} % profondità cavità lungo z
+
+  % bordo superiore cavità
+  \coordinate (E) at ($(A1)+\inY*(ey)+\inX*(ex)$);
+  \coordinate (F) at ($(B1)-\inY*(ey)+\inX*(ex)$);
+  \coordinate (H) at ($(D1)+\inY*(ey)-\inX*(ex)$);
+  \coordinate (G) at ($(C2)-\inY*(ey)-\inX*(ex)$);
+
+  % bordo inferiore cavità
+  \coordinate (Ei) at ($(E)-\depth*(ez)$);
+  \coordinate (Fi) at ($(F)-\depth*(ez)$);
+  \coordinate (Hi) at ($(H)-\depth*(ez)$);
+  \coordinate (Gi) at ($(G)-\depth*(ez)$);
+
+  % ---------- FACCE (ordine: posteriori -> anteriori) ----------
+  % Lati e top del parallelepipedo (riempiti chiari per contrasto)
+  \fill[sideFace] (D) -- (A) -- (A1) -- (D1) -- cycle;  % lato sinistro
+  \fill[sideFace] (B) -- (C) -- (C2) -- (B1) -- cycle;  % lato destro
+  \fill[topFace]  (A1) -- (B1) -- (C2) -- (D1) -- cycle; % top esterno
+
+  % Pareti verticali della cavità (riempite)
+  \fill[innerFace] (E) -- (F) -- (Fi) -- (Ei) -- cycle;
+  \fill[innerFace] (F) -- (G) -- (Gi) -- (Fi) -- cycle;
+  \fill[innerFace] (G) -- (H) -- (Hi) -- (Gi) -- cycle;
+  \fill[innerFace] (H) -- (E) -- (Ei) -- (Hi) -- cycle;
+
+  % Fondo della cavità
+  \fill[innerFace] (Ei) -- (Fi) -- (Gi) -- (Hi) -- cycle;
+
+  % ---------- CONTORNI (disegnati per ultimi, più spessi) ----------
+  \draw[edgeBold] (A)--(B)--(C)--(D)--cycle;
+  \draw[edgeBold] (A)--(A1) (B)--(B1) (C)--(C2) (D)--(D1);
+  \draw[edgeBold] (A1)--(B1)--(C2)--(D1)--cycle;
+
+  % contorni cavità (sottili ma ben visibili)
+  \draw[edge] (E)--(F)--(G)--(H)--cycle;           % bordo superiore cavità
+  \draw[edge] (Ei)--(Fi)--(Gi)--(Hi)--cycle;       % bordo inferiore cavità
+  \draw[edge] (E)--(Ei) (F)--(Fi) (G)--(Gi) (H)--(Hi);
+
+  % ---------- ETICHETTE NERE (vertici esterni) con sfondo bianco ----------
+  \node[labelBlk, anchor=north] at ($(A) + (0pt,-10pt)$) {A};
+  \node[labelBlk, anchor=north] at ($(B) + (0pt,-10pt)$) {B};
+  \node[labelBlk, anchor=east ] at ($(C) + (10pt,-10pt)$) {C};
+  \node[labelBlk, anchor=east ] at ($(D) + (-10pt,0pt)$) {D};
+
+  \node[labelBlk, anchor=south] at ($(A1) + (-2pt,8pt)$) {A'};
+  \node[labelBlk, anchor=south] at ($(B1) + (8pt,6pt)$) {B'};
+  \node[labelBlk, anchor=west ] at ($(C2) + (5pt,-10pt)$) {C''};
+  \node[labelBlk, anchor=south] at ($(D1) + (-6pt,8pt)$) {D'};
+
+  % ---------- ETICHETTE ROSSE (cavità e numeri) con sfondo ----------
+  \node[labelRed, anchor=south] at ($(E) + (-6pt,2pt)$) {E};
+  \node[labelRed, anchor=south] at ($(F) + ( 6pt,2pt)$) {F};
+  \node[labelRed, anchor=south] at ($(G) + ( 8pt,2pt)$) {G};
+  \node[labelRed, anchor=south] at ($(H) + (-8pt,2pt)$) {H};
+  
+  \node[labelBlk, anchor=south] at ($(Ei) + (-10pt,0pt)$) {E'};
+  \node[labelBlk, anchor=south] at ($(Fi) + (10pt,1pt)$) {F'};
+  \node[labelBlk, anchor=west ] at ($(Hi) + (-5pt,-8pt)$) {G'};
+  \node[labelBlk, anchor=south] at ($(Gi) + (-8pt, -14pt)$) {H'};
+
+  % Numeri interni ben leggibili
+  \node[numRed] at ($(A)!0.35!(B) + (0,-14pt)$) {1};   % spostato più in basso
+  \node[numRed] at ($(Ei)!0.3!(Fi) + (-10pt,-8pt)$) {2};  % spostato più in basso
+
+  % ---------- FRECCIA BLU verso la cavità (spessa e lungo) ----------
+  \coordinate (arrowTip) at ($(E)!0.3!(F) + (0, -0.55)$);
+  \coordinate (arrowSrc) at ($(A1) + (-1.2, 4.0)$);
+  \draw[Arr] (arrowSrc) -- (arrowTip);
+
+  % ---------- LEGENDA (per le etichette 1 e 2) ----------
+  % Puoi spostare la legenda cambiando L0.
+  \coordinate (L0) at ($(B) + (1.8,3.2)$);
+  % box della legenda
+  \draw[edge, fill=white] (L0) rectangle ($(L0) + (5.4,-2.2)$);
+  % righe della legenda
+  \node[legendNum,  anchor=west] at ($(L0) + (0.25,-0.45)$) {1};
+  \node[legendText, anchor=west] at ($(L0) + (1.00,-0.45)$) {Area esterna (base)};
+  \node[legendNum,  anchor=west] at ($(L0) + (0.25,-1.35)$) {2};
+  \node[legendText, anchor=west] at ($(L0) + (1.00,-1.35)$) {Fondo della cavità};
+
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1.2]
+
+  % Assi
+  \draw[->, very thick] (0,0) -- (0,3.7)
+    node[above] {$M_z$};
+  \draw[->, very thick] (0,0) -- (6,0)
+    node[right] {$t$};
+
+  % Etichetta M0
+  \node[left] at (0,3.2) {$M_0$};
+
+  % Curva di decadimento
+  \draw[thick, blue!20!black, domain=0:5.5, samples=200]
+    plot (\x,{3.2*exp(-0.9*\x) + 0.3*exp(-0.15*\x)});
+
+\end{tikzpicture}

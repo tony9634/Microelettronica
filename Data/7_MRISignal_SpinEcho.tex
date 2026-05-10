@@ -1,0 +1,32 @@
+\begingroup
+    \setlength{\parindent}{0pt}
+    \centering % Centra la griglia nella pagina
+    
+    \foreach \immagine in {HahnEcho_frame_0.pdf, HahnEcho_frame_5.pdf, HahnEcho_frame_10.pdf, 
+        HahnEcho_frame_15.pdf, HahnEcho_frame_20.pdf, HahnEcho_frame_25.pdf, 
+        HahnEcho_frame_30.pdf, HahnEcho_frame_35.pdf, HahnEcho_frame_40.pdf, 
+        HahnEcho_frame_45.pdf, HahnEcho_frame_50.pdf, HahnEcho_frame_55.pdf, 
+        HahnEcho_frame_60.pdf, HahnEcho_frame_65.pdf, HahnEcho_frame_70.pdf, 
+        HahnEcho_frame_75.pdf, HahnEcho_frame_80.pdf, HahnEcho_frame_85.pdf, 
+        HahnEcho_frame_90.pdf, HahnEcho_frame_95.pdf, HahnEcho_frame_100.pdf, 
+        HahnEcho_frame_105.pdf, HahnEcho_frame_110.pdf, HahnEcho_frame_115.pdf, 
+        HahnEcho_frame_120.pdf, HahnEcho_frame_125.pdf, HahnEcho_frame_130.pdf, 
+        HahnEcho_frame_135.pdf, HahnEcho_frame_140.pdf, HahnEcho_frame_145.pdf, 
+        HahnEcho_frame_150.pdf, HahnEcho_frame_155.pdf, HahnEcho_frame_160.pdf, 
+        HahnEcho_frame_165.pdf, HahnEcho_frame_170.pdf, HahnEcho_frame_175.pdf%
+    } {%
+        \begin{adjustbox}{scale=0.16, max width=\textwidth, keepaspectratio}
+        \includegraphics[]{media/7_MRISignal/HahnEcho/\immagine}%
+        \end{adjustbox}%
+        \hspace{0.01\textwidth}%
+        % LaTeX gestisce automaticamente il salto pagina qui
+    }
+
+    \vspace{10pt} % Spazio prima della didascalia
+    
+    % Questa riga crea la didascalia numerata per l'intero blocco
+    \captionsetup{hypcap=false} % Disabilita l'opzione per evitare il warning
+    \captionof{figure}{Sequenza dei frame Hahn Echo.}%
+    \label{fig:hahn_echo_grid}
+
+\endgroup

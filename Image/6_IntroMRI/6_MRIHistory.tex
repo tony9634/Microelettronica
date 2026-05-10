@@ -1,0 +1,77 @@
+\begin{tikzpicture}[
+    timeline/.style={thick},
+    event/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=black,
+        align=left,
+        text width=3.8cm,
+        font=\small,
+        fill=gray!10
+    },
+    >=Stealth
+]
+
+% Timeline
+\draw[timeline,->] (0,0) -- (18,0);
+
+% Marker anni alternati sopra/sotto
+\foreach \x/\year/\pos in {
+    0/1922/below,
+    4/1938/above,
+    8/1946/below,
+    12/1971--73/above,
+    15/2003/below,
+    18/Oggi/above}
+{
+    \draw (\x,0.2) -- (\x,-0.2);
+    \node[\pos] at (\x,0.05*\ifx\pos above 1\else -0.5\fi) {\year};
+}
+
+% Eventi
+
+\node[event] (stern) at (0,3) {
+\textbf{Stern--Gerlach (1922)}\\
+Quantizzazione del momento angolare.\\
+Fondamento teorico dello spin.
+};
+\draw[->] (stern.south) -- (0,0);
+
+\node[event] (rabi) at (4,-3.2) {
+\textbf{I. I. Rabi}\\
+Misura del momento magnetico nucleare.\\
+Nobel 1944.
+};
+\draw[->] (rabi.north) -- (4,0);
+
+\node[event] (bloch) at (8,3.2) {
+\textbf{Bloch \& Purcell (1946)}\\
+Osservazione NMR macroscopica.\\
+Equazioni di Bloch, $T_1$, $T_2$.\\
+Nobel 1952.
+};
+\draw[->] (bloch.south) -- (8,0);
+
+\node[event] (mri) at (12,-3.4) {
+\textbf{Nascita MRI}\\
+Damadian: differenze $T_1/T_2$.\\
+Lauterbur: gradienti spaziali\\
+$\omega = \gamma B(x)$.
+};
+\draw[->] (mri.north) -- (12,0);
+
+\node[event] (mansfield) at (15,3) {
+\textbf{Mansfield}\\
+Fourier + EPI.\\
+Nobel Medicina 2003.
+};
+\draw[->] (mansfield.south) -- (15,0);
+
+\node[event] (modern) at (18,-3.2) {
+\textbf{MRI moderna}\\
+Campi 7--11.7 T.\\
+AI per ricostruzione.
+};
+\draw[->] (modern.north) -- (18,0);
+
+\end{tikzpicture}

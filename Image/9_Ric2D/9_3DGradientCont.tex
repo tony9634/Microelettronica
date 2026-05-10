@@ -1,0 +1,62 @@
+\begin{tikzpicture}[
+    thick,
+    >=stealth,
+    every node/.style={font=\small}
+]
+
+% Parametri temporali
+\def\tA{1.5}   % RF start
+\def\tB{2.7}   % RF end
+\def\tC{4.5}   % Gz start
+\def\tD{6.0}   % Gz end
+\def\tE{4.7}   % Gy start
+\def\tF{6.5}   % Gy end
+\def\tG{4.7}   % Gx start
+\def\tH{7.0}   % Gx end
+
+% Livelli verticali
+\def\yRF{4.5}
+\def\yGz{3}
+\def\yGy{1.5}
+\def\yGx{0}
+
+% ===== RF =====
+\node[left] at (0,\yRF) {$RF$};
+
+\draw (0,\yRF) -- (\tA,\yRF) -- (\tA,\yRF+0.5) -- (\tB,\yRF+0.5) -- (\tB,\yRF) -- (10,\yRF);
+\node at ({(\tA+\tB)/2},\yRF+0.9) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+% linea tratteggiata t0
+\draw[dashed] ({(\tA+\tB)/2},\yRF+0.5) -- ({(\tA+\tB)/2},\yGx-0.4);
+\node[below] at ({(\tA+\tB)/2+0.3},\yGz-0.1) {$t_0$};
+
+% ===== Gz =====
+\node[left] at (0,\yGz) {$G_z\!\left(t\right)$};
+
+\draw (0,\yGz)  -- (\tC,\yGz) -- (\tC,\yGz+0.5) -- (\tD,\yGz+0.5) -- (\tD,\yGz) -- (10,\yGz);
+\node at ({(\tC+\tD)/2},\yGz+0.7) {$G_z$};
+
+\draw[blue, <->] (\tC,\yGz-0.15) -- (\tD,\yGz-0.15);
+\node[below,blue] at ({(\tC+\tD)/2},\yGz-0.15) {$\tau_z$};
+
+% ===== Gy =====
+\node[left] at (0,\yGy) {$G_y\!\left(t\right)$};
+
+\draw (0,\yGy) -- (\tE,\yGy) -- (\tE,\yGy+0.5) -- (\tF,\yGy+0.5) -- (\tF,\yGy) -- (10,\yGy);
+\node at ({(\tE+\tF)/2},\yGy+0.7) {$G_y$};
+
+\draw[blue, <->] (\tE,\yGy-0.15) -- (\tF,\yGy-0.15);
+\node[below,blue] at ({(\tE+\tF)/2},\yGy-0.15) {$\tau_y$};
+
+% ===== Gx =====
+\node[left] at (0,\yGx) {$G_x\!\left(t\right)$};
+
+\draw (0,\yGx) -- (\tG,\yGx) -- (\tG,\yGx+0.5) -- (\tH,\yGx+0.5) -- (\tH,\yGx) -- (10,\yGx);
+\node at ({(\tG+\tH)/2},\yGx+0.7) {$G_x$};
+
+\draw[blue, <->] (\tG,\yGx-0.15) -- (\tH,\yGx-0.15);
+
+\node[below] at (\tG,\yGx-0.15) {$t_1$};
+\node[below] at (\tH,\yGx-0.15) {$t$};
+
+\end{tikzpicture}

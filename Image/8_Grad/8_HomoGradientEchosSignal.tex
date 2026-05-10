@@ -1,0 +1,63 @@
+\begin{tikzpicture}[
+    x=1cm, y=1cm, >=Stealth,
+    % Funzioni matematiche per il segnale
+    declare function={
+        % FID: Decadimento sinusoidale
+        fid(\t,\a,\b) = exp(-\a*\t) * cos(deg(\b*\t));
+        % Sinc: Segnale di echo (sin(x)/x)
+        sinc(\t,\w) = (\t == 0 ? 1 : sin(deg(\w*\t))/(\w*\t));
+    }
+]
+
+    % --- PARAMETRI ---
+    \def\base{1.5}  % Altezza della baseline del segnale
+    \def\te{8.5}    % Posizione temporale di TE
+    \def\tzero{4}   % Corrisponde allo "0" (t1)
+    \def\trf{2}     % Centro impulso RF
+
+    % --- LINEA RF ---
+    \draw[thick] (0,6) node[left] {$RF$} -- (1.2,6) -- (1.2,6.8) -- (2.8,6.8) 
+        node[midway, above] {$\left(\dfrac{\pi}{2}\right)_{x'}$} -- (2.8,6) -- (11,6);
+    
+    % --- LINEA Gz(t) ---
+    \draw[thick] (0,4) node[left] {$G_z\!\left(t\right)$} -- (\tzero,4) -- (\tzero,3.2) 
+        node[below, left] {$-G_z$} -- (5.5,3.2) -- (5.5,4) -- (7,4) -- (7,4.8) -- (10,4.8) node[midway, above] {$T_E$} -- (10,4) -- (11,4);
+
+    % --- SEGNALE REGISTRATO CONTINUO (Blu) ---
+    \draw[blue, thick] 
+        % 1. Baseline pre-segnale
+        (0,\base) -- (\tzero,\base) 
+        % 2. Plot della FID (da t=0 a t=2.5 circa)
+        plot[samples=100, domain=0:2.5] ({\tzero+\x}, {\base + 1.2*fid(\x, 1.6, 25)})
+        % 3. Connessione alla Sinc (baseline intermedia)
+        -- ({\te-2},\base)
+        % 4. Plot dell'Echo (Sinc centrata in TE)
+        plot[samples=200, domain=-2:2] ({\te+\x}, {\base + 1.5*sinc(\x, 20)})
+        % 5. Chiusura sulla baseline
+        -- (11,\base);
+
+    % --- ASSE DEL TEMPO ---
+    \draw[->, thick, color=blue!70!black] (0,0.5) -- (11,0.5);
+    
+    % --- LINEE DI ALLINEAMENTO E LABEL ---
+    
+    % t0 (Centro RF)
+    \draw[dotted, thick] (\trf,6.8) -- (\trf,3.8) node[below] {$t_0$};
+    
+    % t1 / 0
+    \draw[dashed] (\tzero,4.1) -- (\tzero,0.5) node[below] {$0$};
+    \node[above right] at (\tzero,4) {$t_1$};
+    
+    % t2
+    \draw[dashed] (5.5,4.1) -- (5.5,1.5);
+    \node[above right] at (5.5,4) {$t_2$};
+    
+    % t3 e t4
+    \node[below] at (7,4) {$t_3$};
+    \node[below] at (10,4) {$t_4$};
+    
+    % TE (Picco Echo)
+    \draw[blue!70!black, ultra thick] (\te,0.6) -- (\te,0.4) node[below] {$T_E$};
+    \draw[dotted, thick] (\te,4.8) -- (\te,0.6);
+
+\end{tikzpicture}

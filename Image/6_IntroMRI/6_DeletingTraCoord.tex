@@ -1,0 +1,45 @@
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, scale=1.5]
+
+    % Assi coordinati
+    \draw[->, thick] (0,0,0) -- (3,0,0) node[anchor=north east]{$x'$};
+    \draw[->, thick] (0,0,0) -- (0,3,0) node[anchor=north west]{$y'$};
+    \draw[->, thick] (0,0,0) -- (0,0,3) node[anchor=south]{$z'$};
+
+    % Vettore B0 centrale
+    \draw[->, red, ultra thick] (0,0,0) -- (0,0,1.8) node[anchor=west, black]{$B_0$};
+
+    % Macro per lo spin
+    \newcommand{\drawspin}[2]{
+        % Calcolo coordinate: P = punta, M = centro sfera (metà vettore)
+        \tdplotsetcoord{P}{2.5}{#1}{#2}
+        \tdplotsetcoord{M}{1.25}{#1}{#2}
+        
+        % 1. Proiezioni tratteggiate e vettore verde sul piano xy
+        \draw[dashed, thick] (P) -- (Pxy);
+        \draw[->, green!60!black, thick] (0,0,0) -- (Pxy);
+        
+        % 2. Vettore blu (parte inferiore, dietro la sfera)
+        \draw[blue!70!black, very thick] (0,0,0) -- (M);
+        
+        % 3. SFERA con effetto 3D (shading ball)
+        \node at (M) [shading=ball, ball color=blue!60, circle, minimum size=0.4cm] {};
+        
+        % 4. Vettore blu (parte superiore con punta)
+        \draw[->, blue!70!black, very thick] (M) -- (P);
+            
+        % 5. Anello di rotazione attorno alla sfera
+        % Settiamo il sistema ruotato in base agli angoli dello spin
+        \tdplotsetrotatedcoords{#2}{#1}{0}
+        \begin{scope}[tdplot_rotated_coords, shift={(M)}]
+            % Disegniamo l'ellisse sul piano trasversale allo spin
+            % Freccetta di rotazione
+            \draw[->, black, thick] (0.25,0,0) arc (0:200:0.25);
+        \end{scope}
+    }
+
+    % Disegno degli elementi basato sulla tua immagine
+    \drawspin{-45}{40}   
+    \drawspin{45}{40}   
+    \drawspin{50}{140}  
+    \drawspin{-50}{140}  
+\end{tikzpicture}

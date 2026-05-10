@@ -1,0 +1,78 @@
+\begin{tikzpicture}[yscale=1.5, xscale=1.2, >=stealth]
+
+% --- Assi Temporali ---
+\foreach \y in {0, -1.5, -3, -6.5, -6.5} {
+    \draw[thin, gray!50] (-0.5, \y) -- (9, \y);
+}
+
+% --- RF Pulse (Sinc) ---
+\draw[thick] plot[domain=-0.5:9, samples=300] 
+(\x, {
+    (\x < 0.5) * 0 +
+    (\x >= 0.5 && \x <= 2.5) * (0.7*sin(deg(12.6*(\x-1.5)))/(12.6*(\x-1.5))) +
+    (\x > 2.5) * 0
+});
+\node[left] at (-0.5, 0) {$RF$};
+\draw[thin, dashed, gray!50] (1.5, -6.5) -- (1.5, 1)  node[black, above] {$t=0$};
+\node[right] at (9, 0) {$t$};
+
+% --- Slice Selection Gradient (Gz,SS) ---
+\begin{scope}[shift={(0,-1.5)}]
+    \node[left] at (-0.5, 0) {$G_{z,\mathrm{SS}}$};
+    % Lobe principale
+    \draw[thick] (-0.5, 0) -- (0.8, 0) -- (0.8, 0.5) -- (2.2, 0.5) -- (2.2, 0);
+    \node at (1.5, 0.25) {$B$};
+    \draw[<->] (0.8, 0.65) -- node[above] {$\tau_{\mathrm{RF}}$} (2.2, 0.65);
+    \node[left] at (0.8, 0.45) {$G_{\mathrm{SS}}$};
+    
+    % Rephasing lobe
+    \draw[thick] (2.2, 0) -- (2.2, -0.25) -- (2.9, -0.25) -- (2.9, 0) -- (9, 0);
+    \node at (2.55, -0.12) {$B/2$};
+    \draw[<->] (2.2, 0.1) -- node[above] {$\dfrac{\tau_{\mathrm{RF}}}{2}$} (2.9, 0.1);
+    \node[right] at (2.9, -0.2) {$-G_{\text{ss}}$};
+\end{scope}
+
+% --- Phase Encoding Gradient (Gy,PE) ---
+\begin{scope}[shift={(0,-3)}]
+    \node[left] at (-0.5,0) {$G_{y,\mathrm{PE}}$};
+    \draw[thick] (-0.5, 0) -- (2.5, 0);
+    \foreach \h in {-0.4, -0.2, ..., 0.4} {
+        \draw[thick] (2.5, 0) -- (2.5, \h) -- (3.5, \h) -- (3.5, 0);
+    }
+    \draw[thick] (3.5,0) -- (9, 0);
+    \draw[thick, ->] (3, -0.5) -- (3, 0.6);
+    \draw[<->] (3.7, 0) -- node[right] {$G_{\mathrm{max}}$} (3.7, 0.4);
+    \draw[<->] (2.3, 0.2) -- node[left] {$\Delta G_{\mathrm{PE}}$} (2.3, 0.4);
+    \draw[<->] (2.5, -0.6) -- node[below] {$\tau_{\text{PE}}$} (3.5, -0.6);
+\end{scope}
+
+% --- Readout Gradient (Gx,R) ---
+\begin{scope}[shift={(0,-5.5)}]
+    \node[left] at (-0.5, 0) {$G_{x,\mathrm{R}}$};
+    % Dephasing lobe
+    \filldraw[fill=gray!20, draw=black, thick] (-0.5,0) -- (2.5, 0) -- (2.5, -0.3) -- (3.5, -0.3) -- (3.5, 0);
+    \node at (3, -0.15) {$A$};
+    \node[left] at (2.5, -0.25) {$-G_x$};
+    
+    % Readout lobe
+    \filldraw[fill=gray!20, draw=black, thick]  (3.5,0) -- (4.5, 0) -- (4.5, 0.4) -- (7.5, 0.4) -- (7.5, 0) -- (9, 0);
+    \node at (5.25, 0.2) {$A$};
+    \node at (6.75, 0.2) {$A$};
+    \node[right] at (7.5, 0.3) {$G_x$};
+    \draw[gray!50, thick] (6, 0.39) -- (6, 0);
+
+    \draw[<->, thick] (1.5,1.2) -- (6,1.2) node[midway, below] {$T_E$};
+\end{scope}
+
+% --- ADC ---
+\begin{scope}[shift={(0,-6.5)}]
+    \node[left] at (-0.5, 0) {$ADC$};
+    \draw[thick] (-0.5, 0) -- (4.5, 0) -- (4.5, 0.4) -- (7.5, 0.4) -- (7.5, 0) -- (9,0);
+    \draw[<->] (4.5, -0.2) -- node[below] {$T_s$} (7.5, -0.2);
+\end{scope}
+
+% --- Linee Verticali di Allineamento ---
+\draw[thin, dashed, gray!50] (6, -6.5) -- (6, 1)  node[black, above] {$t'=0$};
+
+
+\end{tikzpicture}

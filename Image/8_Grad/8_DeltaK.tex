@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=stealth]
+
+    % --- Parametri ---
+    \def\kmin{3}    % Posizione di k_min (negativo)
+    \def\kmax{3}    % Posizione di k_max
+    \def\height{2}  % Altezza della linea campionata
+    \def\numticks{12} % Numero di intervalli delta k
+
+    % --- Asse Orizzontale k_z ---
+    \draw[ ->, thick] (-5,0) -- (5,0) node[below] {$k_z$};
+
+    % --- Etichette principali sull'asse ---
+    \node[below=2pt] at (-\kmin,0) {$-k_{min}$};
+    \node[below=2pt] at (0,0) {$0$};
+    \node[below=2pt] at (\kmax,0) {$k_{max}$};
+
+    % --- Linee tratteggiate verticali ---
+    \draw[blue!70!black, dashed] (-\kmin,0) -- (-\kmin,\height);
+    \draw[blue!70!black, dashed] (\kmax,0) -- (\kmax,\height);
+
+    % --- Linea dei campioni (con freccia) ---
+    \draw[blue!70!black, ->, thick] (-\kmin,\height) -- (\kmax+0.4,\height);
+
+    % --- Ciclo per i Tick (Delta k) ---
+    % Calcoliamo i tick tra -kmin e kmax
+    \foreach \i in {0,1,...,\numticks} {
+        \pgfmathsetmacro{\pos}{-\kmin + (\kmin+\kmax)/\numticks * \i}
+        \draw[blue!70!black, very thick] (\pos, \height-0.2) -- (\pos, \height+0.2);
+    }
+
+    % --- Etichetta Delta k ---
+    % Posizionata sopra il tick centrale (vicino allo 0)
+    \node[above=3pt] at (-0.2, \height+0.1) {$\Delta k$};
+
+\end{tikzpicture}

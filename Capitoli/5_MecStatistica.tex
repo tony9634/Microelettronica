@@ -1,0 +1,1601 @@
+\chapter{Meccanica statistica} \label{blx:MecStatistica\therefsection}
+
+\section{Cenni di meccanica statistica}
+\label{cenni-di-meccanica-statistica}
+
+La \textbf{meccanica statistica} è il \textbf{ponte teorico fondamentale} che collega il comportamento delle singole particelle a \textbf{livello microscopico} con le proprietà osservabili dei sistemi a \textbf{livello macroscopico} (termodinamico). Essa utilizza i principi della \textbf{probabilità} e della \textbf{statistica} per trattare sistemi composti da un numero enorme ($N \approx 10^{23}$) di costituenti (atomi, molecole o particelle quantistiche), superando l'impossibilità pratica di applicare le leggi della meccanica classica o quantistica a ogni singola entità.
+
+La base teorica è l'\textbf{ensemble statistico}, ovvero una collezione ideale di infiniti sistemi identici preparati nelle stesse condizioni macroscopiche. I principali \textit{ensemble} sono: 
+ 
+\begin{itemize}[noitemsep] 
+    \item \textbf{Microcanonico} $(E,V,N)$: descrive un sistema isolato che non scambia né energia né materia con l'esterno. In questo scenario, l'energia è una costante del moto. Questo \textit{ensemble} si basa sul postulato dell'equiprobabilità a priori, secondo il quale tutti i microstati che soddisfano i vincoli $(E, V, N)$ sono ugualmente probabili. Questi sistemi sono descritti tramite l'entropia;
+    
+    \item \textbf{Canonico} $(T,V,N)$: descrive un sistema in contatto termico con un grande serbatoio di calore (termostato). Il sistema può scambiare energia sotto forma di calore, ma non particelle. Per questo \textit{ensemble} l'energia $E$ del sistema fluttua intorno a un valore medio $\langle E \rangle$. La funzione di partizione canonica $Z$ consente di calcolare tutte le grandezze termodinamiche a partire dalle proprietà microscopiche;
+    
+    \item \textbf{Grande Canonico} $(T,V,\mu)$: descrive un sistema aperto in contatto con un serbatoio che scambia sia energia che particelle. È l'\textit{ensemble} più usato per sistemi quantistici e transizioni di fase. Oltre alla temperatura $T$, è fissato il potenziale chimico $\mu$, mentre il numero di particelle $N$ fluttua.
+\end{itemize}
+
+Sotto l'\textbf{ipotesi ergodica}, la media temporale di una grandezza fisica coincide con la sua media sull'\textit{ensemble}:
+
+\[
+\left\langle M \right\rangle = \sum_{\mathrm{microstati } i} M_i P_i
+\]
+
+dove $P_i$ è la probabilità che il sistema si trovi nel microstato $i$. 
+
+Nell'\textit{ensemble} canonico, la probabilità che il sistema si trovi in un microstato $i$ con energia $E_i$ è data dalla distribuzione di Boltzmann: 
+
+\[ 
+P_i = \dfrac{\exp\!\left(-\beta E_i\right)}{Z}, \quad \text{dove } \beta = \dfrac{1}{k_B T} 
+\] 
+ 
+Il termine di normalizzazione $Z$ è la \textbf{funzione di partizione canonica}: 
+
+\[ 
+Z = \sum_{i} \exp(-\beta E_i) 
+\] 
+
+La meccanica statistica, a partire da $Z$, consente di dedurre tutte le grandezze termodinamiche (macroscopiche) partendo dalle proprietà microscopiche (livelli energetici e hamiltoniana del sistema). Le grandezze fondamentali che essa riesce a esprimere in termini microscopici sono riassunte in \autoref{tab:mecc_stat_rev}.
+
+\begin{table}[H]
+\centering 
+\caption{Grandezze macroscopiche derivate dalla funzione di partizione canonica} 
+\label{tab:mecc_stat_rev} 
+\begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+\begin{tabular}{|l|c|c|l|} 
+\hline 
+\textbf{Grandezza} & \textbf{Simbolo} & \textbf{Relazione Statistica} & \textbf{Descrizione Microscopica} \\
+\hline \hline 
+\textbf{Energia Interna} & $U$ & $\displaystyle U = -\left( \dfrac{\partial \log Z}{\partial \beta} \right)_{V,N}$ & Valore medio dell'energia $\langle E \rangle$. \\
+\hline 
+\textbf{Pressione} & $P$ & $\displaystyle P = \dfrac{1}{\beta} \left( \dfrac{\partial \log Z}{\partial V} \right)_{\beta, N}$ & Risposta energetica alla variazione di volume. \\
+\hline 
+\textbf{Entropia} & $S$ & $\displaystyle S = -k_B \sum_i P_i \log P_i$ & Misura del disordine o della mancanza di info. \\
+\hline 
+\textbf{Energia Libera} & $F$ & $\displaystyle F = -k_B T \log Z$ & Potenziale termodinamico a $T$ e $V$ costanti. \\
+\hline 
+\textbf{Capacità Termica} & $C_V$ & $\displaystyle C_V = \dfrac{\langle E^2 \rangle - \langle E \rangle^2}{k_B T^2}$ & Legata all'ampiezza delle fluttuazioni energetiche. \\
+\hline 
+\end{tabular} 
+\end{adjustbox}
+\end{table}
+
+In conclusione, la meccanica statistica non solo giustifica le leggi della termodinamica classica, ma fornisce anche gli strumenti per calcolare i coefficienti fenomenologici partendo dalle interazioni atomiche.
+
+\section{Microstati e macrostati: dal sistema a tre particelle al limite termodinamico} 
+\label{microstati-macrostati-limite}
+
+Si consideri inizialmente un sistema composto da \textbf{due compartimenti separati da un setto}. Il compartimento a destra contiene inizialmente due particelle, mentre quello a sinistra una sola (\autoref{fig:5_DxSxSystem}). Rimuovendo il setto, le tre particelle sono libere di interagire e diffondere nell'intero volume.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.603, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_DxSxSystem.tex}
+\end{adjustbox}
+\caption{Rappresentazione del sistema di tre particelle in due compartimenti}
+\label{fig:5_DxSxSystem}
+\end{figure}
+
+Assumendo che ogni particella possa trovarsi in due soli stati spaziali, a destra ($D$) o a sinistra ($S$), il numero totale di configurazioni possibili (\textbf{microstati}) per il sistema complessivo è $2^N$. Per $N=3$, si hanno $2^3 = 8$ microstati equiprobabili, elencati nella \autoref{tab:configurazioni}.
+
+\begin{table}[H] 
+\centering 
+\caption{Possibili microstati per un sistema di tre particelle} 
+\label{tab:configurazioni}
+\begin{adjustbox}{scale=0.850, max width=\textwidth, keepaspectratio}
+\begin{tabular}{cccc} 
+\toprule 
+\textbf{Particella 1} & \textbf{Particella 2} & \textbf{Particella 3} & \textbf{Macrostato ($k$ a Sinistra)} \\
+\midrule 
+S & S & S & 3S \\
+S & S & D & 2S \\
+S & D & S & 2S \\
+D & S & S & 2S \\
+S & D & D & 1S \\
+D & S & D & 1S \\
+D & D & S & 1S \\
+D & D & D & 0S \\
+\bottomrule 
+\end{tabular} 
+\end{adjustbox}
+\end{table}
+
+Di tutte le possibili $2^3 = 8$ configurazioni, una prevede che tutte le particelle si trovino a sinistra ($3S, 0D$), una che tutte siano a destra ($0S, 3D$), mentre tre prevedono due particelle a sinistra e una a destra ($2S, 1D$). Analogamente, vi sono tre casi in cui due particelle sono a destra e una a sinistra ($1S, 2D$).
+
+Tutte le configurazioni elencate sono possibili, tuttavia quelle intermedie hanno \textbf{maggiore probabilità di verificarsi} (\autoref{fig:5_ConfDxSxSystem}). Infatti, la probabilità che tutte siano a destra o tutte a sinistra è:
+
+\[
+P(3S \text{ o } 3D) = \dfrac{1}{8} = 0.125 = 12.5\%
+\]
+
+La probabilità di avere due particelle a sinistra e una a destra, o viceversa, è:
+
+\[
+P(2S, 1D \text{ o } 1S, 2D) = \dfrac{3}{8} = 0.375 = 37.5\%
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.662, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_ConfDxSxSystem.tex}
+\end{adjustbox}
+\caption{Probabilità delle varie configurazioni del sistema di tre particelle}
+\label{fig:5_ConfDxSxSystem}
+\end{figure}
+
+Si considera un sistema di \(N\) particelle. Per la sua descrizione sono presenti \textbf{tre gradi di libertà per ciascuna particella}, uno per ogni coordinata cartesiana. Se le particelle si muovono secondo le leggi della meccanica classica, la \textbf{lagrangiana} del sistema totale si scrive come:
+
+\[
+L = \dfrac{1}{2}\sum_{i = 1}^{N}{m_{i}v_{i}^{2}} - U\left( x_{1},y_{1},z_{1},\ldots,x_{N},y_{N},z_{N} \right)
+\]
+
+dove \(U\) rappresenta l'energia di interazione tra le particelle del sistema. Se si considera un grammo di una sostanza pura, esso contiene un \textbf{numero di Avogadro} di particelle:
+
+\[
+N_{A} = \SI{6.022e23}{\per\mol}
+\]
+
+risulta, dunque, computazionalmente impossibile risolvere tutte le equazioni del moto, poiché è necessario conoscere lo stato iniziale di ogni singola particella. Per studiare tali sistemi, si ricorre a una \textbf{descrizione probabilistica}, come nel caso delle tre particelle. Con un grammo di sostanza, vi sono \(2^{N_{A}}\) combinazioni possibili, ognuna con la propria probabilità di verificarsi.
+
+Si considera ora un sistema composto da \(N\) \textbf{spin non interagenti}, ciascuno dei quali può assumere solamente due stati possibili: \(\left| + \right\rangle\) e \(\left| - \right\rangle\).
+
+Si suppone che ogni spin occupi una posizione fissa nello spazio. Lo stato complessivo del sistema macroscopico è descritto da una sequenza di stati \(\left| + \right\rangle\) e \(\left| - \right\rangle\), che identificano lo stato di ciascuno spin.
+
+Il sistema può assumere \(2^{N}\) configurazioni diverse. Si vuole determinare il \textbf{numero massimo di combinazioni} o numero di modi (\textbf{molteplicità}) con \(k\) spin nello stato \(\left| + \right\rangle\). Il numero delle combinazioni con \(k\) spin nello stato \(\left| + \right\rangle\) coincide con il \textbf{coefficiente binomiale}:
+
+\[
+W_{k} = \binom{N}{k} = \dfrac{N!}{k!(N - k)!}
+\]
+
+La \textbf{probabilità} di avere \(k\) spin nello stato \(\left| + \right\rangle\) è ottenuta dividendo questo risultato per il numero totale delle configurazioni ammissibili del sistema \(2^{N}\):
+
+\[
+P(k\text{ spin nello stato } \left| + \right\rangle) = \dfrac{1}{2^{N}} \binom{N}{k} = \dfrac{1}{2^{k}2^{N - k}}\binom{N}{k}
+\]
+
+Il numero degli spin nello stato \(\left| + \right\rangle\) equivale a una distribuzione binomiale con probabilità di \(1/2\). Per cui la media è:
+
+\[
+m = \dfrac{N}{2}
+\]
+
+La varianza della distribuzione binomiale è:
+
+\[
+\sigma^{2} = Npq = N  \dfrac{1}{2} \dfrac{1}{2} = \dfrac{N}{4}
+\]
+
+Dove \(p\) è la probabilità del caso voluto e \(q = 1 - p\) la probabilità del caso sfavorevole. 
+
+All'aumentare del numero di particelle, il numero delle configurazioni intermedie aumenta, così come la loro probabilità di comparsa. Inoltre, la distribuzione binomiale tende a una distribuzione gaussiana, in cui il picco rappresenta la configurazione più probabile. Le configurazioni estreme, come tutti gli spin nello stato \(\left| + \right\rangle\) o \(\left| - \right\rangle\), hanno probabilità praticamente nulla.
+
+Le fluttuazioni della relative a una determinata configurazione sono date da \(\sigma/m\), con \(m\) media. Sostituendo la relazione per media e varianza si ha:
+
+\[
+\dfrac{\sigma}{m} = \dfrac{\sqrt{N}/2}{N/2} = \dfrac{\sqrt{N}}{2}\dfrac{2}{N} = \dfrac{1}{\sqrt{N}}
+\]
+
+Se il numero delle particelle è dell'ordine del numero di Avogadro, la fluttuazione è:
+
+\[
+\dfrac{\sigma}{m} \simeq \dfrac{1}{\sqrt{10^{23}}} \simeq 10^{-11} \ll 1
+\]
+
+Questo risultato implica che, nel limite termodinamico, la distribuzione è così stretta che il sistema si trova quasi certamente nello stato più probabile (configurazione di equilibrio). Le deviazioni macroscopiche da tale stato sono statisticamente impossibili su tempi di osservazione umani.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.643, max width=\textwidth, keepaspectratio}
+\includegraphics[]{media/5_MecStatistica/5_DistribuzioneNumPart.eps}
+\end{adjustbox}
+\caption{Variazione della distribuzione delle possibili configurazioni al variare del numero di spin}
+\label{fig:5_DistribuzioneNumPart}
+\end{figure}
+
+Se il sistema di \(N\) spin potesse essere osservato in tutti gli istanti di tempo, si vedrebbe quasi sempre una configurazione in cui \(k = N/2\), ovvero la metà degli spin è nello stato \(\left| + \right\rangle\) e l'altra metà nello stato \(\left| - \right\rangle\). In definitiva, è molto più probabile trovare il sistema in una configurazione con probabilità \(p = 1/2\), piuttosto che in una configurazione lontana da quella maggiormente favorevole (\autoref{fig:5_DistribuzioneNumPart}).
+
+\section{Approssimazione di Stirling}\label{approssimazione-di-Stirling}
+
+In meccanica statistica, dove si trattano numeri di particelle $N$ estremamente elevati, è fondamentale semplificare il logaritmo del fattoriale. Si consideri la quantità:
+
+\[ 
+\log N! = \log \left( \prod_{n = 1}^{N} n \right)
+\] 
+
+Sfruttando le proprietà dei logaritmi, il logaritmo del prodotto si trasforma nella somma dei logaritmi:
+
+\[ 
+\log \left( \prod_{n = 1}^{N} n \right) = \sum_{n = 1}^{N} \log n 
+\]
+
+Per $N \gg 1$, la funzione $\log x$ varia lentamente rispetto all'incremento unitario della variabile $n$. È dunque possibile approssimare la sommatoria con l'integrale definito:
+
+\[ 
+\sum_{n = 1}^{N} \log n \approx \int_{1}^{N} \log x \, dx 
+\] 
+
+Risolvendo l'integrale per parti ($\int u \, dv = uv - \int v \, du$ con $u = \log x$ e $dv = dx$):
+
+\[ 
+\int_{1}^{N} \log x \, dx = \Big[ x \log x \Big]_{1}^{N} - \int_{1}^{N} x  \dfrac{1}{x} \, dx = (N \log N - 1 \log 1) - \int_{1}^{N} dx 
+\]
+
+Si ottiene quindi: 
+
+\[ 
+\int_{1}^{N} \log x \, dx = N \log N - N + 1 
+\]
+
+Per $N$ molto grande, il termine costante $+1$ risulta trascurabile rispetto ai termini di ordine $N$. Si giunge così alla forma più comune dell'approssimazione di Stirling:
+
+\begin{equation}\label{eq:stirling_simple} 
+\log N! \approx N \log N - N 
+\end{equation}
+
+Tale approssimazione è accurata nel senso che l'errore relativo tende a zero per $N \to \infty$. In contesti che richiedono una precisione superiore (termini sub-dominanti), si utilizza la formula asintotica di De Moivre-Stirling:
+
+\[ 
+N! \approx \sqrt{2\pi N} \left( \dfrac{N}{e} \right)^N 
+\] 
+
+che, in forma logaritmica, aggiunge il termine correttivo $\log(2\pi N)/2$. Nella teoria della meccanica statistica, tuttavia, l'\autoref{eq:stirling_simple} è perfettamente adeguata per il calcolo delle grandezze estensive.
+
+\subsection{Approssimazione gaussiana della distribuzione binomiale} \label{probabilita-con-approssimazione-di-Stirling}
+
+Si consideri un sistema composto da $N$ spin indipendenti, ciascuno dei quali può assumere i valori $\ket{+}$ o $\ket{-}$ con probabilità uguale
+$p=1/2$. La probabilità che esattamente $k$ spin si trovino nello stato $\ket{+}$ è descritta dalla \textbf{distribuzione binomiale}:
+
+\[
+P_N\left(k\right) = \binom{N}{k}\left(\dfrac{1}{2}\right)^N
+\]
+
+Per \(N \gg 1\) e per valori di \(k\) prossimi alla media \(N/2\), è possibile arrotondare questa distribuzione tramite una \textbf{distribuzione gaussiana} utilizzando l'\textbf{approssimazione di Stirling}.
+
+Per un sistema con $N \gg 1$, la probabilità di avere $k$ spin nello stato $\left| + \right\rangle$ è data da:
+
+\[
+P\left( k \text{ spin su }N \text{ nello stato }\left| + \right\rangle \right) = \dfrac{1}{2^{N}} \binom{N}{k} = \dfrac{1}{2^{N}} \dfrac{N!}{k!(N - k)!}
+\]
+
+Applicando il logaritmo e le sue proprietà:
+
+\[
+\log P = \log\left( \dfrac{1}{2^{N}}\dfrac{N!}{k!(N - k)!} \right) = \log N! - \log k! - \log(N - k)! - N\log 2
+\]
+
+Per \(M \gg 1\) vale l'approssimazione di Stirling al primo ordine ($\log M! \simeq M \log M - M$). Applicandola ai tre fattoriali, si ottiene:
+
+\[
+\log P \simeq \underbrace{(N\log N - N)}_{\log N!} - \underbrace{(k\log k - k)}_{\log k!} - \underbrace{((N - k)\log(N - k) - (N - k))}_{\log(N-k)!} - N\log 2
+\]
+
+Riordinando i termini è possibile scrivere:
+
+\[
+\log{P} \simeq N\log{N} - N -k\log{k} + k - \left(N-k\right)\log{\left(N-k\right)} + N - k-N\log{2}
+\]
+
+I termini lineari in $N$ e $k$ si cancellano, quindi:
+
+\[
+\log P \simeq N\log N - \left(k\log k + (N-k)\log(N-k)\right) - N\log 2
+\]
+
+Si applicano le proprietà dei logaritmi ai termini $N\log N - N\log 2$:
+
+\[
+\log P \simeq N\log\!\dfrac{N}{2} - \left(k\log k + (N-k)\log(N-k)\right)
+\]
+
+Si definisce \textbf{scarto dalla media} $\mu = N/2$ di una quantità $\Delta s \ll N/2$ come:
+
+\[
+k = \dfrac{N}{2} + \Delta s \quad \text{e} \quad N - k = \dfrac{N}{2} - \Delta s
+\]
+
+Il termine $k$ può essere scritto come:
+
+\[
+k = \dfrac{N}{2}\left(1 + \dfrac{2\Delta s}{N}\right)
+\]
+
+Si può scrivere \(N - k\) come:
+
+\[
+N - k = N - \dfrac{N}{2} - \Delta s = \dfrac{N}{2} - \Delta s = \dfrac{N}{2}\left( 1 - \dfrac{\Delta s}{\dfrac{N}{2}} \right) =  \dfrac{N}{2}\left( 1 - \dfrac{2\Delta s}{N} \right)
+\]
+
+Si applica il logaritmo a entrambi i membri:
+
+\[
+\log(N - k) = \log\left( \dfrac{N}{2}\left( 1 - \dfrac{2\Delta s}{N} \right) \right) = \log\dfrac{N}{2} + \log\left( 1 - \dfrac{2\Delta s}{N} \right)
+\]
+
+Siccome  \(\Delta s \ll N/2\), è possibile sviluppare in serie di Taylor fino al secondo ordine il termine logaritmico:
+
+\[
+\log\left( 1 - \dfrac{2\Delta s}{N} \right) \simeq - \dfrac{2\Delta s}{N} - \dfrac{1}{2}\left(\dfrac{2\Delta s}{N}\right)^2
+\]
+
+Per cui si ottiene:
+
+\[
+\log(N - k) = \log\left(\dfrac{N}{2} - \Delta s\right) = \log\dfrac{N}{2} + \log\left(1 - \dfrac{2\Delta s}{N}\right) \simeq \log\dfrac{N}{2} - \dfrac{2\Delta s}{N} - \dfrac{1}{2}\left(\dfrac{2\Delta s}{N}\right)^2
+\]
+
+Riscrivendo l'equazione si ottiene:
+
+\[
+\log (N - k) \simeq \log\dfrac{N}{2} - \dfrac{2\Delta s}{N} - \dfrac{2\Delta s^{2}}{N^{2}}
+\]
+
+Analogamente, si considera \(\log\left( k \right)\) e si applica la relazione \(k=N/2+\Delta s\). Per le proprietà dei logaritmi si ha:
+
+\[
+\log k = \log\left(\dfrac{N}{2} + \Delta s\right) = \log\dfrac{N}{2} + \log\left(1 + \dfrac{2\Delta s}{N}\right) \simeq \log\dfrac{N}{2} + \dfrac{2\Delta s}{N} - \dfrac{1}{2}\left(\dfrac{2\Delta s}{N}\right)^2
+\]
+
+Scrivendo diversamente, si ottiene:
+
+\[
+\log k \simeq \log\dfrac{N}{2} + \dfrac{2\Delta s}{N} - \dfrac{2\Delta s^{2}}{N^{2}}
+\]
+
+Si considerano ora i due termini separatamente per \(\log P\), trascurando contributi di ordine \(\mathcal{O}(\Delta s^3/N^2)\), in quanto non cambiano la distribuzione ma solo dettagli infinitesimi che spariscono quando $N$ è grande:
+
+\[
+\log P \simeq - \left( k\log k + (N-k)\log(N-k) \right] + N\log\dfrac{N}{2}
+\]
+
+Si parte dai termini contenenti il parametro \(k\), ovvero \(k\log{k}\):
+
+\[
+\begin{aligned}
+k\log k 
+&= \left(\dfrac{N}{2}+\Delta s\right)
+   \left(\log\!\dfrac{N}{2} + \dfrac{2\Delta s}{N} - \dfrac{1}{2}\!\left(\dfrac{2\Delta s}{N}\right)^2\right) = \\
+&= \dfrac{N}{2}\log\!\dfrac{N}{2} + \Delta s\log\!\dfrac{N}{2}
+   + \dfrac{N}{2}\dfrac{2\Delta s}{N} + \Delta s\dfrac{2\Delta s}{N}
+   - \dfrac{N}{2}\dfrac{1}{2}\!\left(\dfrac{4\Delta s^2}{N^2}\right)
+\end{aligned}
+\]
+
+Eseguendo le somme e semplificando si ottiene si ottiene:
+
+\[
+k\log k \simeq 
+\dfrac{N}{2}\log\!\dfrac{N}{2} + \Delta s\log\!\dfrac{N}{2} + \Delta s + \dfrac{\Delta s^2}{N}
+\]
+
+Si considera ora la restante parte:
+
+\[
+\begin{aligned}
+(N - k)\log(N - k)
+&= \left(\dfrac{N}{2} - \Delta s\right)
+\left(
+\log\!\dfrac{N}{2}
+- \dfrac{2\Delta s}{N}
+- \dfrac{1}{2}\!\left(\dfrac{2\Delta s}{N}\right)^{2}
+\right) \simeq\\
+& \simeq \dfrac{N}{2}\log\!\dfrac{N}{2}
+- \Delta s\log\!\dfrac{N}{2}
+- \dfrac{N}{2}\dfrac{2\Delta s}{N}
++ \Delta s\dfrac{2\Delta s}{N}
+- \dfrac{N}{2}\dfrac{1}{2}\!\left(\dfrac{4\Delta s^{2}}{N^{2}}\right)
+\end{aligned}
+\]
+
+Svolgendo i seguenti passaggi:
+
+\[
+\dfrac{N}{2}\dfrac{2\Delta s}{N} = \Delta s,
+\qquad
+\dfrac{N}{2}\dfrac{1}{2}\!\left(\dfrac{4\Delta s^{2}}{N^{2}}\right) = \dfrac{\Delta s^{2}}{N}.
+\]
+
+si ottiene:
+
+\[
+\begin{aligned}
+(N - k)\log(N - k)\simeq \dfrac{N}{2}\log\!\dfrac{N}{2}
+- \Delta s\log\!\dfrac{N}{2}
+- \Delta s
++ \dfrac{\Delta s^{2}}{N}
+\end{aligned}
+\]
+
+Si sostituiscono questi risultati nell'espressione per \(\log P\):
+
+\[
+\log P \simeq N\log\!\dfrac{N}{2} - \left(k\log k + (N-k)\log(N-k)\right)
+\]
+
+Si sostituiscono le relative espressioni in \(k\log k + (N-k)\log(N-k)\):
+
+\[
+\begin{aligned}
+k\log k + (N-k)\log(N-k)
+&\simeq \dfrac{N}{2}\log\!\dfrac{N}{2}
+- \Delta s\log\!\dfrac{N}{2}
+- \Delta s
++ \dfrac{\Delta s^{2}}{N} + \\
+& + N\log\!\dfrac{N}{2} + \dfrac{2\Delta s^2}{N} + \dfrac{N}{2}\log\!\dfrac{N}{2} + \Delta s\log\!\dfrac{N}{2} + \Delta s + \dfrac{\Delta s^2}{N}
+\end{aligned}
+\]
+
+Sommando i termini analoghi si ottiene il termine che compare nell'espressione della probabilità:
+
+\[
+k\log k + (N-k)\log(N-k)\simeq N\log\!\dfrac{N}{2} + \dfrac{2\Delta s^2}{N}.
+\]
+
+Si sostituisce tale risultato nell'espressione per la probabilità:
+
+\[
+\log P \simeq 
+N\log\!\dfrac{N}{2} - 
+\left(N\log\!\dfrac{N}{2} + \dfrac{2\Delta s^2}{N}\right)
+= -\dfrac{2\Delta s^2}{N}
+\]
+
+Dalla definizione di \({\Delta}s\) si ha che \(k = N/2 + {\Delta}s \Leftrightarrow {\Delta}s = k - N/2\). È possibile scrivere:
+
+\[
+\log P \simeq - \dfrac{\left( k - \dfrac{N}{2} \right)^{2}}{\dfrac{N}{2}}
+\]
+
+Questa relazione può essere arrangiata in modo da evidenziare la \textbf{varianza della distribuzione binomiale} \(\sigma = N/4\), moltiplicando e dividendo per \(2\) il secondo membro:
+
+\[
+\log P \simeq - \dfrac{1}{2}\dfrac{\left( k - \dfrac{N}{2} \right)^{2}}{\dfrac{N}{4}}
+\]
+
+Si applica l'esponenziale, in modo da ricavare la probabilità \(P\):
+
+\[
+P\left( k \text{ spin su } N \text{ nello stato } \left| + \right\rangle \right) \simeq \exp\left( - \dfrac{1}{2} \dfrac{\left(k - \dfrac{N}{2}\right)^2}{\sigma^2} \right)
+\]
+
+La distribuzione ottenuta è di tipo gaussiano, con media \(\mu = N/2\) e varianza  \(\sigma^{2} = N/4\). Affinché la relazione sia effettivamente una gaussiana, è necessario introdurre un \textbf{termine di normalizzazione} \(A\);
+
+\[
+P\left( k \text{ spin su } N \text{ nello stato } \left| + \right\rangle \right) \simeq \exp\left( - \dfrac{1}{2} \dfrac{\left(k - \dfrac{N}{2}\right)^2}{\sigma^2} \right)
+\]
+
+Nei passaggi precedenti, la costante di normalizzazione non è comparsa a causa delle approssimazioni introdotte da Stirling e dallo sviluppo in serie di Taylor. La costante di normalizzazione è:
+\[
+A = \dfrac{1}{\sqrt{2\pi \sigma^2}} = \dfrac{1}{\sqrt{2\pi \dfrac{N}{4}}} = \dfrac{2}{\sqrt{2\pi N}}
+\]
+
+Quindi la distribuzione che \(k\) spin siano nello stato up è:
+
+\[
+P\left( k\text{ spin su } N \text{ nello stato } \left| + \right\rangle \right) \simeq \dfrac{2}{\sqrt{2\pi N}} \exp\left( - \dfrac{1}{2} \dfrac{\left(k - \dfrac{N}{2}\right)^2}{\sigma^2} \right)
+\]
+
+\section{Stati ammissibili}\label{stati-ammissibili}
+
+Si consideri un sistema di $N$ particelle indipendenti. Un esempio classico è un insieme di \textbf{spin non interagenti} immersi in un campo magnetico uniforme $\vec{B}$ (\autoref{fig:5_SpinoPrecess}). L'energia di interazione tra il momento magnetico intrinseco $\vec{\mu}$ e il campo è data da:
+
+\[
+U = - \vec{\mu} \cdot \vec{B}
+\]
+
+Se il campo magnetico ha solo componente lungo l'asse \(z\), ovvero \(\vec{B} = B_{0} \hat{\imath}_{z}\), l'energia potenziale diventa:
+
+\[
+U =  - \mu_z B_0
+\]
+
+dove \(\mu_{z}\) è la proiezione del momento magnetico intrinseco sull'asse \(z\).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.741, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_SpinoPrecess.tex}
+\end{adjustbox}
+\caption{Precessione di uno spin in un campo magnetico}
+\label{fig:5_SpinoPrecess}
+\end{figure}
+
+Secondo la meccanica quantistica, per una particella con spin $1/2$, l'operatore hamiltoniano di interazione (effetto Zeeman) è:
+ 
+\[ 
+\hat{H} = - \gamma B_0 \hat{S}_z 
+\] 
+
+L'operatore componente dello spin $\hat{S}_z$ possiede due autovalori $m_s = \pm \hbar / 2$, ai quali corrispondono i due livelli energetici: 
+\begin{itemize}[noitemsep] 
+    \item Stato di \textbf{minima energia} $\left| + \right\rangle$, in cui lo spin è allineato al campo:
+    \[
+    E_+ = - \dfrac{1}{2} \gamma \hbar B_0 = - \mu B_0
+    \]
+    \item Stato di \textbf{massima energia} $\left| - \right\rangle$, in cui lo spin è antiparallelo al campo:
+    \[
+    E_- = + \dfrac{1}{2} \gamma \hbar B_0 = + \mu B_0
+    \]
+\end{itemize}
+
+ 
+Per un sistema di $N$ spin, l'energia totale $U_{\mathrm{tot}}$ è la somma delle energie dei singoli costituenti: 
+
+\[ 
+U_{\mathrm{tot}} = \sum_{n = 1}^{N} \left( - \mu_{z} B_{0} s_n \right)  = - \mu B_0 \sum_{n = 1}^{N} s_n 
+\] 
+
+dove $s_n = 1$ se lo spin è nello stato $\left| + \right\rangle$ e $s_n = -1$ se è nello stato $\left| - \right\rangle$. 
+
+
+Se il sistema è isolato, non può scambiare energia con l'ambiente, quindi la sua energia totale rimane costante nel tempo. Sia $k$  il numero di spin nello stato $\left| + \right\rangle$ (\textit{up}), allora $N-k$ è il numero di spin nello stato $\left| - \right\rangle$ (\textit{down}). La sommatoria diventa:
+
+\[
+\sum s_n = k - \left(N - k\right) = 2k - N
+\]
+
+L'energia totale risulta quindi:
+
+\[ 
+U_{\mathrm{tot}}\left(k\right) = - (2k - N) \mu B_0 
+\]
+
+Da questo risultato si evince che l'energia può essere espressa come multiplo della differenza tra il numero di spin nello stato \(\left| + \right\rangle\) e quelli nello stato \(\left| - \right\rangle\)
+ 
+Il numero di modi distinti in cui è possibile realizzare un macrostato con energia fissata (ovvero con $k$ \textit{spin up}) è dato dalla \textbf{molteplicità} o \textbf{peso statistico}: 
+
+\[ 
+W\left(k\right) = \binom{N}{k} = \dfrac{N!}{k!(N - k)!} 
+\] 
+
+Nell'ipotesi di spin non interagenti, il sistema è statico e permane nello stato iniziale. Tuttavia, nella realtà gli spin interagiscono tra loro, seppur per tempi brevi, scambiandosi energia (\textbf{interazione debole}). Così, uno spin con energia maggiore può trasferire energia a uno con energia inferiore, causando un cambio di stato per entrambi (processi di \textit{flip-flop}). Il sistema evolve dunque dinamicamente esplorando tutti i microstati compatibili con i vincoli macroscopici ($E, V, N$). Tali configurazioni sono definite \textbf{stati ammissibili}. 
+
+Secondo il \textbf{postulato fondamentale della meccanica statistica}, in condizioni di equilibrio, il sistema ha la stessa probabilità di trovarsi in ciascuno degli stati ammissibili. La probabilità di osservare il macrostato $k$ è dunque proporzionale alla sua molteplicità $W\left(k\right)$. 
+
+\section{Entropia}\label{entropia}
+
+Si considerino due sistemi termodinamici, indicati con $\mathbb{S}_{1}$ e $\mathbb{S}_{2}$. 
+Ciascuno di essi è descritto dai propri parametri macroscopici: l'energia interna, il volume 
+e il numero di particelle. In particolare, il sistema $\mathbb{S}_{1}$ è caratterizzato dalla 
+terna $\left(U_1, V_1, N_1\right)$, mentre il sistema $\mathbb{S}_{2}$ è descritto da $\left(U_2, V_2, N_2\right)$. I due sistemi vengono posti in \textbf{contatto termico}, una condizione in cui è consentito 
+lo scambio di energia sotto forma di calore, ma non lo scambio di materia (\autoref{fig:5_TermNoDiff}). Tale configurazione implica la presenza di una parete permeabile al calore ma impermeabile alle particelle, per cui 
+sia il volume sia il numero di particelle in ciascun sistema rimangono costanti.
+
+L'energia fluisce spontaneamente dal sistema con temperatura maggiore verso quello con temperatura minore, 
+fino al raggiungimento dell'equilibrio termico. In questo stato finale le temperature dei due sistemi 
+risultano uguali e non si osserva più alcun flusso netto di energia.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.951, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_TermNoDiff.tex}
+\end{adjustbox}
+\caption{Sistemi posti in contatto termico e diffusivo}
+\label{fig:5_TermNoDiff}
+\end{figure}
+
+Una volta messi in contatto, i due sistemi formano un sistema complessivo \(\mathbb{S} = \mathbb{S}_1 \cup \mathbb{S}_2\), con \(N = N_{1} + N_{2}\) particelle e energia totale \(U = U_{1} + U_{2}\). Si suppone che il sistema \(\mathbb{S}\) sia isolato rispetto all'ambiente esterno, quindi non può scambiare energia con esso.
+
+Si considera il sistema \(\mathbb{S}_{1}\), la cui energia dipende dallo stato delle sue particelle. Sia \(s_{1}\) una variabile che enumera le configurazioni possibili del sistema, ad esempio il numero di spin nello stato \(\left| + \right\rangle\). L'energia del sistema è funzione della configurazione:
+
+\[
+U_{1} = U_{1}\left(s_{1}\right)
+\]
+
+La variabile \(s_{1}\) non identifica una singola configurazione, ma un insieme di configurazioni con la stessa energia \(U_{1}\left(s_{1}\right)\).
+
+La \textbf{molteplicità} o \textbf{numerosità degli stati ammissibili} \(g\) è funzione del numero di particelle e dell'energia:
+
+\[
+g_{1}\left(U_{1}\left(s_{1}\right), N_{1}\right)
+\]
+
+Analogo discorso vale per il sistema \(\mathbb{S}_{2}\), la cui numerosità degli stati ammissibili è:
+
+\[
+g_{2}\left(U_{2}\left(s_{2}\right), N_{2}\right)
+\]
+
+Ponendo in contatto, i due sistemi l'energia totale, costante nel tempo, è data da:
+
+\[
+U = U_{1}\left( s_{1} \right) + U_{2}\left( s_{2} \right)
+\]
+
+È possibile descrivere l'energia del secondo sistema in funzione dell'energia totale e dell'energia del primo sistema:
+
+\[
+U_{2}\left( s_{2} \right) = U - U_{1}\left( s_{1} \right)
+\]
+
+La numerosità degli stati del secondo sistema può essere scritta come $g_{2}\left(U - U_{1}(s_{1}), N_{2}\right)$. Da questo ragionamento si evince che, al variare dell'energia del sistema \(\mathbb{S}_{1}\), varia la sua numerosità degli stati ammissibili. Poiché l'energia totale è costante, un aumento dell'energia di \(\mathbb{S}_{1}\) comporta una diminuzione dell'energia di \(\mathbb{S}_{2}\), influenzando a sua volta la numerosità dei suoi stati ammissibili. La configurazione più probabile corrisponde al massimo del prodotto \(g_1 g_2\).
+
+Fissando il valore di \(s_{1}\), è univocamente determinata anche la sua energia \(U_{1}\). Il numero di configurazioni possibili per il sistema complessivo \(\mathbb{S} = \mathbb{S}_{1} + \mathbb{S}_{2}\) è dato dal prodotto delle numerosità:
+
+\[
+g(U,N) = g_{1}\left( U_{1}\left( s_{1} \right),N_{1} \right)g_{2}\left( U - U_{1}\left( s_{1} \right),N_{2} \right)
+\]
+
+dove \(N = N_{1} + N_{2}\). Per ogni stato ammissibile del primo del primo sistema, il secondo può trovarsi in uno qualunque dei suoi stati ammissibili, il cui numero dipende dall'energia del sistema \(\mathbb{S}_{1}\). In altre parole, al variare dell'enumerazione \(s_{1}\) del primo sistema, varia anche la numerosità degli stati ammissibili del sistema totale. 
+
+Secondo il postulato fondamentale, all'equilibrio il sistema occuperà il \textbf{macrostato più probabile}, ovvero quello che massimizza la molteplicità totale $g$. Imponendo la condizione di massimo rispetto a $U_1$: 
+ 
+\[
+\dfrac{\partial g}{\partial U} = \dfrac{\partial g}{\partial U_{1}} = \dfrac{\partial}{\partial U_{1}}\left( g_{1}\left( U_{1}\left( s_{1} \right),N_{1} \right)g_{2}\left( U - U_{1}\left( s_{1} \right),N_{2} \right) \right)
+\]
+
+Per le proprietà delle derivate si ha:
+
+\[
+\dfrac{\partial g}{\partial U_{1}} = \dfrac{\partial g_{1}}{\partial U_{1}}g_{2} - g_{1}\dfrac{\partial g_{2}}{\partial U_{1}}
+\]
+
+Il segno meno deriva dalla dipendenza di \(g_{2}\) da \(-U_{1}\). In condizione di massimo, è valida la relazione:
+
+\[
+\dfrac{\partial g}{\partial U} = 0
+\]
+
+Ovvero:
+
+\[
+\dfrac{\partial g_{1}}{\partial U_{1}}g_{2} - g_{1}\dfrac{\partial g_{2}}{\partial U_{1}} = 0 \Leftrightarrow \dfrac{\partial g_{1}}{\partial U_{1}}g_{2} = g_{1}\dfrac{\partial g_{2}}{\partial U_{1}}
+\]
+
+Dividendo per \(g_{1} g_{2}\):
+
+\[
+\dfrac{1}{g_{1}} \dfrac{\partial g_{1}}{\partial U_{1}} = \dfrac{1}{g_{2}} \dfrac{\partial g_{2}}{\partial U_{1}}
+\]
+
+Sfruttando la proprietà della derivata del logaritmo:
+
+\[
+\dfrac{\partial}{\partial U_{1}} \log g_{1} = \dfrac{1}{g_{1}} \dfrac{\partial g_{1}}{\partial U_{1}}
+\]
+
+si ottiene l'uguaglianza tra le derivate dei logaritmi delle molteplicità:
+
+\[
+\dfrac{\partial}{\partial U_{1}} \log g_{1} = \dfrac{\partial}{\partial U_{1}} \log g_{2}
+\]
+
+Si definisce \textbf{entropia adimensionale} o \textbf{logaritmo della molteplicità} \(\sigma\) di un sistema  come il logaritmo della molteplicità degli stati aventi tutti la stessa energia:
+
+\[
+\sigma = \log g
+\]
+
+Si definisce \textbf{entropia di Boltzmann} come:
+
+\[
+S = k_B \log g = k_B \sigma
+\]
+
+Tramite il concetto di entropia è possibile riscrivere la relazione precedente come:
+
+\[ 
+\left( \dfrac{\partial S_1}{\partial U_1} \right)_{V,N} = \left( \dfrac{\partial S_2}{\partial U_2} \right)_{V,N} 
+\]
+
+Questa relazione implica che, una volta raggiunto l'equilibrio termico, i due sistemi hanno la stessa temperatura. Le entropie possono essere diverse, poiché dipendono dal numero di particelle e dalle configurazioni possibili.
+
+Coerentemente con la legge zero della termodinamica, all'equilibrio i sistemi devono avere la stessa \textbf{temperatura assoluta} $T$. Si definisce quindi la temperatura attraverso la relazione:
+
+\[ 
+\dfrac{1}{T} = \left( \dfrac{\partial S}{\partial U} \right)_{V,N} \Leftrightarrow \dfrac{1}{k_B T} = \dfrac{\partial \sigma}{\partial U} 
+\]
+
+dove \(k_B = \SI{1.38e-23}{\joule\per\kelvin}\) è la costante di Boltzmann, necessaria per garantire la correttezza dimensionale.
+
+L'entropia è una misura della \textbf{molteplicità dei microstati} compatibili con un dato macrostato. Un sistema evolverà spontaneamente verso lo stato con la massima molteplicità poiché, statisticamente, è quello in cui è più probabile trovarlo. L'aumento di entropia riflette la transizione verso configurazioni caratterizzate da un maggior "disordine" statistico o, più precisamente, da una minor informazione sulla specifica configurazione microscopica dei costituenti.
+
+\section{Distribuzione di Boltzmann}\label{distribuzione-di-boltzmann}
+
+Si consideri un sistema $\mathbb{S}_{1}$ posto in contatto termico con un sistema $\mathbb{S}_{2}$ molto più grande, definito \textbf{serbatoio termico} (o \textit{heat bath}), poiché la sua energia totale \(U\) varia di una quantità trascurabile (idealmente nulla) quando interagisce con \(\mathbb{S}_{1}\) (\autoref{fig:5_SerbTermico}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.902, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_SerbTermico.tex}
+\end{adjustbox}
+\caption{Sistema molto più piccolo dell'altro messi in contatto termico}
+\label{fig:5_SerbTermico}
+\end{figure}
+
+Si vuole collegare le variazioni di entropia del piccolo sistema con quelle del grande sistema, raggiunto l'equilibrio termico.
+
+La probabilità $P(\varepsilon_1^\alpha)$ che il sistema $\mathbb{S}_1$ si trovi in uno specifico \textbf{microstato} $\alpha$ di energia $\varepsilon_1^\alpha$ è proporzionale al numero di microstati accessibili al resto dell'universo (il serbatoio): 
+
+\[ 
+P(\varepsilon_1^\alpha) \propto g_2(U - \varepsilon_1^\alpha) 
+\]
+
+L'entropia è legata alla probabilità di trovare il sistema \(\mathbb{S}_{1}\) in uno stato specifico \(s_{1}\), a cui corrisponde un'energia \(\varepsilon_{1}^{\alpha} \ll U\), mediante la numerosità degli stati. Per valutare questa probabilità si scrive la numerosità del sistema totale:
+
+\[
+g\left(\varepsilon_{1}^{\alpha}, N\right) = g_{1}\left(\varepsilon_{1}^{\alpha}, N_{1}\right) g_{2}\left(U - \varepsilon_{1}^{\alpha}, N_{2}\right)
+\]
+
+Fissata l'energia e la configurazione del piccolo sistema (come lo stato di uno spin immerso nell'ambiente) risulta che:
+
+\[
+g_{1}\left( \varepsilon_{1}^{\alpha},N_{1} \right) = 1
+\]
+
+Le possibili configurazioni ammissibili dipendono solamente dal sistema \(\mathbb{S}_{2}\), poiché, appunto, la configurazione di \(\mathbb{S}_{1}\) è fissata:
+
+\[
+g\left( \varepsilon_{1}^{\alpha},N \right) = g_{2}\left( U - \varepsilon_{1}^{\alpha},N_{2} \right)
+\]
+
+Si considera un secondo valore di energia del sistema \(\mathbb{S}_{1}\), \(\varepsilon_{1}^{\beta}\). Fissato lo stato del sistema \(\mathbb{S}_{1}\), la numerosità degli stati ammissibili dal sistema complessivo è data da:
+
+\[
+g\left( \varepsilon_{1}^{\beta},N \right) = g_{2}\left( U - \varepsilon_{1}^{\beta},N_{2} \right)
+\]
+
+La numerosità è legata alla probabilità mediante un fattore di normalizzazione, dato dal numero totale delle configurazioni possibili del sistema, indipendente dall'energia. Calcolando il rapporto tra le due numerosità degli stati del sistema globale, si ottiene il rapporto tra la probabilità che il sistema \(\mathbb{S}_{2}\) sia nello stato \(g_{2}\left( U - \varepsilon_{1}^{\alpha} \right)\) e la probabilità che sia nello stato \(g_{2}\left( U - \varepsilon_{1}^{\beta} \right)\). In altre parole, il fattore di normalizzazione si elide:
+
+\[
+\dfrac{P\left( \varepsilon_{1}^{\alpha} \right)}{P\left( \varepsilon_{1}^{\beta} \right)} = \dfrac{g_{2}\left( U - \varepsilon_{1}^{\alpha},N_{2} \right)}{g_{2}\left( U - \varepsilon_{1}^{\beta},N_{2} \right)}
+\]
+
+Poiché l'entropia adimensionale del serbatoio è $\sigma = \log g_2$, è possibile scrivere, applicando l'esponenziale, $g_2 = \exp(\sigma)$. Sostituendo questo risultato nel rapporto tra le probabilità si ottiene:
+
+\[
+\dfrac{P\left( \varepsilon_{1}^{\alpha} \right)}{P\left( \varepsilon_{1}^{\beta} \right)} = \dfrac{g_{2}\left( U - \varepsilon_{1}^{\alpha},N_{2} \right)}{g_{2}\left( U - \varepsilon_{1}^{\beta},N_{2} \right)} = \dfrac{\exp\left( \sigma\left( U - \varepsilon_{1}^{\alpha},N_{2} \right) \right)}{\exp\left( \sigma\left( U - \varepsilon_{1}^{\beta},N_{2} \right) \right)}
+\]
+
+Dato che \(\varepsilon_{1}^{\alpha}, \varepsilon_{1}^{\beta} \ll U\), si può eseguire lo sviluppo di Taylor al primo ordine dell'entropia attorno a $U$: 
+
+\[
+\sigma\left( U - \varepsilon_{1}^{i},N_{2} \right) \simeq \sigma(U) - \varepsilon_{1}^{i}\dfrac{\partial\sigma}{\partial U},\quad i = \alpha,\beta
+\]
+
+Dalla definizione statistica di temperatura, $\partial \sigma/\partial U = 1/\left(k_B T\right)$, lo sviluppo diventa:
+
+\[
+\sigma\left( U - \varepsilon_{1}^{i},N_{2} \right) \simeq \sigma(U) - \varepsilon_{1}^{i}\dfrac{1}{k_{B}T},\quad i = \alpha,\beta
+\]
+
+Si sostituisce questo risultato nel rapporto tra le due probabilità:
+
+\[
+\dfrac{P\left( \varepsilon_{1}^{\alpha} \right)}{P\left( \varepsilon_{1}^{\beta} \right)} = \dfrac{\exp\left( \sigma\left( U - \varepsilon_{1}^{\alpha},N_{2} \right) \right)}{\exp\left( \sigma\left( U - \varepsilon_{1}^{\beta},N_{2} \right) \right)} \simeq \dfrac{\exp\left( \sigma(U) \right)\exp\left( - \dfrac{\varepsilon_{1}^{\alpha}}{k_{B}T} \right)}{\exp\left( \sigma(U) \right)\exp\left( - \dfrac{\varepsilon_{1}^{\beta}}{k_{B}T} \right)}
+\]
+
+Dato che l'entropia è la stessa per entrambe le configurazione, si semplifica \(\exp\left( \sigma(U) \right)\):
+
+\[
+\dfrac{P\left( \varepsilon_{1}^{\alpha} \right)}{P\left( \varepsilon_{1}^{\beta} \right)} \simeq \dfrac{\exp\left( - \dfrac{\varepsilon_{1}^{\alpha}}{k_{B}T} \right)}{\exp\left( - \dfrac{\varepsilon_{1}^{\beta}}{k_{B}T} \right)}
+\]
+
+Dato che il rapporto tra le due probabilità \(P\left( \varepsilon_{1}^{\alpha} \right)\) e \(P\left( \varepsilon_{1}^{\beta} \right)\) restituisce il rapporto tra due esponenziali, la probabilità generica \(P\left(\varepsilon\right)\) deve essere proporzionale all'esponenziale:
+
+\[
+P\left(\varepsilon\right) \propto \exp\left( - \dfrac{\varepsilon}{k_{B}T} \right)
+\]
+
+Il termine esponenziale al secondo membro, \(\exp\left( - {\varepsilon}/\left(k_{B}T\right) \right)\), indica la probabilità relativa, non normalizzata, di un singolo stato, ed è chiamato \textbf{fattore di Boltzmann}.
+
+Per ottenere la dipendenza esatta della probabilità dall'energia del piccolo sistema, \(\varepsilon\), si introduce una costante di normalizzazione \(Z\), tale che:
+
+\[
+P\left(\varepsilon\right) = \dfrac{1}{Z}\exp\left( - \dfrac{\varepsilon}{k_{B}T} \right)
+\]
+
+dove la costante di normalizzazione $Z$ è detta \textbf{funzione di partizione} (dal tedesco \textit{Zustandssumme}) ed è scelta in modo tale che la somma di tutte le probabilità, al variare dell'energia del sistema \(\mathbb{S}_{1}\), sia unitaria, ovvero:
+
+\[
+Z:\sum_{n}{P\left( \varepsilon_{n} \right)} = 1
+\]
+
+Sostituendo l'espressione per la probabilità, si ha:
+
+\[
+\dfrac{1}{Z}\sum_{n}{\exp\left( - \dfrac{\varepsilon_{n}}{k_{B}T} \right)} = 1
+\]
+
+Da cui:
+
+\[
+Z = \sum_{n}{\exp\left( - \dfrac{\varepsilon_{n}}{k_{B}T} \right)}
+\]
+
+La funzione di partizione è l'oggetto centrale della meccanica statistica nel \textbf{collettivo canonico}, poiché da essa è possibile derivare tutte le grandezze termodinamiche medie del sistema.
+
+La probabilità di una configurazione del piccolo sistema con energia \(\varepsilon\) è:
+
+\[
+P\left(\varepsilon\right) = \dfrac{\exp\left( - \dfrac{\varepsilon}{k_{B}T} \right)}{\displaystyle\sum_{n}{\exp\left( - \dfrac{\varepsilon_{n}}{k_{B}T} \right)}}
+\]
+
+\subsection{Magnetizzazione macroscopica e Legge di Curie}\label{magnetizzazione-macroscopica}
+
+Mediante la distribuzione di Boltzmann è possibile determinare la magnetizzazione macroscopica di un volume di materiale contenente un numero elevato di particelle (tipicamente dell'ordine del numero di Avogadro), immerso in un campo magnetico uniforme $\vec{B}_0 = B_0 \hat{\imath}_z$ (\autoref{fig:5_VolElement}).
+
+Ogni spin all'interno del campione può assumere uno dei due livelli energetici discreti (\textbf{splitting di Zeeman}):
+
+\[ 
+\varepsilon_{\pm} = \mp \gamma \dfrac{\hbar}{2} B_{0} 
+\]
+
+Si noti che lo stato a energia minore (allineamento parallelo al campo) corrisponde al segno meno ($\varepsilon_+$), mentre quello a energia maggiore (antiparallelo) corrisponde al segno più ($\varepsilon_-$).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.618, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_VolElement.tex}
+\end{adjustbox}
+\caption{Volume elementare immerso in un campo magnetico}
+\label{fig:5_VolElement}
+\end{figure}
+
+La probabilità di occupazione dei due stati (\(\left| + \right\rangle\) o \(\left| - \right\rangle\)) è governata dalla distribuzione di Boltzmann:
+
+\[ 
+P(\varepsilon_{\pm}) = \dfrac{1}{Z} \exp\left( - \dfrac{\varepsilon_{\pm}}{k_B T} \right) 
+\]
+
+dove la \textbf{funzione di partizione} $Z$ per il singolo spin è la somma dei pesi statistici dei due stati:
+
+\[ 
+Z = \sum_{n} \exp\left( - \dfrac{\varepsilon_{n}}{k_{B}T} \right) = \exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) + \exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) 
+\]
+
+Sia $N$ la densità numerica degli spin (numero di spin per unità di volume). La \textbf{magnetizzazione macroscopica} $M$ lungo l'asse $z$ è definita come il valore atteso del momento magnetico netto: 
+
+\[  
+M = N \sum_{i} \mu_{z,i} P_i = N \left[ \left( \gamma\dfrac{\hbar}{2} \right) P^+ - \left( \gamma\dfrac{\hbar}{2} \right) P^- \right] = N \gamma \dfrac{\hbar}{2} (P^+ - P^-)  
+\]
+
+dove \(P^{+}\) è la probabilità che lo spin si trovi nello stato \(\left| + \right\rangle\), mentre \(P^{-}\) nello stato \(\left| - \right\rangle\). In altre parole, il vettore di magnetizzazione \(M\) è dato dal netto degli spin nello stato parallelo rispetto a quelli nello stato antiparallelo, rispetto al campo applicato. Per la distribuzione di Boltzmann, risulta che:
+
+\[
+P^{+} = \dfrac{\exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)}{\exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) + \exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)},\quad P^{-} = \dfrac{\exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)}{\exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) + \exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)}
+\]
+
+Sostituendo le espressioni delle probabilità $P^+$ e $P^-$, si ottiene: 
+
+\[
+M = N\gamma\dfrac{\hbar}{2}\left[ \dfrac{\exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) - \exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)}{\exp\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) + \exp\left( - \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right)} \right]
+\]
+
+Riconoscendo la forma della \textbf{tangente iperbolica}, l'equazione della magnetizzazione diventa: 
+
+\begin{equation} 
+M = N \gamma \dfrac{\hbar}{2} \tanh \left( \dfrac{\gamma \hbar B_0}{2 k_B T} \right) 
+\end{equation}
+
+In ambito clinico (come in risonanza magnetica), l'energia termica a temperatura corporea ($k_B T$) è di gran lunga superiore alla differenza di energia tra i livelli Zeeman. Vale quindi l'\textbf{approssimazione di alta temperatura}:
+
+\[
+\dfrac{\gamma\hbar B_{0}}{2k_{B}T} \ll 1 \Leftrightarrow \dfrac{\gamma\hbar B_{0}}{2} \ll k_{B}T
+\]
+
+Poiché per $x \ll 1$, si può approssimare la tangente iperbolica con il suo argomento ($\tanh(x) \simeq x$). Il momento di magnetizzazione può essere scritto come:
+
+\[
+M = N\gamma\dfrac{\hbar}{2}\tanh\left( \dfrac{\gamma\hbar B_{0}}{2k_{B}T} \right) \simeq N\gamma\dfrac{\hbar}{2}\dfrac{\gamma\hbar B_{0}}{2k_{B}T}
+\]
+
+Da cui si ricava l'equazione:
+
+\[
+M \simeq N \dfrac{\gamma^2 \hbar^2}{4 k_B T} B_0
+\]
+
+Questa espressione è nota come \textbf{legge di Curie}, la quale stabilisce che la magnetizzazione è direttamente proporzionale al campo applicato e inversamente proporzionale alla temperatura.  
+
+Dall'ultima relazione è possibile ricavare un'espressione per la suscettività magnetica \(\chi_{m}\):
+
+\[
+\vec{M} = \chi_{m}\vec{H}
+\]
+
+Poiché si assume che la densità di spin sia bassa, si può approssimare \(\vec{B}_0 \simeq \mu_0 \vec{H}\), da cui:
+
+\[
+M \simeq N\dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}\left(\mu_0 H\right)
+\]
+
+In particolare, la suscettività magnetica è data da:
+
+\[
+\chi_{m} \simeq \mathbf{\mu_{0}} N\dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}
+\]
+
+La magnetizzazione netta dipende dal campo applicato e dall'inverso della temperatura. Gli altri parametri sono costanti, dunque, non è possibile agire su di essi. 
+
+Poiché la temperatura corporea è un vincolo fisiologico ($T \approx \SI{310}{\kelvin}$), l'unico modo per aumentare il segnale MRI (proporzionale a $M$) è agire sull'intensità del campo magnetico statico. Per questo motivo, la diagnostica moderna impiega campi elevati ($1.5 \div 3 \, \si{\kelvin}$), mentre la ricerca si spinge verso i $\SI{7}{\tesla}$ o superiori, al fine di massimizzare la polarizzazione netta dei nuclei di idrogeno nel paziente. 
+
+\subsection{Legge di Planck e Radiazione di Corpo Nero}\label{legge-di-planck}
+
+Si consideri una cavità metallica con un piccolo foro al centro di una delle sue pareti mantenuta a temperatura costante $T$. Questo sistema approssima il comportamento di un \textbf{corpo nero}: la radiazione elettromagnetica termica al suo interno è in equilibrio con le pareti e la sua distribuzione energetica dipende esclusivamente dalla temperatura (\autoref{fig:5_CorpoNero}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.470, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_BlackBodyCub.tex}
+\end{adjustbox}
+\caption{Modello di corpo nero: cavità con piccolo foro di uscita}
+\label{fig:5_CorpoNero}
+\end{figure}
+
+Storicamente, la meccanica classica falliva nel descrivere lo spettro di emissione (catastrofe ultravioletta). Max Planck risolse il problema ipotizzando che l'energia degli oscillatori elettromagnetici fosse \textbf{quantizzata}, cioè che l'energia potesse assumere solo valori discreti dati da:
+
+\[ 
+E = n h \nu = n \hbar \omega, \quad n \in \mathbb{N}
+\] 
+
+Il comportamento del corpo nero può dunque essere spiegato e descritto mediante la meccanica quantistica e la statistica.
+
+Nella cavità esistono dei modi di oscillazione del campo elettromagnetico. Sia \(\omega\) la pulsazione di uno di questi modi. L'ipotesi di Planck afferma che l'energia è quantizzata, dunque, può assumere valori multipli di una quantità fondamentale \(\hbar\omega\). I livelli energetici accessibili dei fotoni associati a questo modo sono:
+
+\[
+E_{s} = s \hbar \omega, \quad s \in \mathbb{N}
+\]
+
+La probabilità che il modo considerato contenga \(s\) fotoni (cioè si trovi al livello energetico \(E_s = s \hbar \omega\)) è data da:
+
+\[
+P\left(E_s\right) = \dfrac{1}{Z} \exp\!\left( - \dfrac{s \hbar \omega}{k_B T} \right),
+\]
+
+dove il  \textbf{fattore di partizione} \(Z\), nell'ipotesi che \(s\) possa assumere qualsiasi valore intero non negativo, è dato da:
+
+\[
+Z = \sum_{s = 0}^{\infty} \exp\!\left( - \dfrac{s \hbar \omega}{k_B T} \right).
+\]
+
+Il fattore di ripartizione \(Z\) è una serie geometrica con ragione minore dell'unità, dunque, convergente:
+
+\[
+Z = \sum_{s = 0}^{\infty}{\exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right)} = \dfrac{1}{1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right)}
+\]
+
+La probabilità che il modo contenga \(s\) fotoni è quindi:
+
+\[
+P\left( E_{s} \right) = \dfrac{1}{Z}\exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right) = \exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right)\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)
+\]
+
+Si calcola, ora, il valor medio dell'energia $\langle E \rangle$ del modo con pulsazione \(\omega\):
+
+\[
+\left\langle E \right\rangle = \sum_{s = 0}^{\infty}{E_{s}P\left( E_{s} \right)}
+\]
+
+Sostituendo \(E_s = s \hbar \omega\) e la forma di \(P(E_s)\), si ottiene:
+
+\[
+\left\langle E \right\rangle = \sum_{s = 0}^{\infty}{E_{s}P\left( E_{s} \right)} = \sum_{s = 0}^{\infty}{s\hbar\omega\exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right)\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)}
+\]
+
+Per la linearità della sommatoria, si ha:
+
+\[
+\left\langle E \right\rangle =  \hbar\omega\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)\sum_{s = 0}^{\infty}{s\exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right)}
+\]
+
+si definisce la variabile \(x\) come:
+
+\[
+x = \dfrac{\hbar \omega}{k_B T}
+\]
+
+si osserva che:
+
+\[
+s\exp( - xs) = -\dfrac{d}{dx}\left(\exp\!\left(-xs\right)\right),\quad x = \dfrac{\hbar\omega}{k_{B}T}
+\]
+
+Per cui è possibile scrivere:
+
+\[
+\left\langle E \right\rangle = \hbar\omega\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)\sum_{s = 0}^{\infty}\left( - \dfrac{d}{dx}\exp\left( - \dfrac{s\hbar\omega}{k_{B}T} \right) \right)
+\]
+
+Per la linearità della sommatoria e della derivata si ha:
+
+\[
+\left\langle E \right\rangle = - \hbar\omega\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)\dfrac{d}{dx}\sum_{s = 0}^{\infty}{\exp( - xs)}
+\]
+
+La serie risulta essere convergente in quanto serie geometrica con ragione in modulo minore dell'unità. Il valor medio può essere scritto come:
+
+\[
+\left\langle E \right\rangle = -\hbar\omega\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)\dfrac{d}{dx}\left( \dfrac{1}{1 - \exp( - x)} \right)
+\]
+
+Svolgendo la derivata, si ottiene:
+
+\[
+\left\langle E \right\rangle = - \hbar\omega\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)\dfrac{- \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right)}{\left( 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right) \right)^{2}}
+\]
+
+Semplificando:
+
+\[
+\left\langle E \right\rangle = \hbar\omega\dfrac{\exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right)}{ 1 - \exp\left( - \dfrac{\hbar\omega}{k_{B}T} \right)}
+\]
+
+È possibile raccogliere il termine esponenziale \(\exp\left( - {\hbar\omega}/\left(k_{B}T\right) \right)\):
+
+\begin{equation} 
+\left\langle E \right\rangle = \dfrac{\hbar\omega}{\exp\left( \dfrac{\hbar\omega}{k_{B}T} \right) - 1 }
+\label{eq:PlanckLaw}
+\end{equation}
+
+
+Questa è la \textbf{legge di Planck} per l'energia media di un modo del campo elettromagnetico.  Essa rappresenta una delle prime applicazioni della quantizzazione dell'energia e costituisce un risultato fondamentale della meccanica quantistica e della statistica di Boltzmann. La legge di Planck descrive come l'energia associata a ciascun modo dipenda dalla frequenza e dalla temperatura del sistema.
+
+Il risultato espresso dalla \autoref{eq:PlanckLaw} rappresenta il numero medio di fotoni $\langle n \rangle$ (dato dalla \textbf{statistica di Bose-Einstein} con potenziale chimico nullo) moltiplicato per l'energia del singolo fotone $\hbar \omega$.  
+
+A differenza della meccanica classica, che prevedeva un'energia media pari a $k_B T$ per ogni modo (portando alla catastrofe ultravioletta), la legge di Planck mostra che i modi ad alta frequenza ($\hbar \omega \gg k_B T$) sono statisticamente "congelati", spegnendo l'emissione e rendendo lo spettro finito e coerente con i dati sperimentali. 
+
+\subsection{Rumore termico o di Johnson-Nyquist}\label{rumore-termico-o-di-johnson-nyquist}
+
+Il \textbf{rumore termico}, noto anche come rumore di Johnson-Nyquist, è un fenomeno intrinseco causato dall'agitazione termica dei portatori di carica in ogni componente dissipativo (resistivo) a temperatura $T > 0$ K.
+
+Si considera una linea di trasmissione di lunghezza $L$, con impedenza caratteristica $Z_0$ chiusa alle estremità da due resistori uguali all'impedenza caratteristica della linea. In altre parole, le resistenze sono adattate alla linea (\autoref{fig:5_CoaxialCircuit}).  In questa condizione di \textbf{adattamento di impedenza} (\(\Gamma = 0\)), sulla linea di trasmissione viaggiano solamente onde progressive o modi generate dalle resistenze, la cui energia dipende dalla temperatura a cui si trovano, in accordo con la legge di Planck. Poiché il sistema è adattato, la potenza trasferita sul carico è data da:
+
+\[
+P = \dfrac{\left\langle V^{2} \right\rangle}{4R} = \left\langle I^{2} \right\rangle R
+\]
+
+I condizioni di linea adattata ai carichi, la potenza trasferita è massima.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.783, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_CoaxialCircuit.tex}
+\end{adjustbox}
+\caption{Linea di trasmissione adattata}
+\label{fig:5_CoaxialCircuit}
+\end{figure}
+
+Per ogni pulsazione del modo, \(\omega\), esistono due onde viaggianti in direzione opposte. Sia \(c\) la velocità di propagazione del segnale sulla linea. Il tempo impiegato dall'onda per percorrere l'intera linea di trasmissione è:
+
+\[
+\Delta t = \dfrac{L}{c}
+\]
+
+La linea ammette modi risonanti con una spaziatura in frequenza pari a: 
+
+\[ 
+\delta f = \dfrac{1}{\Delta t} = \dfrac{c}{L} 
+\]
+
+
+In un intervallo di frequenze \(\Delta f\), il numero di modi è:
+
+\[
+n_{\mathrm{modi}} = \dfrac{\Delta f}{\delta f} = \dfrac{L}{c} \Delta f
+\]
+
+Noto il numero di modi presenti nell'intervallo frequenziale \(\Delta f\), è possibile valutare l'energia complessivamente presente sulla linea di trasmissione. Poiché per ogni frequenza esistono due onde viaggianti in direzioni opposte, l'energia totale sulla linea nell'intervallo $\Delta f$ è:
+
+\[
+E_{\mathrm{tot}} = 2 \dfrac{\Delta f}{\delta f} \left\langle E \right\rangle
+\]
+
+Assumendo che ogni modo possa essere considerato un oscillatore quantistico in equilibrio termico, è possibile applicare la \textbf{legge di Planck} per il calcolo dell'energia media:
+
+\[
+\left\langle E \right\rangle = \dfrac{\hbar \omega}{\exp\left( \dfrac{\hbar \omega}{k_B T} \right) - 1}
+\]
+
+Quindi:
+
+\[
+E = 2  \dfrac{\Delta f}{\delta f} \dfrac{\hbar \omega}{\exp\left( \dfrac{\hbar \omega}{k_B T} \right) - 1}
+\]
+
+Per le frequenze operative dell'elettronica standard, l'energia del fotone è trascurabile rispetto all'energia termica (\textbf{limite di Rayleigh-Jeans}): 
+
+\[
+\hbar\omega \ll k_{B}T \Leftrightarrow \dfrac{\hbar\omega}{k_{B}T} \ll 1
+\]
+
+In questa ipotesi, è possibile sviluppare l'esponenziale in serie di Taylor al primo ordine:
+
+\[
+\exp\left( \dfrac{\hbar\omega}{k_{B}T} \right) \simeq 1 + \dfrac{\hbar\omega}{k_{B}T}
+\]
+
+In questo limite, l'energia media di ogni modo è semplicemente:
+
+\[
+\left\langle E \right\rangle = \dfrac{\hbar\omega}{\exp\left( \dfrac{\hbar\omega}{k_{B}T} \right) - 1} \simeq \dfrac{\hbar\omega}{ 1 + \dfrac{\hbar\omega}{k_{B}T} - 1 } = k_{B}T
+\]
+
+L'energia complessiva, di conseguenza, è:
+
+\[
+E = 2\dfrac{{\Delta}f}{\delta f}k_{B}T
+\]
+
+A questa energia corrisponde una potenza data, per definizione, da:
+
+\[
+P = \dfrac{E}{{\Delta}t} = 2\dfrac{1}{{\Delta}t}\dfrac{{\Delta}f}{\delta f}k_{B}T
+\]
+
+Ma \({\Delta}t\) è l'inverso di \(\delta f\), dunque, il prodotto dei due termini è unitario. La potenza è:
+
+\[
+P = \dfrac{E}{{\Delta}t} = 2{\Delta}fk_{B}T
+\]
+
+Poiché la potenza è equamente divisa tra i due resistori, la potenza di rumore disponibile da un singolo resistore è:
+
+\begin{equation} 
+P_R = k_B T \Delta f 
+\end{equation}
+
+Dalla teoria dei circuiti, la potenza trasferita da un generatore di tensione reale $V_n$ a un carico adattato $R$ è:
+
+\[
+P = \dfrac{\left\langle V^{2} \right\rangle}{4R}
+\]
+
+Uguagliando le due espressioni per la potenza, si ricava il \textbf{valor quadratico medio della tensione di rumore} su un resistore, dovuto all'agitazione termica dei suoi portatori di carica, nella banda \(\Delta f\): 
+
+\[
+{\Delta}fk_{B}T = \dfrac{\left\langle V^{2} \right\rangle}{4R} \Leftrightarrow \left\langle V^{2} \right\rangle = 4R{\Delta}fk_{B}T
+\]
+
+Il rumore termico presenta la stessa ampiezza in tutto il range frequenziale \( \Delta f\) per cui può essere modellato come un \textbf{rumore bianco}. Infatti, la densità spettrale di potenza del rumore è costante fino a frequenze estremamente elevate.
+
+Non approssimando l'esponenziale, il valor quadratico medio della tensione su un resistore è dato da:
+
+\[
+\left\langle V^{2} \right\rangle = 4R{\Delta}f \dfrac{\hbar\omega}{\exp\left( \dfrac{\hbar\omega}{k_{B}T} \right) - 1 }
+\]
+
+La transizione verso il regime quantistico avviene alla \textbf{frequenza di taglio}: 
+
+\[ 
+f_{0} = \dfrac{k_{B}T}{2\pi\hbar}
+\] 
+
+Questa frequenza, a temperatura ambiente, è data da:
+
+\[
+f_{0} = \dfrac{k_{B} T}{2\pi \hbar} = \dfrac{\SI{1.38e-23}{\joule\per\kelvin} \cdot \SI{290}{\kelvin}}{\SI{6.63e-34}{\joule\second}} = \SI{6.05}{\tera\hertz}
+\]
+
+Poiché $f_0$ ricade nel lontano infrarosso, ben oltre le frequenze delle microonde, l'approssimazione classica $\langle V^2 \rangle = 4 R k_B T \Delta f$ rimane accurata per quasi tutte le applicazioni di ingegneria elettronica e comunicazioni. 
+
+\section{Distribuzione di Gibbs e potenziale chimico}\label{distribuzione-di-gibbs}
+
+Si considerino due sistemi, $\mathbb{S}_1$ (contenente \(N_1\) particelle e con energia $U_{1}$) e $\mathbb{S}_2$ (contenente \(N_2\) particelle e con energia $U_{2}$), posti in \textbf{contatto termico e diffusivo}: essi possono scambiare sia energia che particelle (\autoref{fig:5_SystemDiffMatt}). Il sistema totale $\mathbb{S} = \mathbb{S}_1 \cup \mathbb{S}_2$ è isolato, pertanto l'energia totale $U = U_1 + U_2$ e il numero totale di particelle $N = N_1 + N_2$ sono costanti.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.817, max width=\textwidth, keepaspectratio}
+\input{Image/5_MecStatistica/5_SystemDiffMatt.tex}
+\end{adjustbox}
+\caption{Sistemi in contatto termico e diffusivo (scambio di calore e materia)}
+\label{fig:5_SystemDiffMatt}
+\end{figure}
+
+Prima del contatto, i due sistemi possedevano entropie \(\sigma_1\) e \(\sigma_2\). Dopo il contatto, per ragioni probabilistiche, l'entropia totale sarà massima.
+
+Nell'ipotesi che $\mathbb{S}_2$ funga da \textbf{serbatoio (reservoir)} di calore e particelle ($U_2 \gg U_1$ e $N_2 \gg N_1$), si vuole valutare la probabilità che \(\mathbb{S}_1\) si trovi in uno stato con \(N_a\) particelle ed energia \(U_a\).
+
+Fissata la configurazione del sistema \(\mathbb{S}_{1}\), la probabilità che si verifichi questa condizione dipende dalle configurazioni ammissibili del sistema \(\mathbb{S}_{2}\), ovvero:
+
+\[
+P\left( N_{a},U_{a} \right) \propto g_{2}\left( N_{2},U_{2} \right)
+\]
+
+Siccome il numero delle particelle è costante, così come l'energia, è possibile scrivere:
+
+\[
+N = N_{a} + N_{2} \Leftrightarrow N_{2} = N - N_{a}, \quad U = U_{a} + U_{2} \Leftrightarrow U_{2} = U - U_{a}
+\]
+
+La numerosità degli stati ammissibili dal sistema \(\mathbb{S}_{2}\) può essere scritta come:
+
+\[
+P\left( N_{a},U_{a} \right) \propto g_{2}\left( N - N_{a},U - U_{a} \right)
+\]
+
+La probabilità che il sistema \(\mathbb{S}_{1}\) assuma un'altra configurazione, caratterizzata da un numero \(N_{b}\) di particelle e da un'energia uguale a \(U_{b}\), è data da:
+
+\[
+P\left( N_{b},U_{b} \right) \propto g_{2}\left( N - N_{b},U - U_{b} \right)
+\]
+
+Il rapporto tra le due probabilità si scrive come:
+
+\[
+\dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} = \dfrac{g_{2}\left( N - N_{a},U - U_{a} \right)}{g_{2}\left( N - N_{b},U - U_{b} \right)}
+\]
+
+Applicando il logaritmo:
+
+
+\[
+\begin{aligned}
+\log\left( \dfrac{P(N_{a}, U_{a})}{P(N_{b}, U_{b})} \right) &= \log\left( \dfrac{g_{2}(N - N_{a}, U - U_{a})}{g_{2}(N - N_{b}, U - U_{b})} \right) =\\
+&= \log(g_{2}(N - N_{a}, U - U_{a})) - \log(g_{2}(N - N_{b}, U - U_{b}))
+\end{aligned}
+\]
+
+Per la definizione di entropia \(\sigma(N, U) = \log g(N, U)\), il logaritmo del rapporto può essere espresso come:
+
+\[
+\log\left( \dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} \right) = \sigma\left( N - N_{a},U - U_{a} \right) - \sigma\left( N - N_{b},U - U_{b} \right)
+\]
+
+Siccome il sistema \(\mathbb{S}_{2}\) è molto più grande del sistema \(\mathbb{S}_{1}\), è possibile concludere che:
+
+\[
+U \gg U_{a},U_{b},\quad N \gg N_{a},N_{b}
+\]
+
+È possibile sviluppare in serie di Taylor l'entropia attorno ai valori totali $(N, U)$, arrestando lo sviluppo al primo ordine:
+
+\[
+\sigma\left( N - N_{i},U - U_{i} \right) = \sigma(N,U) - \left. \dfrac{\partial\sigma}{\partial N} \right|_{N}N_{i} - \left. \dfrac{\partial\sigma}{\partial U} \right|_{U}U_{i}, \quad i = a,b
+\]
+
+Con questa approssimazione si ottiene:
+
+\[
+\log\left( \dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} \right) = \sigma(N,U) - \left. \dfrac{\partial\sigma}{\partial N} \right|_{N}N_{a} - \left. \dfrac{\partial\sigma}{\partial U} \right|_{U}U_{a} - \sigma(N,U) + \left. \dfrac{\partial\sigma}{\partial N} \right|_{N}N_{b} - \left. \dfrac{\partial\sigma}{\partial U} \right|_{U}U_{b}
+\]
+
+Elidendo \(\sigma(N,U)\) e raccogliendo:
+
+\[
+\log\left( \dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} \right) = \left( N_{b} - N_{a} \right)\left. \dfrac{\partial\sigma}{\partial N} \right|_{N} + \left( U_{b} - U_{a} \right)\left. \dfrac{\partial\sigma}{\partial U} \right|_{U}
+\]
+
+Si definisce la temperatura come:
+
+\[
+\left. \dfrac{\partial\sigma}{\partial U} \right|_{U} = \dfrac{1}{k_{B}T}
+\]
+
+Si definisce potenziale chimico \(\mu\) come il fattore di proporzionalità tra la derivata dell'entropia rispetto al numero di particelle e la temperatura:
+
+\[
+\left. \dfrac{\partial\sigma}{\partial N} \right|_{N} = - \dfrac{\mu}{k_{B}T}
+\]
+
+Con queste definizioni, si ha:
+
+\[
+\log\left( \dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} \right) = - \left( N_{b} - N_{a} \right)\dfrac{\mu}{k_{B}T} + \left( U_{b} - U_{a} \right)\dfrac{1}{k_{B}T} = \left( N_{a} - N_{b} \right)\dfrac{\mu}{k_{B}T} - \left( U_{a} - U_{b} \right)\dfrac{1}{k_{B}T}
+\]
+
+Si applica l'esponenziale, si ha:
+
+\[
+\dfrac{P\left( N_{a},U_{a} \right)}{P\left( N_{b},U_{b} \right)} = \exp\left( \dfrac{\mu N_{a} - U_{a}}{k_{B}T} \right) \exp\left( - \dfrac{\mu N_{b} - U_{b}}{k_{B}T} \right) = \dfrac{\exp\left( \dfrac{\mu N_{a} - U_{a}}{k_{B}T} \right)}{\exp\left( \dfrac{\mu N_{b} - U_{b}}{k_{B}T} \right)}
+\]
+
+Quindi, la probabilità che il sistema \(\mathbb{S}_{1}\) si trovi in uno stato con energia \(U_{a}\) e con un numero di particelle \(N_{a}\) è proporzionale a:
+
+\[
+P\left( N_{a},U_{a} \right) \propto \exp\left( \dfrac{\mu N_{a} - U_{a}}{k_{B}T} \right)
+\]
+
+L'esponenziale nella relazione individuata è detto \textbf{fattore di Gibbs}. La probabilità esatta si esprime introducendo un \textbf{fattore di normalizzazione} \(Z\), tale che:
+
+\[
+\dfrac{1}{Z}\sum_{N}{\sum_{U}{P(N,U)}} = 1
+\]
+
+Sostituendo la relazione per la probabilità, si ricava:
+
+\[
+\dfrac{1}{Z}\sum_{N}{\sum_{U}{\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}} = 1 \Leftrightarrow Z = \sum_{N}{\sum_{U}{\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}}
+\]
+
+dove \(Z\) è detto \textbf{grande funzione di partizione} o \textbf{somma di Gibbs}. La probabilità che il piccolo sistema \(\mathbb{S}_{1}\) si trovi in uno stato \(\left( U_{a},N_{a} \right)\) è, dunque, data da:
+
+\[
+P\left( N_{a},U_{a} \right) = \dfrac{\exp\left( \dfrac{\mu N_{a} - U_{a}}{k_{B}T} \right)}{\displaystyle\sum_{N}{\sum_{U}{\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}}}
+\]
+
+Il potenziale chimico $\mu$ rappresenta la capacità di scambio diffusivo tra sistemi messi in contatto diffusivo e termico. All'equilibrio diffusivo, i due sistemi avranno lo stesso valore di $\mu$, garantendo che non vi sia un flusso netto di materia da un sistema all'altro. 
+
+\subsection{Distribuzione di Fermi-Dirac}\label{distribuzione-di-fermi-dirac}
+
+I fermioni (come elettroni, protoni e neutroni) sono particelle a spin semi-intero che obbediscono al \textbf{principio di esclusione di Pauli}: ogni stato quantico può essere occupato al massimo da una singola particella.
+
+Si considera un singolo stato quantico con energia $\varepsilon$. A causa del principio di Pauli, il numero di occupazione $N$ per questo stato può assumere solo i valori $\{0, 1\}$, dove $0$ indica \textbf{livello vuoto} e $1$ \textbf{livello occupato}. La \textbf{grande funzione di partizione} $Z$ (somma di Gibbs) si riduce a due soli termini: 
+
+
+\[
+Z = \sum_{N}{\sum_{U}{\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}} = \underbrace{\exp\left( \dfrac{\mu \cdot 0 - 0}{k_{B}T} \right)}_{\text{Stato N=0, U=0}} + \underbrace{\exp\left( \dfrac{\mu \cdot 1 - \varepsilon}{k_{B}T} \right)}_{\text{Stato N=1, U}=\varepsilon} = 1 + \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right)
+\]
+
+Il \textbf{numero medio di occupazione} $\langle N\left(\varepsilon\right) \rangle$ (o probabilità di occupazione) si ottiene calcolando il valor medio statistico del \textbf{numero medio di particelle} del piccolo sistema \(\mathbb{S}_{1}\) con energia \(U = \varepsilon\): 
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \dfrac{1}{Z}\sum_{N}{\sum_{U}{ N\left(\varepsilon\right)P(N,U)}}
+\]
+
+Poiché \(N = 0\) o \(1\), la somma si riduce al solo contributo del livello occupato:
+
+\[ 
+\langle N\left(\varepsilon\right) \rangle = \dfrac{1}{\mathcal{Z}} \sum_{N} N \exp\left( \dfrac{\mu N - N\varepsilon}{k_B T} \right) = \dfrac{0 \cdot 1 + 1 \cdot \exp\left( \dfrac{\mu - \varepsilon}{k_B T} \right)}{1 + \exp\left( \dfrac{\mu - \varepsilon}{k_B T} \right)} 
+\]
+
+Da cui:
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \dfrac{1}{Z} \exp\left( \dfrac{\mu - \varepsilon}{k_B T} \right)
+= \dfrac{\exp\left( \dfrac{\mu - \varepsilon}{k_B T} \right)}{1 + \exp\left( \dfrac{\mu - \varepsilon}{k_B T} \right)}
+\]
+
+Raccogliendo il fattore di Gibbs, si ottiene:
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \dfrac{1}{1 + \exp\left( \dfrac{\varepsilon - \mu}{k_B T} \right)}
+\]
+
+Questa è la \textbf{distribuzione di Fermi-Dirac}, che descrive il numero medio di fermioni in un determinato livello energetico \(\varepsilon\), in funzione della temperatura \(T\) e del potenziale chimico \(\mu\). 
+
+Il comportamento della distribuzione dipende fortemente dal rapporto tra l'energia dello stato e il potenziale chimico $\mu$: 
+\begin{itemize}[noitemsep] 
+    \item \textbf{Allo zero assoluto} ($T \to \SI{0}{\kelvin}$): la distribuzione diventa una funzione a gradino. Tutti gli stati con $\varepsilon < \mu$ sono occupati ($f=1$), mentre quelli con $\varepsilon > \mu$ sono vuoti ($f=0$). In questo limite, $\mu$ coincide con l'\textbf{energia di Fermi} ($\varepsilon_F$);
+    \item Per $\varepsilon = \mu$: indipendentemente dalla temperatura, la probabilità di occupazione è esattamente $1/2$;
+    \item \textbf{Limite classico}: quando $\varepsilon - \mu \gg k_B T$, la distribuzione di Fermi-Dirac tende alla distribuzione classica di Maxwell-Boltzmann. 
+\end{itemize} 
+
+Questa statistica è essenziale per descrivere il comportamento dei gas di elettroni nei metalli e nei \textbf{semiconduttori}. In questi ultimi, la posizione del potenziale chimico (livello di Fermi) rispetto alle bande di valenza e conduzione determina le proprietà elettriche e ottiche del materiale, fondamentali per il funzionamento di diodi, transistor e \textbf{cristalli scintillatori} per diagnostica medica. 
+
+\subsection{Distribuzione di Bose-Einstein}\label{distribuzione-di-bose-einstein}
+
+I bosoni (come fotoni, gluoni e atomi a spin intero)  sono particelle che non sottostanno al principio di esclusione di Pauli poiché dotate di spin intero o nullo. Pertanto, un singolo stato quantico può ospitare un numero illimitato di particelle indistinguibili.
+
+Si considera un singolo stato quantico con energia $\varepsilon$. La \textbf{grande funzione di partizione} $Z$, nel caso in cui l'energia sia fissata a \(U = N\varepsilon\), si ottiene sommando su tutti i possibili numeri di occupazione $N \in \{0, 1, 2, \dots, \infty\}$: 
+
+\[
+Z = \sum_{N}{\sum_{U}{\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}} = \sum_{N}{\exp\left( \dfrac{N\mu - N\varepsilon}{k_{B}T} \right)} = \sum_{N}\left( \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right) \right)^{N}
+\]
+
+Affinché la serie geometrica converga, è necessario che la ragione sia in modulo minore dell'unità, il che implica che il \textbf{potenziale chimico} deve sempre essere inferiore all'energia dello stato fondamentale: $\mu < \varepsilon_0$. Questa condizione è sempre verificata per i bosoni poiché $\mu$ è in genere $0$ o negativo. Risulta, quindi:
+
+\[
+Z = \dfrac{1}{1 - \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right)}
+\]
+
+Il numero medio di occupazione $\langle N\left(\varepsilon\right) \rangle$ si ricava calcolando il valor medio dei numeri di occupazione con energia $\varepsilon$: 
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \dfrac{1}{Z}\sum_{N}{\sum_{U}{NP(N,U)}} = \left( 1 - \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right) \right)\sum_{N}{\sum_{U}{N\exp\left( \dfrac{\mu N - U}{k_{B}T} \right)}}
+\]
+
+Avendo fissata l'energia la sommatoria su $U$ si riduce a un solo termine:
+
+\[
+\begin{aligned}
+\left\langle N(\varepsilon) \right\rangle &= \left( 1 - \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right) \right) \sum_{N} N \exp\left( \dfrac{N\mu - N\varepsilon}{k_{B}T} \right)= \\
+&= \left( 1 - \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right) \right) \sum_{N} N \left( \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right) \right)^{N}
+\end{aligned}
+\]
+
+Si pone:
+
+\[
+X = \exp\left( \dfrac{\mu - \varepsilon}{k_{B}T} \right)
+\]
+
+Il numero medio di bosoni nel livello energetico \(\varepsilon\) può essere scritto come.
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \left(1 - X\right)\sum_{N}{NX^{N}}
+\]
+
+Si considera la quantità:
+
+\[
+Z = \sum_{N}X^{N}
+\]
+
+Si deriva rispetto a \(X\):
+
+\[
+\dfrac{dZ}{dX} = \dfrac{d}{dX}\sum_{N}X^{N} = \sum_{N}{\dfrac{d}{dX}\left( X^{N} \right)} = \sum_{N}{NX^{N - 1}} = \sum_{N}{NX^{N}X^{- 1}} 
+\]
+
+Per la linearità dell'operatore sommatoria, si scrive:
+
+\[
+\dfrac{dZ}{dX} = \dfrac{1}{X}\sum_{N}{NX^{N}}
+\]
+
+Da cui si ha:
+
+\[
+\sum_{N}{NX^{N}} = X\dfrac{dZ}{dX} = X\dfrac{d}{dX}\left( \dfrac{1}{1 - X} \right) = \dfrac{X}{\left(1 - X\right)^{2}}
+\]
+
+Il numero medio dei bosoni può essere scritto come:
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \left(1 - X\right)\sum_{N}{NX^{N}} = \left(1 - X\right)\dfrac{X}{\left(1 - X\right)^{2}} = \dfrac{X}{1 - X} = \dfrac{1}{\dfrac{1}{X} - 1}
+\]
+
+Sostituendo il valore di \(X\) si ottiene il numero medio dei bosoni nel livello energetico \(\varepsilon\), ovvero la \textbf{distribuzione di Bose-Einstein}:
+
+\[
+\left\langle N\left(\varepsilon\right) \right\rangle = \dfrac{1}{\exp\left( \dfrac{\varepsilon - \mu}{k_{B}T} \right) - 1}
+\]
+
+Questa distribuzione descrive il numero medio di bosoni in un dato livello energetico \(\varepsilon\), in funzione della temperatura \(T\) e del potenziale chimico \(\mu\). In base al valore di questi parametri, si verificano i seguenti scenari:
+
+\begin{itemize}[noitemsep] 
+    \item \textbf{Condensazione di Bose-Einstein}: quando $T \to 0$ e $\mu \to \varepsilon_0$, il numero di occupazione dello stato fondamentale diverge, portando a una transizione di fase macroscopica dove una frazione finita di particelle occupa lo stesso stato quantico; 
+    \item \textbf{Limite di Boltzmann}: nel limite di bassa occupazione ($\varepsilon - \mu \gg k_B T$), sia la statistica di Fermi-Dirac che quella di Bose-Einstein convergono alla distribuzione classica di Maxwell-Boltzmann, poiché i termini $\pm 1$ a denominatore diventano trascurabili. 
+\end{itemize} 
+
+Dato che a temperature prossime allo zero assoluto, un gran numero di bosoni occupa lo stesso stato quantistico fondamentale, è possibile osservare fenomeni macroscopici quantistici. Un esempio pratico è il funzionamento del laser, in cui i fotoni, che sono bosoni, seguono la statistica di Bose--Einstein: l'emissione stimolata produce un fascio coerente di luce con la stessa frequenza e fase.
+
+Un'altra applicazione rilevante è la superfluidità dell'elio-4 e,
+indirettamente, la superconduttività, dove le coppie di elettroni si
+comportano come bosoni. Questi fenomeni hanno importanti ricadute
+tecnologiche, come i magneti superconduttori utilizzati nelle risonanze
+magnetiche e nei sistemi di trasporto a levitazione magnetica.
+
+
+\section{Confronto tra le Statistiche Quantistiche} 
+
+Le distribuzioni di \textbf{Bose-Einstein}, \textbf{Fermi-Dirac} e \textbf{Gibbs} convergono alla \textbf{distribuzione di Boltzmann} nel limite di alte temperature o basse densità. Tuttavia, le statistiche quantistiche rimangono valide in ogni regime e sono fondamentali per descrivere il comportamento dei sistemi di particelle indistinguibili.
+
+Le tre distribuzioni descrivono come le particelle occupano i livelli energetici in base alla loro natura, riportati in Tabella \ref{tab:distribuzionistatistichefondamentali}. 
+ 
+\begin{table}[H] 
+\centering 
+\caption{Sintesi delle distribuzioni statistiche fondamentali} 
+\label{tab:distribuzionistatistichefondamentali}
+\begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+\begin{tabular}{|l|c|c|c|} 
+\hline 
+\textbf{Statistica} & \textbf{Particelle} & \textbf{Occupazione} & \textbf{Distribuzione $f(\varepsilon)$} \\ \hline 
+\textbf{Boltzmann} & Classiche (distinguibili) & Illimitata & $A \exp\!\left(-\beta \varepsilon\right)$ \\ \hline 
+\textbf{Fermi-Dirac} & Fermioni (spin 1/2, 3/2...) & $N \in \{0, 1\}$ & $(\exp\!\left(\beta(\varepsilon-\mu)\right) + 1)^{-1}$ \\ \hline 
+\textbf{Bose-Einstein} & Bosoni (spin 0, 1, 2...) & Illimitata & $(\exp\!\left(\beta(\varepsilon-\mu)\right) - 1)^{-1}$ \\ \hline 
+\end{tabular}
+\end{adjustbox}
+
+\end{table} 
+
+dove:
+
+\[
+\beta = \dfrac{1}{k_B T}
+\]
+
+\section{Magnetizzazione macroscopica netta all'equilibrio}
+\label{magnetizzazione-netta-all-equilibrio}
+
+In un campione macroscopico (NMR), si consideri un insieme di \(N\) nuclei indipendenti con spin \(1/2\). In presenza di un campo magnetico statico \(\vec{B}_0 = B_0 \hat{k}\), si generano due livelli energetici (effetto Zeeman). In equilibrio termico a temperatura \(T\), la popolazione dei due livelli segue la statistica di Boltzmann:
+
+\[
+\dfrac{N_-}{N_+} = \exp\!\left(-\dfrac{E^{-} - E^{+}}{k_B T}\right) = \exp\!\left(-\dfrac{\Delta E}{k_B T}\right) = \exp\!\left(-\dfrac{\hbar\gamma B_0}{k_B T}\right)
+\]
+
+dove \(N_+\) è il numero di nuclei nello stato \(\ket{+}\) (energia minore per \(\gamma>0\), parallelo a \(\vec{B}_0\)) e \(N_-\) quello nello stato \(\ket{-}\) (antiparallelo). Poiché \(\Delta E>0\), risulta \(N_+>N_-\); esiste quindi un \textbf{eccesso di popolazione} nello stato a energia più bassa.
+
+A temperatura ambiente, l'energia magnetica è minuscola rispetto all'energia termica (\(\hbar\gamma B_0 \ll k_B T\)). Si può quindi usare l'approssimazione di Taylor all'ordine lineare (\(\exp\!\left(-x\right) \simeq 1 - x\)):
+
+\[
+N_- \simeq N_+ \left( 1 - \dfrac{\hbar\gamma B_0}{k_B T} \right)
+\]
+
+Sfruttando il fatto che \(N_+ + N_- = N\), l'eccesso di popolazione \(\Delta N = N_+ - N_-\) diventa:
+
+\[
+\Delta N \simeq N \dfrac{\hbar\gamma B_0}{2 k_B T}
+\]
+
+Questo eccesso è la causa microscopica della \textbf{magnetizzazione netta longitudinale}. Il valor medio del momento magnetico lungo \(z\) per un singolo nucleo nel generico stato \(\ket{\psi} = C_+\ket{+} + C_-\ket{-}\) è:
+
+\[
+\left\langle \hat{\mu}_z \right\rangle = \gamma \dfrac{\hbar}{2}\left(\left|C_+\right|^2 - \left|C_-\right|^2\right)
+\]
+
+Per l'insieme macroscopico, le probabilità si interpretano come frazioni di popolazione (\(\left|C_+\right|^2 = N_+/N\)). Ne segue:
+
+\[
+\left\langle \hat{\mu}_z \right\rangle_{\mathrm{eq}} = \gamma \dfrac{\hbar}{2}\left(\dfrac{\Delta N}{N}\right)
+\]
+
+Moltiplicando per la densità volumetrica dei nuclei, si ottiene la magnetizzazione macroscopica \(M_z\). Quindi esiste una magnetizzazione netta proporzionale a \(B_0\) e inversamente proporzionale a \(T\) (Legge di Curie) perché i momenti magnetici non si elidono completamente lungo \(z\).
+
+\subsection{Assenza di magnetizzazione trasversale all'equilibrio}
+\label{assenza-magnetizzazione-trasversa-in-equilibrio}
+
+La magnetizzazione trasversa (ad esempio lungo \(x\)) è legata al valor medio di \(\hat{\mu}_x = \gamma \hat{S}_x\). Nella base \(\{\ket{+},\ket{-}\}\), l'operatore \(\hat{S}_x\) è proporzionale alla matrice di Pauli \(\boldsymbol{\sigma}_x\):
+
+\[
+\hat{S}_x = \dfrac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\]
+
+Il calcolo di \(\left\langle \hat{\mu}_x \right\rangle\) richiede termini \textbf{fuori diagonale} del tipo \(C_+C_-^*\) (coerenza di fase tra gli stati):
+
+\[
+\left\langle \hat{\mu}_x \right\rangle \propto C_+C_-^* \exp\!\left(j\omega_0 t\right) + C_-C_+^* \exp\!\left(-j\omega_0 t\right)
+\]
+
+In equilibrio termico, i nuclei precessano in modo scorrelato. L'insieme macroscopico non presenta una fase comune: le coerenze si elidono attraverso una media statistica nulla. Di conseguenza:
+
+\[
+\left\langle \hat{\mu}_x \right\rangle_{\mathrm{eq}} = 0,
+\quad
+\left\langle \hat{\mu}_y \right\rangle_{\mathrm{eq}} = 0,
+\quad
+\left\langle \hat{\mu}_z \right\rangle_{\mathrm{eq}} \neq 0.
+\]
+
+Il campo statico crea ordine solo longitudinalmente.
+
+\subsection{Perturbazione tempo-dipendente a radiofrequenza}
+\label{perturbazione-rf-hamiltoniano}
+
+Si applichi ora un campo magnetico oscillante (radiofrequenza o RF) perpendicolare a \(z\), ad esempio lungo l'asse \(x\):
+
+\[
+\vec{B}_1(t) =2 B_1 \cos\!\left(\omega t\right)\hat{\imath}_x
+\]
+
+Un campo oscillante linearmente polarizzato può essere scomposto in due componenti rotanti in versi opposti. Solo la componente che ruota nello stesso verso della precessione di Larmor interagirà in modo risonante con gli spin (l'altra componente è trascurabile nel limite di validità dell'approssimazione dell'onda rotante). Considerando l'interazione magnetica, l'hamiltoniano totale diventa:
+
+\[
+\hat{H}\!\left(t\right) = \hat{H}_0 + \hat{H}_1\!\left(t\right) = -\gamma B_0 \hat{S}_z - \gamma \left(2 B_1 \cos\!\left(\omega t\right)\right) \hat{S}_x
+\]
+
+Poiché \(\hat{S}_x\) \textbf{non commuta} con \(\hat{S}_z\), il termine \(\hat{H}_1\!\left(t\right)\) \textbf{miscela} gli autostati di \(\hat{H}_0\) inducendo transizioni. L'elemento di matrice perturbativo per la transizione \(\ket{+}\leftrightarrow\ket{-}\) è:
+
+\[
+H_{-\to+}\!\left(t\right) = \bra{-} \hat{H}_1\!\left(t\right)\ket{+} = -2\gamma B_1\cos\!\left(\omega t\right)\bra{-}\hat{S}_x \ket{+}
+\]
+
+Essendo \(\hat{S}_x\ket{+} = \hbar/2\ket{-}\), si ottiene:
+
+\[
+H_{-\to+}\!\left(t\right) = -\gamma B_1 \hbar \cos\!\left(\omega t\right)
+\]
+
+La componente trasversa del campo RF agisce come una perturbazione tem\-po-di\-pen\-den\-te capace di indurre transizioni stimolate tra i livelli Zeeman, forzando l'evoluzione del sistema verso uno stato di sovrapposizione.
+
+\subsection{Condizione di risonanza (Bohr)}
+\label{condizione-risonanza-bohr}
+
+Dalla teoria delle perturbazioni dipendenti dal tempo, la probabilità di transizione \(W_{a\rightarrow b}\) è legata all'integrale temporale dell'elemento di matrice moltiplicato per un termine di fase \(\exp\!\left(j\omega_0 \tau\right)\) (dove \(\omega_0 = \Delta E/\hbar\)). 
+
+L'integrale massimizza il suo valore, non mediandosi a zero nel tempo, solo se la frequenza di perturbazione \(\omega\) eguaglia la frequenza naturale del sistema:
+
+\[
+\omega = \omega_0 = \gamma B_0
+\]
+
+Questa è la \textbf{condizione di risonanza}. A questa frequenza, l'assorbimento di energia dal campo RF è massimo e si inducono transizioni efficienti.
+
+\subsection{Creazione di magnetizzazione trasversa (Nutazione)}
+\label{effetto-macroscopico-rf}
+
+Quando l'impulso RF è applicato in risonanza (\(\omega=\omega_0\)), avvengono due fenomeni simultanei e complementari a livello di ensemble quantistico:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Variazione delle popolazioni} (riduzione di \(M_z\)): le transizioni indotte forzano un trasferimento netto di spin dal livello inferiore a quello superiore. Di conseguenza, l'eccesso di popolazione (\(\Delta N\)) si assottiglia, \textbf{riducendo la magnetizzazione longitudinale} \(M_z\). Se l'impulso dura per un tempo \(\tau\), la dinamica segue le oscillazioni di Rabi e il vettore magnetizzazione si inclina di un angolo di \textit{flip} \(\theta = \gamma B_1 \tau\).
+    \item \textbf{Generazione di coerenza} (creazione di \(M_{xy}\)): la perturbazione porta i singoli nuclei in stati di \textbf{sovrapposizione coerente}:
+    \[
+    \ket{\psi}\!\left(t\right) = C_+\!\left(t\right)\ket{+} + C_-\!\left(t\right)\ket{-}
+    \]
+    L'impulso RF impone una fase comune all'intero ensemble. Il prodotto \(C_+\!\left(t\right) C_-^*\!\left(t\right)\) diviene non nullo e collettivamente allineato, portando alla comparsa di un valor medio trasverso macroscopico:
+    \[
+    \left\langle \hat{\mu}_{xy} \right\rangle \!\left(t\right) \propto \Re\left\{ C_+\!\left(t\right)C_-^*\!\left(t\right)\exp\!\left( j\omega_0 t\right)\right\}
+    \]
+\end{enumerate}
+
+La RF riduce la magnetizzazione longitudinale trasferendola nel piano trasverso. Al termine dell'impulso, la neo-creata magnetizzazione trasversa precesserà liberamente nel piano \(xy\) alla frequenza di Larmor \(\omega_0\) sotto l'azione del solo \(\hat{H}_0\), generando il segnale elettromotore rilevabile dalla bobina (FID - Free Induction Decay).

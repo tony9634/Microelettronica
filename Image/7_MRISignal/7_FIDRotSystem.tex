@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=stealth, line width=1.2pt]
+
+    \def\pulseStart{3}
+    \def\pulseWidth{2}      % Larghezza dell'impulso RF
+
+
+    % --- Canale RF (Impulso Rettangolare) ---
+    \node[left, font=\huge] at (-0.5, 4) {RF};
+    
+    % Disegno dell'impulso
+    \draw (0,4) -- (\pulseStart,4) -- (\pulseStart,5.5) -- (\pulseStart+\pulseWidth,5.5) -- (\pulseStart+\pulseWidth,4) -- (10.5,4);
+
+    % --- Canale segnale s(t) (Decadimento Esponenziale) ---
+    \node[left, font=\huge\itshape] at (-0.5, -0.3) {$s\!\left(t\right)$};
+    
+    % Linea di base prima dell'impulso
+    \draw (0,-0.3) -- (5,-0.3);
+    
+    % Salto e decadimento esponenziale
+    % Funzione: 3 * exp(-(x-5)/2)
+    \draw plot[domain=5:10, samples=100] (\x, {3*exp(-(\x-5)/2)-0.3});
+    
+    % Linea verticale di connessione all'inizio del segnale
+    \draw (5,-0.3) -- (5,2.7);
+
+    % --- Opzionale: Asse del tempo ---
+    % \draw[->] (0,-1) -- (11,-1) node[right] {$t$};
+
+\end{tikzpicture}

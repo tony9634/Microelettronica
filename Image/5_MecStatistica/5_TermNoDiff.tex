@@ -1,0 +1,22 @@
+
+\begin{tikzpicture}
+    % Pattern esterno
+    \fill[pattern=north east lines] (-4.5,-2.5) rectangle (4.5,2.5);
+
+    % Rettangoli interni
+    \draw[ultra thick, fill=white] (-4,-2) rectangle (0,2); % S1
+    \draw[ultra thick,blue, fill=white] (0,-2) rectangle (4,2); % S2
+
+    % Linea tratteggiata centrale
+    \draw[dashed,ultra thick] (0,-2) -- (0,2);
+
+    % Testi
+    \node at (-3,1.5) {$\mathbb{S}_1$};
+    \node at (3,1.5) {$\mathbb{S}_2$};
+    \node at (-2,0) {$N_1$};
+    \node at (2,0) {$N_2$};
+    \node[font=\bfseries] at (0.4, 0.15) {$Q$};
+
+    % Freccia inclinata
+    \draw[->,thick] (1,-0.5) -- (-1,0.5);
+\end{tikzpicture}

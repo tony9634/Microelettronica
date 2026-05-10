@@ -1,0 +1,58 @@
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=14cm, height=8cm,
+    xmin=0, xmax=3.5,
+    ymin=0, ymax=1.5,
+    % --- CONFIGURAZIONE ASSI ---
+    axis lines=left,           % Disegna solo l'asse X (bottom) e Y (left)
+    axis line style={-stealth}, % Aggiunge le frecce alle estremità degli assi
+    % ---------------------------
+    xtick={1,2,3},
+    xticklabels={$T_1$, $2T_1$, $3T_1$},
+    ytick={0,1},
+    yticklabels={$M_z(0)$, $M_0$},
+    xlabel={\large time},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north }, 
+    ylabel={$M_z(t)$},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=north},
+    tick label style={font=\large},
+    label style={font=\large},
+    clip=false
+]
+
+% Curva esponenziale
+\addplot[
+    thick,
+    densely dotted,
+    domain=0:3.5
+] {1 - exp(-1.15*x)};
+
+% Retta tangente iniziale
+\addplot[
+    thick,
+    dashed,
+    domain=0:1.1
+] {x};
+
+\addplot[
+    thick,
+    dashed,
+    domain=0:3.5
+] {1};
+
+% Punto in t=0
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2pt
+] coordinates {(0,0)};
+
+% Freccia + testo
+\draw[->, thick] (axis cs:0.9,0.28) -- (axis cs:0.25,0.22);
+\node at (axis cs:1.55,0.30)
+    {$\text{slope} = \dfrac{M_0 - M_z(0)}{T_1}$};
+
+\end{axis}
+
+\end{tikzpicture}

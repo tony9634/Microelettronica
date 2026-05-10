@@ -1,0 +1,45 @@
+\begin{tikzpicture}[
+    axis/.style={->, line width=1.4pt},
+    field/.style={->, line width=2.6pt},
+    vec/.style={->, line width=2pt},
+    dashedellipse/.style={dashed, line width=2pt},
+]
+
+% =========================
+% Origin
+% =========================
+\coordinate (O) at (0,0);
+
+% =========================
+% Axes x', y', z'
+% =========================
+\draw[axis] (O) -- (-1.4,-2.0) node[black, below left] {$x'$};
+\draw[axis] (O) -- (4.8,0) node[black, right] {$y'$};
+\draw[axis] (O) -- (0,4.8) node[black, above] {$z'$};
+
+% =========================
+% Static field B0 (red)
+% =========================
+\draw[field, red] (O) -- (0,3.4);
+\node[black, left] at (0,2.2) {$B_0$};
+
+% =========================
+% RF field B1 (blue, along y')
+% =========================
+\draw[field, blue!80!black] (O) -- (3.6,0);
+\node[black, below] at (2.4,-0.15) {$B_1$};
+
+% =========================
+% Magnetization vector M
+% =========================
+\draw[vec, blue!60!black] (O) -- (3.6,1.8);
+\node[black, above] at (2.1,1.2) {$M$};
+
+% =========================
+% Precession ellipse (dashed)
+% =========================
+\draw[->, dashedellipse, blue!80!black]
+    (3.6,0) ellipse [x radius=0.45, y radius=1.8];
+
+
+\end{tikzpicture}

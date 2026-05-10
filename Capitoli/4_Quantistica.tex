@@ -1,0 +1,2454 @@
+\chapter{Meccanica quantistica} \label{blx:Quantistica\therefsection}
+
+\section{Crisi della fisica classica e nascita della meccanica quantistica}
+\label{crisi-meccanica-quantistica}
+
+All'inizio del Novecento, il modello matematico basato sulla fisica classica (Meccanica Newtoniana ed Elettrodinamica di Maxwell) si rivelò inadeguato a descrivere con successo numerosi fenomeni osservati su scala microscopica. Queste \textbf{incongruenze} tra teoria ed esperimento segnarono l'inizio di una profonda revisione dei fondamenti della fisica. La fisica classica non era in grado di spiegare in modo soddisfacente i seguenti fenomeni, che richiedevano l'introduzione della \textbf{quantizzazione}:
+\begin{itemize}[noitemsep]
+\item
+    \textbf{La stabilità dell'atomo di Rutherford}: secondo l'elettrodinamica classica, un elettrone in orbita attorno al nucleo (in moto accelerato) dovrebbe emettere continuamente radiazione elettromagnetica, perdendo energia e spiraleggiando verso il nucleo nel giro di una frazione di secondo. Al contrario, gli atomi sono \textbf{strutture stabili};
+\item
+    \textbf{La distribuzione spettrale della radiazione del corpo nero}: la teoria classica (legge di Rayleigh-Jeans) prevedeva che l'energia emessa da un corpo nero divergesse alle alte frequenze, portando a una quantità di energia infinita (la cosiddetta \textbf{catastrofe ultravioletta} o \textit{Rayleigh-Jeans catastrophe}), in netto contrasto con i dati sperimentali. Questo problema fu risolto da Planck (1900) postulando che l'energia fosse emessa in pacchetti discreti ($E=h\nu$);
+\item
+    \textbf{L'effetto fotoelettrico}: la luce incidente su una superficie metallica può liberare elettroni solo se la sua frequenza supera un valore soglia specifico, indipendentemente dall'intensità della luce stessa. La teoria ondulatoria classica non poteva spiegare questa dipendenza dalla frequenza. Il fenomeno fu spiegato da Einstein (1905) introducendo il concetto di \textbf{fotone} (quanto di luce).
+\end{itemize}
+
+Parallelamente o immediatamente dopo la risoluzione di questi problemi, una serie di esperimenti fornirono ulteriori e definitive prove a sostegno della necessità di una nuova teoria quantistica:
+
+\begin{itemize}[noitemsep]
+\item
+    \textbf{Spettri di emissione e assorbimento atomico}: gli atomi emettono o assorbono luce solo a \textbf{frequenze discrete} e ben definite, anziché su uno spettro continuo. Questo risultato fu la prova diretta che l'energia degli elettroni all'interno dell'atomo è \textbf{quantizzata} in livelli specifici (modello di Bohr, 1913);
+\item
+    \textbf{Esperimento di Stern-Gerlach (1922)}: un fascio di atomi (come l'argento) fatto passare attraverso un campo magnetico non uniforme si divide in un numero finito e discreto di componenti (storicamente, due). Ciò dimostrò la \textbf{quantizzazione spaziale} del momento angolare e, successivamente, l'esistenza dello \textbf{spin} (momento angolare intrinseco) dell'elettrone, che non ha alcun analogo classico;
+\item
+    \textbf{Diffrazione di elettroni e doppio slit (Davisson-Germer, 1927)}: L'osservazione che particelle come gli elettroni producano figure di interferenza tipiche delle onde confermò la \textbf{dualità onda-particella} proposta da De Broglie (1924), evidenziando che le particelle microscopiche si comportano come onde in determinate circostanze.
+\end{itemize}
+
+Queste difficoltà e scoperte portarono alla necessità di rivedere i fondamenti della fisica. Nacque così la \textbf{meccanica quantistica}, una nuova teoria che descrive il comportamento della materia e dell'energia su scala microscopica, introducendo concetti fondamentali come la \textbf{quantizzazione}, la \textbf{probabilità} e la \textbf{dualità onda-particella} \cite{messiah1961quantum, wichmann1971quantistica, feynman1965vol3}.
+
+\subsection{Stabilità dell'atomo e collasso elettronico (critica al modello di Rutherford)}\label{stabilituxe0-dellelettrone}
+
+Il problema della stabilità atomica rappresenta una delle incongruenze più acute tra teoria classica e osservazione.
+Secondo l'elettrodinamica classica, formalizzata dalle equazioni di Maxwell, una carica elettrica in \textbf{moto accelerato} (come l'elettrone in orbita attorno al nucleo nel modello planetario di Rutherford) dovrebbe emettere continuamente energia sotto forma di \textbf{radiazione elettromagnetica}. 
+
+Questo rilascio continuo di energia implicherebbe una rapida \textbf{perdita di energia cinetica} da parte dell'elettrone e una conseguente riduzione del raggio orbitale, portando al \textbf{collasso} dell'elettrone sul nucleo in un tempo stimato di circa $10^{-11}$ secondi.
+
+Tuttavia, l'evidenza sperimentale dimostra che gli atomi sono strutture intrinsecamente \textbf{stabili}, che esistono indefinitamente nel tempo senza collassare. Questa lampante discrepanza richiese l'abbandono dei principi classici per la descrizione della materia a livello microscopico.
+
+La prima risoluzione teorica di questa crisi fu proposta da \textbf{Niels Bohr nel 1913}, attraverso l'introduzione di \textbf{postulati quantistici}: l'elettrone può occupare solo determinate \textbf{orbite stazionarie} (o stati quantici) in cui, per definizione, \textbf{non emette alcuna radiazione}. L'emissione o l'assorbimento di energia avviene solo durante la transizione tra questi livelli discreti, sotto forma di quanti di energia (fotoni), in accordo con la relazione di Planck ($E = h\nu$).
+
+\subsection{Radiazione del corpo nero e la quantizzazione di Planck}\label{corpo-nero}
+
+Il \textbf{corpo nero} è un oggetto ideale che assorbe completamente tutta la radiazione elettromagnetica incidente, senza rifletterla né trasmetterla. Di conseguenza, per la conservazione dell'energia, quando riscaldato, emette radiazione termica a ogni lunghezza d'onda, e la distribuzione di questa energia è funzione esclusiva della sua temperatura.
+
+Sebbene il corpo nero sia un'astrazione teorica, può essere approssimato sperimentalmente da una cavità con pareti interne nere e una piccola apertura. La radiazione che entra ha una probabilità estremamente bassa di uscire, simulando il comportamento ideale (\autoref{fig:4_CorpoNero}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=1.201, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_CorpoNero.tex}
+\end{adjustbox}
+\caption{Modello pratico di corpo nero, come una cavità con una piccola apertura}
+\label{fig:4_CorpoNero}
+\end{figure}
+
+
+Secondo la fisica classica, in particolare la teoria basata sulla legge di \textbf{Rayleigh-Jeans}, l'intensità della radiazione emessa per unità di frequenza ($I(\nu, T)$) dovrebbe aumentare indefinitamente con l'aumento della frequenza ($\nu$). Questa previsione teorica, che prevedeva una divergenza dell'energia alle alte frequenze, è nota come \textbf{catastrofe ultravioletta} e contraddiceva clamorosamente i risultati sperimentali (\autoref{fig:4_CatastrofeUV}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.8883, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_CatastrofeUV.tex}
+\end{adjustbox}
+\caption{Confronto tra la previsione classica (Rayleigh-Jeans) e i dati sperimentali che mostrano la catastrofe ultravioletta}
+\label{fig:4_CatastrofeUV}
+\end{figure}
+
+In realtà, lo spettro di emissione del corpo nero dipende strettamente dalla temperatura, presentando un andamento continuo e finito: l'intensità raggiunge un massimo a una specifica lunghezza d'onda, che si sposta verso valori più corti all'aumentare della temperatura (legge dello spostamento di Wien), per poi decrescere.
+
+La risoluzione teorica di questo problema fondamentale fu proposta da \textbf{Max Planck nel 1900}, segnando la nascita della meccanica quantistica. Planck ipotizzò che l'energia scambiata tra gli oscillatori atomici delle pareti della cavità e la radiazione non fosse continua, ma avvenisse in pacchetti discreti o \textbf{quanti} di energia.
+
+L'energia emessa o assorbita è quindi un multiplo intero ($n$) di una quantità elementare, proporzionale alla frequenza ($\nu$) della radiazione:
+
+\[
+E = h\nu
+\]
+
+dove $E$ è l'energia del quanto (per $n=1$), $\nu$ è la frequenza della radiazione, e $h$ è la \textbf{costante di Planck}. Questa ipotesi permise a Planck di derivare una formula che descriveva correttamente l'intero spettro osservato.
+
+\subsection{Effetto fotoelettrico}\label{effetto-fotoelettrico}
+
+L'effetto fotoelettrico è un fenomeno di interazione tra la radiazione elettromagnetica e la materia, caratterizzato dall'emissione di elettroni (detti \textbf{fotoelettroni}) da una superficie, generalmente metallica, quando irradiata da energia elettromagnetica. 
+{\sloppy
+Sperimentalmente, l'effetto si osserva ponendo due elettrodi metallici all'interno di un'ampolla sotto vuoto spinto (\autoref{fig:4_CircuitoFoto}). Quando l'elettrodo (catodo) viene irradiato, gli elettroni espulsi generano una \textbf{corrente elettrica} rilevabile sull'elettrodo opposto (anodo).
+}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.734, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_CircuitoFoto.tex}
+\end{adjustbox}
+\caption{Circuito per l'effetto fotoelettrico}
+\label{fig:4_CircuitoFoto}
+\end{figure}
+
+
+Gli elettroni emessi dall'elettrodo irradiato, dotati di energia cinetica non nulla, vengono accelerati dal campo elettrico generato da una batteria, raggiungendo il secondo elettrodo collegato al polo positivo. In questo modo, si chiude il circuito elettrico e si rileva una corrente.
+
+Per misurare l'energia cinetica massima ($K_{\max}$) e trovare la \textbf{tensione di arresto} ($V_s$), si inverte la polarità del potenziale in modo che il secondo elettrodo risulti \textbf{negativo}, decelerando gli elettroni. Il potenziale necessario per azzerare la corrente è $V_s$. L'energia cinetica massima è quindi data da $K_{\max} = e V_s$.
+
+Si applica una differenza di potenziale tale da bloccare la circolazione di corrente nel circuito, nonostante l'irraggiamento dell'elettrodo. In questa situazione, un elettrone, espulso per effetto fotoelettrico con una certa energia cinetica, si trova in un campo elettrico che lo decelera fino a farlo tornare sull'elettrodo che l'ha prodotto. Nota la tensione applicata, si riesce a determinare l'energia dell'elettrone espulso.
+
+Secondo la teoria ondulatoria classica, l'energia trasferita agli elettroni e, di conseguenza, la loro energia cinetica massima ($K_{\max}$), avrebbe dovuto:
+\begin{enumerate}[noitemsep]
+    \item Dipendere dall'\textbf{intensità} della radiazione (una luce più brillante avrebbe dovuto liberare elettroni più energetici);
+    \item Manifestarsi dopo un certo \textbf{ritardo temporale} per accumulare l'energia necessaria.
+\end{enumerate}
+L'esperimento smentì entrambe le previsioni: l'emissione è \textbf{istantanea} e $K_{\max}$ dipende esclusivamente dalla \textbf{frequenza} ($\nu$) della radiazione incidente, e non dalla sua intensità. Inoltre, esiste una \textbf{frequenza di soglia} ($\nu_0$) al di sotto della quale l'emissione non avviene affatto, anche ad alta intensità.
+
+
+Albert Einstein risolse questa incongruenza nel 1905, estendendo l'ipotesi di Planck: la luce non si comporta solo come un'onda, ma è composta da particelle discrete, i \textbf{fotoni} (quanti di luce), ciascuno con energia:
+
+\[
+E = h\nu
+\]
+
+dove $h$ è la costante di Planck e $\nu$ è la frequenza. L'emissione di un elettrone avviene in un processo di interazione \textbf{uno-a-uno} tra un singolo fotone e un singolo elettrone.
+
+L'equazione fondamentale che descrive l'effetto fotoelettrico è:
+
+\[
+K_{\max} = E - \phi = h\nu - \phi
+\]
+
+dove $K_{\max}$ è l'energia cinetica massima dell'elettrone espulso, $h\nu$ è l'energia del fotone incidente, e $\mathbf{\phi}$ (o $W_0$) è la \textbf{funzione lavoro} (l'energia minima necessaria per estrarre l'elettrone dalla superficie metallica).
+
+Questa spiegazione, che attribuiva alla luce una \textbf{natura corpuscolare} (dualità onda-particella), valse a Einstein il Premio Nobel per la Fisica nel 1921.
+
+\subsection{Esperimento doppia fenditura e la dualità onda-particella}\label{double-slit}
+
+Mentre la crisi della fisica classica era iniziata con la natura quantizzata della luce (fotoni, 1905), l'esperimento della \textbf{doppia fenditura} (o \textit{double slit}) ha esteso il dualismo alla \textbf{materia}, rivelando la natura ondulatoria di particelle come gli elettroni. Questo risultato ha messo definitivamente in crisi la visione strettamente corpuscolare della materia.
+
+Nell'esperimento cruciale, un fascio di elettroni (o altre particelle) viene inviato contro una parete dotata di due fenditure parallele. Sullo schermo di rilevazione posto dietro le fenditure, anziché osservare le due bande nette previste per le particelle classiche, si forma una \textbf{figura di interferenza}: una sequenza di frange chiare (interferenza costruttiva) e scure (interferenza distruttiva), un comportamento tipico ed esclusivo dei fenomeni ondulatori (\autoref{fig:4_DoubleSlit}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.591, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_DoubleSlit.tex}
+\end{adjustbox}
+\caption{Esperimento della doppia fenditura con elettroni}
+\label{fig:4_DoubleSlit}
+\end{figure}
+
+Il comportamento degli elettroni in questo esperimento può essere interpretato attraverso il principio di Huygens dei fenomeni ondulatori, secondo cui ogni punto \(d\Sigma\) di un fronte d'onda \(\Sigma\) può essere considerato come sorgente secondaria di onde sferiche. La perturbazione risultante in un punto dello spazio è data dalla sovrapposizione di tutte le onde secondarie che vi giungono.
+
+Il risultato è sorprendente perché, anche inviando gli elettroni \textbf{uno alla volta}, il pattern di interferenza si accumula gradualmente, suggerendo che ogni particella interferisca in qualche modo \textbf{con sé stessa}.
+
+Gli elettroni sono particelle dotate di massa, infatti, in altri esperimenti, come l'effetto fotoelettrici, gli elettroni interagiscono con i fotoni come particelle, attraverso urti elastici. Questi due comportamenti apparentemente contraddittori (particella in urti elastici come nell'effetto fotoelettrico; onda nella doppia fenditura) hanno portato alla formulazione del concetto di \textbf{dualismo onda-corpuscolo}.
+
+Nel 1924, \textbf{Louis de Broglie} propose l'ipotesi che a ogni particella materiale, con quantità di moto $p$, fosse associata un'onda, definita \textbf{onda di materia}, la cui lunghezza d'onda ($\lambda$) è inversamente proporzionale alla quantità di moto stessa:
+
+\[
+\lambda = \dfrac{h}{p}
+\]
+
+dove $h$ è la costante di Planck. Questa ipotesi teorica fu confermata sperimentalmente nel 1927 dagli esperimenti di \textbf{Davisson e Germer} e da \textbf{G.P. Thomson} sulla diffrazione di elettroni, che rappresenta uno dei pilastri fondamentali della meccanica quantistica.
+
+\subsection{Esperimento di Stern-Gerlach: la quantizzazione dello spin}\label{esperimento-di-stern-e-gerlach}
+
+L'esperimento di Stern e Gerlach, condotto nel 1922, ha fornito una delle prove sperimentali più dirette e convincenti della \textbf{quantizzazione del momento angolare} e ha rivelato l'esistenza di una proprietà intrinseca delle particelle: lo \textbf{spin}.
+
+Nel setup sperimentale, un fascio di atomi d'argento (il cui momento angolare deriva quasi interamente dall'unico elettrone nel guscio esterno) viene fatto passare attraverso un \textbf{campo magnetico fortemente non uniforme}. 
+
+Secondo la fisica classica, il momento magnetico degli atomi, orientandosi in modo continuo rispetto al campo, avrebbe dovuto produrre un'unica linea o una \textbf{distribuzione continua} sullo schermo di rilevazione. Tuttavia, ciò che si osserva è una \textbf{separazione netta} del fascio in \textbf{due sole componenti distinte}. Questo risultato indica inequivocabilmente che il momento magnetico degli atomi, e quindi il loro momento angolare totale $J$, non può assumere valori arbitrari (come previsto dalla classica), ma solo un insieme finito e discreto di orientamenti spaziali. In particolare, per gli atomi d'argento, la separazione in due componenti dimostra la quantizzazione dello \textbf{spin} dell'elettrone, per cui la sua proiezione lungo la direzione del campo può assumere solo due valori: $m_s = +1/2$ (spin "su") e $m_s = -1/2$ (spin "giù").
+
+Questo esperimento ha dimostrato che delle proprietà fondamenti delle particelle atomiche e subatomiche:
+
+\begin{itemize}[noitemsep]
+\item Il momento angolare (e il momento magnetico associato) è \textbf{quantizzato} spazialmente (quantizzazione spaziale).
+\item Lo \textbf{spin} è una proprietà quantistica intrinseca e fondamentale delle particelle subatomiche, priva di analogo classico.
+\item Le misure di grandezze quantistiche non danno risultati continui, ma solo \textbf{valori discreti} (autovalori), confermando il carattere non deterministico e non continuo della realtà microscopica.
+\end{itemize}
+
+L'esperimento di Stern-Gerlach è un pilastro della meccanica quantistica, poiché mostra in modo diretto la discrezione degli stati quantici.
+
+\subsection{Spettri di assorbimento e di emissione}\label{spettro-di-assorbimento}
+
+Lo \textbf{spettro di assorbimento} di un elemento chimico è l'insieme delle radiazioni elettromagnetiche assorbite quando la sostanza viene esposta a una sorgente luminosa a spettro continuo. Le sostanze assorbono energia solamente a determinate frequenze specifiche, dando origine a uno \textbf{spettro a righe scure} caratteristico.
+
+Nei primi anni del Novecento, l'incapacità della meccanica classica di prevedere questi spettri a righe rappresentava un'ulteriore prova della sua inadeguatezza. Secondo la fisica classica, un atomo dovrebbe assorbire o emettere radiazioni su tutte le frequenze. Invece, l'osservazione che l'assorbimento avvenisse solo a frequenze discrete, indipendentemente dall'intensità, suggeriva l'esistenza di un meccanismo interno \textbf{quantizzato}.
+
+Lo spettro risultante, osservato a valle dell'esposizione, è dato dalla radiazione incidente privata delle lunghezze d'onda assorbite dal materiale. In altre parole, lo spettro presenta delle bande scure, corrispondenti alle frequenze assorbite (\autoref{fig:4_SpectrumAbs}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.608, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_SpectrumAbs.tex}
+\end{adjustbox}
+\caption{Spettro di assorbimento e di emissione dell'idrogeno}
+\label{fig:4_SpectrumAbs}
+\end{figure}
+
+Già prima della formulazione teorica, la regolarità degli spettri atomici fu descritta empiricamente. In particolare, per l'atomo di idrogeno, \textbf{Johannes Rydberg} propose una formula per calcolare le lunghezze d'onda delle righe spettrali (sia di assorbimento che di emissione):
+
+\[
+\dfrac{1}{\lambda} = R_{H}\left( \dfrac{1}{n_{1}^{2}} - \dfrac{1}{n_{2}^{2}} \right)
+\]
+
+dove $R_H$ è la costante di Rydberg e $n_1, n_2$ sono \textbf{numeri interi positivi} ($n_1, n_2 \in \mathbb{N}$, con $n_2 > n_1$). La dipendenza da numeri interi era un indizio potentissimo dell'esistenza di \textbf{livelli energetici discreti} all'interno dell'atomo.
+
+Sebbene la formula di Rydberg fosse predittiva, non ne spiegava il fondamento fisico. La spiegazione teorica arrivò nel 1913 con il \textbf{modello atomico di Bohr}. Bohr postulò che:
+
+\begin{itemize}[noitemsep]
+    \item L'energia dell'elettrone è \textbf{quantizzata} e confinata in livelli specifici ($E_n$);
+    \item L'assorbimento (o l'emissione) di radiazione avviene solo quando l'elettrone compie una \textbf{transizione quantica} tra due di questi livelli discreti, con la frequenza del fotone emesso/assorbito data dalla differenza di energia tra i livelli: $\nu = (E_2 - E_1)/h$.
+\end{itemize}
+
+Il modello di Bohr fornì la prima giustificazione fisica della formula di Rydberg, legando i numeri interi $n_1$ e $n_2$ ai numeri quantici dei livelli energetici stazionari dell'atomo.
+
+\section{Teoria della meccanica quantistica}\label{teoria-della-meccanica-quantistica}
+
+La Meccanica Quantistica (MQ) costituisce il quadro teorico fondamentale per la descrizione del comportamento della materia e dell'energia su scala microscopica. In fisica teorica, la MQ viene sviluppata attraverso due principali formulazioni:
+
+\begin{itemize}[noitemsep]
+    \item La MQ \textbf{non relativistica}: sufficiente per descrivere la struttura degli atomi, le molecole e la dinamica delle particelle che si muovono a velocità ben inferiori a quella della luce ($v \ll c$). Questa modellazione si basa sull'equazione di Schrödinger.
+    \item La MQ \textbf{relativistica}: necessaria per trattare particelle che si muovono a velocità prossime a $c$ e per le interazioni ad alta energia, un campo noto come \textbf{Teoria Quantistica dei Campi} (QFT).
+\end{itemize}
+
+La teoria quantistica relativistica più celebre e di successo è l'\textbf{Elettrodinamica Quantistica} (QED, \textit{Quantum Electrodynamics}). Essa descrive con straordinaria precisione le interazioni elettromagnetiche, modellando il comportamento dei fotoni (mediatori del campo) e le loro interazioni con le particelle cariche, come gli elettroni (\autoref{fig:electron_electron_scattering_arranged}). 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1.047, max width=\textwidth, keepaspectratio}
+        \input{Image/4_Quantistica/4_FeymannDiagram.tex}
+    \end{adjustbox}
+    \caption{Diagrammi di Feynman per lo scattering elettrone-elettrone (Møller). Il diagramma a sinistra rappresenta il canale diretto, e il diagramma a destra rappresenta il canale di scambio.}
+    \label{fig:electron_electron_scattering_arranged}
+\end{figure}
+
+Una delle previsioni cruciali della formulazione relativistica della MQ (in particolare, l'equazione di Dirac del 1928, fondamento della QED) è l'esistenza delle \textbf{antiparticelle}, entità con carica e numeri quantici opposti rispetto alla materia ordinaria. Un esempio è il \textbf{positrone} ($e^{+}$), l'antiparticella dell'elettrone, scoperto sperimentalmente nel 1932.
+
+La meccanica quantistica non relativistica si è sviluppata a partire dai contributi pionieristici di:
+\begin{itemize}[noitemsep]
+    \item \textbf{Max Planck} (1900): con l'ipotesi della quantizzazione dell'energia ($E=h\nu$) per spiegare la radiazione del corpo nero;
+    \item \textbf{Albert Einstein} (1905): con l'interpretazione quantistica dell'effetto fotoelettrico, introducendo il concetto di fotone;
+    \item \textbf{Louis de Broglie} (1924): con la proposta della dualità onda-corpuscolo per la materia.
+\end{itemize}
+
+Questi contributi hanno posto le basi per la formulazione moderna della MQ, una teoria che abbandona il determinismo classico per descrivere il comportamento delle particelle microscopiche in termini \textbf{probabilistici}, introducendo concetti come la \textbf{funzione d'onda} ($\Psi$), il \textbf{principio di indeterminazione} (Heisenberg) e la \textbf{quantizzazione degli stati energetici} \cite{dirac1930principles, messiah1961quantum, wichmann1971quantistica, feynman1965vol3, landau1975quantistica_rel}.
+
+\subsection{Quantizzazione della materia}\label{quantizzazione-della-materia}
+
+L'ipotesi fondamentale della meccanica quantistica è che le grandezze fisiche a livello microscopico siano \textbf{quantizzate}: esse non variano in modo continuo, ma possono assumere solo \textbf{valori discreti} (autovalori), spesso multipli interi di una quantità fondamentale. Questo principio, inizialmente suggerito da Planck per l'energia della radiazione e da Einstein per il fotone, è cruciale per descrivere la struttura della materia.
+
+Gli elettroni all'interno di un atomo occupano \textbf{livelli energetici stazionari} ($E_1, E_2, \ldots$) che rappresentano stati quantici definiti. Poiché gli elettroni possono occupare solo questi livelli quantizzati, non sono soggetti al collasso sul nucleo (come previsto dalla fisica classica), garantendo la \textbf{stabilità dell'atomo}.
+
+Un fotone incidente sull'atomo può essere assorbito dall'elettrone solo se la sua energia è \textbf{esattamente uguale} alla differenza di energia tra due livelli ammissibili ($E_f$ e $E_i$):
+
+\[
+E_{\mathrm{fotone}} = E_f - E_i
+\]
+
+L'energia del fotone è data dalla relazione di Planck:
+
+\[
+E = h\nu
+\]
+
+dove $E$ è l'energia del fotone, $\nu$ è la sua frequenza, e $h$ è la costante di Planck. Da questa condizione deriva il fenomeno degli \textbf{spettri a righe}: l'atomo assorbe o emette radiazione solo alle frequenze $\nu$ ben definite, come dimostrato dalla formula empirica di Rydberg.
+
+Se il fotone viene assorbito, l'elettrone subisce una transizione (eccitazione) a un livello energetico superiore ($E_f$). Successivamente, l'elettrone può ritornare a un livello inferiore (rilassamento), emettendo un fotone con un'energia pari alla differenza energetica tra i due stati.
+
+\subsection{Dualismo onda-particella (ipotesi di De Broglie)}\label{dualismo-onda-particella} 
+ 
+L'ipotesi di \textbf{Louis de Broglie}, formulata nel 1924, ha esteso il dualismo onda-corpuscolo (già riconosciuto per la luce) alla \textbf{materia}. Secondo questa ipotesi, a ogni particella materiale, come l'elettrone, è associata un'onda (l'\textbf{onda di materia}), descritta da una \textbf{funzione d'onda} $\Psi(\vec{r}, t)$, che racchiude le informazioni sullo stato quantico della particella. 
+ 
+Le relazioni di De Broglie stabiliscono il legame quantitativo tra le proprietà corpuscolari (Energia $E$, Quantità di moto $p$) e le proprietà ondulatorie (Frequenza $\nu$, Lunghezza d'onda $\lambda$). 
+ 
+L'energia ($E$) della particella è legata alla frequenza ($\nu$) e alla pulsazione ($\omega$) dell'onda associata dalla relazione di Planck: 
+
+\[
+E = h\nu
+\]
+
+dove \(E\) è l'energia associata all'onda, \(\nu\) è la frequenza, e \(h\) è la costante di Planck. La pulsazione è legata alla frequenza da:
+
+\[
+\omega = 2\pi\nu
+\]
+
+Sostituendo nella formula dell'energia, si ottiene:
+
+\[
+E = \dfrac{h}{2\pi}\omega = \hbar\omega
+\]
+
+dove:
+
+\[
+\hbar = \dfrac{h}{2\pi}
+\]
+
+è la \textbf{costante di Planck ridotta}. 
+
+Alla particella è anche associata una quantità di moto \(p\). Per l'ipotesi di de Broglie, la quantità di moto ($p$) è legata al \textbf{numero d'onda} ($k$) e alla lunghezza d'onda ($\lambda$): 
+
+\[
+p = \hbar k
+\]
+
+dove \(k\) è il \textbf{numero d'onda} definito come:
+
+\[
+k = \dfrac{2\pi}{\lambda}
+\]
+
+Sostituendo la definizione di $\hbar$ e $k$, si ottiene la relazione fondamentale che quantifica il dualismo:
+
+\[
+\lambda = \dfrac{h}{p}
+\]
+
+Questa formula dimostra che maggiore è la quantità di moto della particella, minore è la lunghezza d'onda associata, spiegando perché gli effetti ondulatori non siano osservabili su scala macroscopica. 
+ 
+Mentre le relazioni di De Broglie si applicano a tutte le particelle, il loro contesto energetico è definito dalla relatività. Per una particella con massa a riposo $m_0$, la relazione completa tra energia e quantità di moto è: 
+
+\[
+E^2 = (pc)^2 + (m_0c^2)^2
+\]
+
+In \textbf{regime non relativistico} ($v \ll c$), l'energia cinetica domina, e la relazione $\lambda = h/p$ è l'approssimazione valida. Il \textbf{fotone} ($m_0=0$) rappresenta il limite estremo, dove la relazione $p = h/\lambda$ è ottenuta direttamente dalle leggi dell'elettromagnetismo e di Planck ($p = E/c = h\nu/c$). 
+ 
+Queste relazioni confermano in modo definitivo il \textbf{dualismo onda-corpuscolo} alla base della meccanica quantistica. 
+
+\subsection{Funzione d'onda associata alla particella}\label{funzione-donda-associata-alla-particella}
+
+L'ipotesi di de Broglie stabilisce che a ogni particella (elettrone, protone, ecc.) è associata una \textbf{funzione d'onda} $\Psi(\vec{r}, t)$, che ne descrive lo stato quantico. Nel caso più semplice di una \textbf{particella libera} in moto (ad esempio, lungo l'asse $x$), la funzione d'onda assume la forma di un'onda piana, espressa mediante un esponenziale complesso:
+
+\[
+\Psi\left(x,t\right) = A \exp\left( j\left(kx - \omega t\right) \right)
+\]
+
+dove $A$ è l'ampiezza dell'onda, \(k\) è il numero d'onda, \(\omega\) è la pulsazione, e \(j\) è l'unità immaginaria (\(j^2 = -1\)). Una qualsiasi forma d'onda può essere ottenuta come sovrapposizione di infinite onde piane. I parametri \(k\) (numero d'onda) e \(\omega\) (pulsazione) possono essere espressi in funzione delle grandezze fisiche della particella:
+
+\[
+k = \dfrac{p}{\hbar} \quad \text{e} \quad \omega = \dfrac{E}{\hbar}
+\]
+
+Sostituendo i parametri ondulatori ($k$ e $\omega$) con le grandezze fisiche della particella (quantità di moto $p$ ed Energia $E$) tramite la relazione di De Broglie ($k = p/\hbar$ e $\omega = E/\hbar$), si ottiene:
+
+\[
+\Psi\left(x,t\right) = A \exp\left( \dfrac{j}{\hbar}\left(px - Et\right) \right)
+\]
+
+Nel caso tridimensionale, l'espressione è generalizzata utilizzando il prodotto scalare tra il vettore quantità di moto $\vec{p}$ e il vettore posizione $\vec{r}$:
+
+\[
+\Psi(\vec{r},t) = A \exp\left( \dfrac{j}{\hbar} \left(\vec{p} \cdot \vec{r} - Et\right) \right)
+\]
+
+Secondo l'\textbf{interpretazione di Born}, la funzione d'onda $\Psi(\vec{r}, t)$ non ha un significato fisico diretto, ma il suo modulo quadro, $|\Psi(\vec{r}, t)|^2$, rappresenta la \textbf{densità di probabilità} $P(\vec{r}, t)$ di trovare la particella nella posizione $\vec{r}$ al tempo $t$:
+
+\[
+P(\vec{r},t) = \left| \Psi(\vec{r},t) \right|^{2}
+\]
+
+Nel caso specifico dell'onda piana, la probabilità risulta uniforme in tutto lo spazio ($|\Psi|^2 = |A|^2 = \mathrm{costante}$). Tuttavia, tale funzione si estende all'infinito e non è normalizzabile, pertanto non rappresenta una situazione fisica realistica di una particella localizzata. Per descrivere particelle localizzate, si utilizza il concetto di \textbf{pacchetti d'onda}, ottenuti come sovrapposizione di infinite onde piane con diverse lunghezze d'onda (e quindi diverse quantità di moto).
+
+In questo contesto probabilistico, il concetto classico di orbita (inteso come traiettoria deterministica) non è più applicabile. La regione dello spazio in cui la probabilità di trovare l'elettrone è massima viene definita \textbf{orbitale} (per gli stati legati negli atomi).
+
+\section{Principio di indeterminazione di Heisenberg}\label{principio-di-indeterminazione-di-heisenberg}
+
+Il \textbf{Principio di Indeterminazione di Heisenberg} è uno dei fondamenti della Meccanica Quantistica (MQ) e riflette la sua natura intrinsecamente probabilistica e ondulatoria. Esso stabilisce un limite fondamentale alla precisione con cui è possibile conoscere simultaneamente due proprietà fisiche complementari (o \textbf{osservabili non commutabili}) di una particella. Secondo questo principio, non è possibile conoscere con precisione arbitraria e simultaneamente la \textbf{posizione} e la \textbf{quantità di moto} (o impulso) di una particella. Indicando con $\Delta x$ l'incertezza (la deviazione standard) sulla posizione e con $\Delta p$ quella sulla quantità di moto, la relazione è espressa dalla disuguaglianza:
+
+
+\[
+\Delta x \Delta p \geq \dfrac{\hbar}{2}
+\]
+
+dove $\hbar$ (h-bar) è la \textbf{costante di Planck ridotta} ($\hbar = {h}/{2\pi}$).
+
+Questa relazione implica che, se la posizione viene determinata con estrema precisione ($\Delta x \rightarrow 0$), l'incertezza sulla quantità di moto deve necessariamente aumentare ($\Delta p \rightarrow \infty$) per mantenere valida la disuguaglianza. Analogamente, maggiore è la precisione sulla misura della quantità di moto ($\Delta p \rightarrow 0$), meno precisa è la conoscenza della posizione ($\Delta x \rightarrow \infty$).
+
+Il principio può essere esteso anche alla coppia \textbf{energia-tempo} (sebbene la natura di $\Delta t$ sia concettualmente diversa rispetto a $\Delta x$ e $\Delta p$):
+
+\[
+\Delta E \Delta t \geq \dfrac{\hbar}{2}
+\]
+
+In questo contesto, $\Delta E$ rappresenta l'incertezza sull'energia e $\Delta t$ rappresenta tipicamente l'\textbf{intervallo di tempo minimo} necessario affinché l'energia del sistema possa essere definita (ad esempio, la vita media di uno stato instabile). Questo significa che una misura precisa dell'energia ($\Delta E \rightarrow 0$) richiede un intervallo di tempo $\Delta t$ sufficientemente lungo (tendente a infinito), mentre una misura molto rapida ($\Delta t$ piccolo) comporta una maggiore incertezza sull'energia ($\Delta E$ grande).
+
+Il principio di indeterminazione \textbf{non è una conseguenza dei limiti della nostra strumentazione}, ma è una \textbf{proprietà fondamentale} dello stato quantistico. L'indeterminazione nasce dal fatto che gli operatori matematici che rappresentano la posizione ($\hat{x}$) e la quantità di moto ($\hat{p}$) \textbf{non commutano} (cioè, $\left[\hat{x}, \hat{p}\right] \neq 0$). Inoltre, il principio di indeterminazione è coerente con:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Natura ondulatoria}: l'indeterminazione è coerente con il \textbf{du\-a\-li\-smo on\-da-par\-ti\-cel\-la}. Una particella ben localizzata ($\Delta x$ piccolo) corrisponde a un pacchetto d'onda formato dalla sovrapposizione di molte lunghezze d'onda (cioè, un ampio intervallo di momenti $\Delta p$);
+    \item \textbf{Effetto della misura}: l'atto di misurare, interagendo con la particella (ad esempio con fotoni), inevitabilmente rivela solo una parte della conoscenza intrinseca al sistema quantistico, portando al \textbf{collasso della funzione d'onda} e manifestando l'indeterminazione. Tuttavia, l'indeterminazione esiste indipendentemente da questo atto.
+\end{itemize}
+
+Nel mondo macroscopico, l'effetto di questo principio è trascurabile, poiché il valore di $\hbar$ è estremamente piccolo (circa $\SI{1.054e-34}{\joule\second}$), rendendo l'incertezza minima ben al di sotto della nostra capacità di rilevazione.
+
+\section{Equazione di Schrödinger}\label{equazione-di-schruxf6dinger}
+La meccanica ondulatoria di Schrödinger è una \textbf{teoria quantistica non relativistica}, valida per particelle che si muovono a velocità molto inferiori a quella della luce $c$. La teoria si applica principalmente agli stati stazionari e transitori delle particelle e rappresenta la base della meccanica quantistica non relativistica. Sebbene non relativistica, ha costituito il punto di partenza per estensioni come l'equazione di Klein-Gordon e quella di Dirac (capace di prevedere l'esistenza del positrone) \cite{dirac1930principles, landau1975quantistica_rel}.
+
+La \textbf{funzione d'onda} $\Psi(\vec{r},t)$ associata a una particella libera è data dall'onda piana di de Broglie:
+
+\[
+\Psi(\vec{r},t) = A \exp\left( \dfrac{j}{\hbar}(\vec{p} \cdot \vec{r} - Et) \right)
+\]
+
+dove $A$ è una costante di normalizzazione, $j$ è l'unità immaginaria, $\vec{p}$ è la quantità di moto e $E$ è l'energia totale.
+
+L'equazione di Schrödinger è postulata in modo che sia coerente con la relazione fondamentale dell'energia classica e con le due relazioni di de Broglie:
+
+\begin{itemize}[noitemsep]
+    \item $E = \hbar\omega$ (Energia)
+    \item $\vec{p} = \hbar\vec{k}$ (Quantità di moto)
+\end{itemize}
+
+Dalle derivate della funzione d'onda $\Psi(\vec{r},t)$ si deducono gli \textbf{operatori quantistici} per l'energia e la quantità di moto.
+
+Secondo l'ipotesi formulata da Schrödinger, la funzione d'onda contiene tutta l'informazione accessibile sullo stato fisico della particella, permettendo di prevedere il comportamento del sistema: dove può trovarsi la particella, con quale probabilità, come si muoverà, come reagirà a un potenziale esterno. Per poter svolgere questo compito, l'equazione che governa la funzione d'onda deve essere strutturata in modo da permettere di calcolare il suo valore futuro a partire dal suo valore presente. A tale scopo si inserisce una derivata del primo ordine nel tempo, grazie alla quale è possibile determinare l'evoluzione del sistema dall'informazione disponibile in un solo istante. 
+
+Questo requisito non è banale e riflette la necessità che la teoria quantistica sia deterministica nell'evoluzione dello stato (anche se le misure hanno esiti probabilistici). Una derivata temporale di ordine più elevato richiederebbe informazioni aggiuntive sullo stato iniziale, analoghe a conoscere sia posizione sia velocità in meccanica classica; ma nella formulazione di Schrödinger, tutta l'informazione necessaria è già contenuta nella funzione d'onda stessa. Non c'è bisogno di altro \cite{dirac1930principles}.
+
+Per ricavare l'equazione di Schrödinger, si calcolano le derivate parziali della funzione d'onda. Si calcola il gradiente e poi il laplaciano ($\nabla^2$) della funzione d'onda piana.
+
+\[
+\vec{\nabla}\Psi\left(\vec{r},t \right) = \dfrac{\partial\Psi}{\partial\vec{r}} = \dfrac{\partial}{\partial\vec{r}}\exp\left( \dfrac{j}{\hbar}\left( \vec{p} \cdot \vec{r} - Et \right) \right) = \dfrac{j}{\hbar}\vec{p}\exp\left( \dfrac{j}{\hbar}\left( \vec{p} \cdot \vec{r} - Et \right) \right)
+\]
+
+Il gradiente può essere riscritto come:
+
+\[
+\vec{\nabla}\Psi\left( \vec{r},t \right) = \dfrac{j}{\hbar}\vec{p}\,\Psi\left( \vec{r},t \right)
+\]
+
+Per valutare il \textbf{laplaciano della funzione d'onda}, si applica la divergenza al gradiente di \(\Psi\):
+
+\[
+\vec\nabla \cdot\left( \vec\nabla\Psi\left( \vec{r},t \right)\right) = \nabla^{2}\Psi\left( \vec{r},t \right) = \dfrac{j}{\hbar}\left( \vec{\nabla} \cdot \left(\vec{p}\Psi\left( \vec{r},t \right)\right) \right) = 
+\]
+
+Per le proprietà dell'operatore divergenza è possibile scrivere:
+
+\[
+ = \dfrac{j}{\hbar}\left(\Psi\left( \vec{r},t \right) \vec{\nabla} \cdot \vec{p} + \vec{p}\cdot \vec{\nabla}\Psi\left( \vec{r},t \right) 
+ \right) = 
+\]
+
+Poiché il vettore quantità di moto per una particella libera è costante, la sua divergenza è nulla (\(\vec{\nabla} \cdot \vec{p} = 0\)), per cui risulta:
+
+\[
+\vec{\nabla} \cdot \vec{\nabla}\Psi\left( \vec{r},t \right) = \dfrac{j}{\hbar}\vec{p}\cdot\vec{\nabla}\,\Psi\left( \vec{r},t \right)
+\]
+
+Il laplaciano della funzione d'onda si scrive come:
+
+\[
+\nabla^{2}\Psi = \dfrac{j}{\hbar}\vec{p}\cdot\vec{\nabla}\,\Psi\left( \vec{r},t \right) = \dfrac{j}{\hbar}\vec{p}\cdot\left( \dfrac{j}{\hbar}\vec{p}\,\Psi\left( \vec{r},t \right) \right) = \left( \dfrac{j}{\hbar} \right)^{2}\left( \vec{p}\cdot\vec{p} \right)\Psi\left( \vec{r},t \right)
+\]
+
+Per le proprietà del prodotto scalare ($\vec{p}\cdot\vec{p} = p^2$) e delle potenze dell'unità immaginaria ($j^2 = -1$), si scrive:
+
+\[
+\nabla^{2}\Psi = - \left( \dfrac{p}{\hbar} \right)^{2}\Psi  
+\]
+
+La \textbf{derivata temporale} di \(\Psi\) è, invece:
+
+\[
+\dfrac{\partial\Psi}{\partial t} = \dfrac{\partial}{\partial t}\exp\left( \dfrac{j}{\hbar}\left( \vec{p} \cdot \vec{r} - Et \right) \right) = - \dfrac{j}{\hbar}E\exp\left( \dfrac{j}{\hbar}\left( \vec{p} \cdot \vec{r} - Et \right) \right)
+\]
+
+Ovvero:
+
+\[
+\dfrac{\partial\Psi}{\partial t} = - \dfrac{j}{\hbar}E\Psi
+\]
+
+L'equazione di Schrödinger è strutturata affinché sia coerente con la relazione energetica classica. Per una particella libera, l'energia totale $E$ coincide con l'energia cinetica $T$:
+
+\[
+E = T = \dfrac{p^{2}}{2m}
+\]
+
+Per ottenere l'equazione differenziale, si moltiplica l'espressione del laplaciano di $\Psi$ per $\left( -{\hbar^{2}}/{2m} \right)$:
+
+\[
+-\nabla^{2}\Psi = - \left( \dfrac{p}{\hbar} \right)^{2}\Psi \Leftrightarrow \dfrac{\hbar^{2}}{2m}\nabla^{2}\Psi = -\dfrac{\hbar^{2}}{2m}\left( - \dfrac{p^{2}}{\hbar^{2}}\Psi \right) = \dfrac{p^{2}}{2m}\Psi
+\]
+
+Poiché l'energia è $E = {p^2}/{2m}$, il secondo membro può essere riscritto come $E\Psi$:
+
+\[
+-\dfrac{\hbar^{2}}{2m}\nabla^{2}\Psi = E\Psi
+\]
+
+Infine, sostituendo $E\Psi$ con l'espressione ottenuta dalla derivata temporale si ottiene:
+
+\[
+j\hbar\dfrac{\partial\Psi}{\partial t} = -\dfrac{\hbar^{2}}{2m}\nabla^{2}\Psi
+\]
+
+Questa relazione rappresenta la \textbf{forma standard} dell'equazione di Schrödinger per una particella libera. 
+
+Nel caso in cui la particella si trovi in un \textbf{campo di potenziale}, dipendente dalla posizione e dal tempo \(U(\vec{r},t)\), l'energia totale non è più solo cinetica:
+
+\[
+E = T + U(\vec{r},t) = \dfrac{p^{2}}{2m} + U(\vec{r},t)
+\]
+
+L'equazione di Schrödinger per il caso generale (ottenuta formalmente sostituendo gli operatori nell'equazione energetica classica) è:
+
+\[
+j\hbar\dfrac{\partial\Psi}{\partial t} = \left( -\dfrac{\hbar^{2}}{2m}\nabla^{2} + U(\vec{r},t) \right)\Psi
+\]
+
+Questa equazione descrive l'\textbf{evoluzione temporale} della funzione d'onda $\Psi(\vec{r},t)$, che contiene tutte le informazioni sullo\textbf{ stato quantico} della particella. La sua soluzione è collegata alla la probabilità di trovare la particella in una certa posizione e in un certo istante.
+
+\section{Operatori in meccanica quantistica}\label{operatori-in-meccanica-quantistica}
+In meccanica quantistica, a ogni grandezza fisica \textbf{osservabile} (misurabile) è associato un \textbf{operatore matematico} $\hat{f}$ che agisce sullo spazio delle funzioni d'onda:
+
+\[
+\hat{f} : \Psi \rightarrow \varphi
+\]
+
+L'operatore $\hat{f}$ è un'applicazione \textbf{lineare} che trasforma una funzione d'onda $\Psi$ in un'altra funzione d'onda $\varphi$, ovvero porta una particella da uno stato quantico iniziale a uno finale. I valori fisicamente misurabili della grandezza $f$ corrispondono agli \textbf{autovalori} dell'operatore $\hat{f}$, ottenuti risolvendo l'equazione agli autovalori:
+
+\[
+\hat{f} \Psi = f \Psi
+\]
+
+dove $\Psi$ è l'autofunzione e $f$ è l'autovalore (il risultato della misura).
+
+In questo contesto, un'osservabile è una grandezza fisica misurabile, rappresentata da un operatore lineare, in genere complesso, che agisce sullo spazio degli stati quantici.
+
+Affinché un operatore possa rappresentare un'osservabile fisica, deve soddisfare due proprietà cruciali:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Linearità}: l'operatore $\hat{f}$ deve essere lineare, ovvero:
+    \[
+    \hat{f}\left( c_{1}\Psi_{1} + c_{2}\Psi_{2} \right) = c_{1}\hat{f}\left( \Psi_{1} \right) + c_{2}\hat{f}\left( \Psi_{2} \right)
+    \]
+    \item \textbf{Hermiticità (autoaggiunzione)}: l'operatore $\hat{f}$ deve essere \textbf{hermitiano} (o \textbf{autoaggiunto}). Questa proprietà matematica è fondamentale in quanto garantisce che gli \textbf{autovalori $f$ siano sempre numeri reali}, condizione necessaria per qualsiasi risultato di una misura fisica.
+\end{enumerate}
+
+\subsection{Quantità di moto (momento lineare)}
+In meccanica quantistica, la quantità di moto (o momento lineare) è associata all'operatore:
+
+\[
+\hat{\vec{p}} = -j\hbar\vec{\nabla}
+\]
+
+che, in coordinate cartesiane, si scrive:
+
+\[
+\hat{\vec{p}} = -j\hbar
+\begin{pmatrix}
+ \dfrac{\partial}{\partial x} \\[0.7em]
+ \dfrac{\partial}{\partial y} \\[0.7em]
+ \dfrac{\partial}{\partial z}
+\end{pmatrix}
+\]
+
+\subsection{Energia totale (hamiltoniana)}
+L'energia totale di una particella è descritta dall'operatore \textbf{hamiltoniano} ($\hat{H}$). Per una particella libera ($U=0$), l'hamiltoniana è solo energia cinetica:
+
+\[
+\hat{H} = \dfrac{1}{2m} \hat{\vec{p}} \cdot \hat{\vec{p}} = \dfrac{1}{2m} (-j\hbar\vec{\nabla}) \cdot (-j\hbar\vec{\nabla}) = -\dfrac{\hbar^{2}}{2m}\nabla^{2}
+\]
+
+che, in coordinate cartesiane, si scrive:
+
+\[
+\hat{H} = -\dfrac{\hbar^{2}}{2m}\left( \dfrac{\partial^{2}}{\partial x^{2}} + \dfrac{\partial^{2}}{\partial y^{2}} + \dfrac{\partial^{2}}{\partial z^{2}} \right)
+\]
+
+Se la particella è immersa in un campo di potenziale \(U\left(\vec{r},t\right)\), l'operatore hamiltoniano, rappresentante l'energia totale della particella, si generalizza come:
+
+\[
+\hat{H} =  -\dfrac{\hbar^{2}}{2m}\nabla^{2} + U\left(\vec{r},t\right)
+\]
+
+\subsection{Momento angolare}
+Il momento angolare è associato all'operatore:
+
+\[
+\vec{\hat{L}} = \vec{r} \times \hat{\vec{p}} = \vec{r} \times \left( -j\hbar\vec{\nabla} \right) = -j\hbar\, \vec{r} \times \vec{\nabla}
+\]
+
+\subsection{Forma operativa dell'equazione di Schrödinger}
+Utilizzando la definizione dell'operatore hamiltoniano, l'equazione di Schrödinger (che governa l'evoluzione temporale del sistema) può essere riscritta in forma compatta e fondamentale:
+
+\[
+j\hbar\dfrac{\partial \Psi}{\partial t} = -\dfrac{\hbar^2}{2m} \nabla^2 \Psi + U(\vec{r},t)\Psi
+\]
+
+Poiché \(\hat{H} = -\hbar^{2}/{2m}\,\nabla^{2} + U\left(\vec{r},t\right)\), si può scrivere:
+
+\[
+\left( U\left( \vec{r},t \right) -\dfrac{\hbar^{2}}{2m}\nabla^{2}\right) \Psi = j\hbar\dfrac{\partial\Psi}{\partial t}
+\]
+
+Si ottiene così la forma operativa dell'equazione di Schrödinger:
+
+\[
+\hat{H}\Psi = j\hbar\dfrac{\partial\Psi}{\partial t}
+\]
+
+oppure, portando tutti i termini da un lato:
+
+\[
+\hat{H}\Psi - j\hbar\dfrac{\partial\Psi}{\partial t} = 0
+\]
+
+Tutti gli operatori descritti sono riassunti in \autoref{tab:operatori-quantistici}.
+
+\renewcommand{\arraystretch}{1.7}
+\begin{table}[H]
+    \centering
+    \caption{Operatori fondamentali in meccanica quantistica}
+    \label{tab:operatori-quantistici}
+\begin{adjustbox}{scale=0.603, max width=\textwidth, keepaspectratio}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Osservabile} & \textbf{Simbolo Classico} & \textbf{Operatore Quantistico ($\hat{f}$)} \\
+        \hline
+        Posizione & $\vec{r}$ & $\hat{\vec{r}} = \vec{r}$ \\
+        \hline
+        Quantità di Moto & $\vec{p}$ & $\hat{\vec{p}} = -j\hbar\vec{\nabla}$ \\
+        \hline
+        Energia Cinetica & $T = \dfrac{p^2}{2m}$ & $\hat{T} = -\dfrac{\hbar^{2}}{2m}\nabla^{2}$ \\
+        \hline
+        Energia Potenziale & $U(\vec{r},t)$ & $\hat{U} = U(\vec{r},t)$ \\
+        \hline
+        Energia Totale (hamiltoniana) & $H = T + U$ & $\hat{H} = -\dfrac{\hbar^{2}}{2m}\nabla^{2} + U(\vec{r},t)$ \\
+        \hline
+        Momento Angolare & $\vec{L} = \vec{r} \times \vec{p}$ & $\vec{\hat{L}} = -j\hbar\, (\vec{r} \times \vec{\nabla})$ \\
+        \hline
+    \end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\section{Equazione di Schrödinger per stati stazionari}\label{equazione-di-schruxf6dinger-per-stati-stazionari}
+
+La \textbf{Equazione di Schrödinger dipendente dal tempo} è una complessa equazione differenziale alle derivate parziali. Tuttavia, nel caso in cui l'energia potenziale $V(\vec{r})$ \textbf{non dipenda esplicitamente dal tempo}, si può ricorrere al metodo di \textbf{separazione delle variabili} per semplificare l'equazione.
+
+La funzione d'onda $\Psi\left( \vec{r},t \right)$ viene espressa come il prodotto di una funzione dipendente solo dalla posizione $\phi\left( \vec{r} \right)$ e una funzione dipendente solo dal tempo $f\left( t \right)$:
+
+\[
+\Psi\left( \vec{r},t \right) = \phi\left( \vec{r} \right)f\left( t \right)
+\]
+
+Considerando l'onda piana, la dipendenza dal tempo è data da $f\left( t \right) = \exp\left( - {j}/{\hbar}Et \right)$. La funzione d'onda si scrive:
+
+\[
+\Psi\left( \vec{r},t \right) = \phi\left( \vec{r} \right)\exp\left( - \dfrac{j}{\hbar}Et \right)
+\]
+
+Si definisce \(\phi\left( \vec{r} \right)\) come la parte della funzione d'onda dipendente dalla posizione:
+
+\[
+\phi\left( \vec{r} \right) = \exp\left( \dfrac{j}{\hbar}\vec{p} \cdot \vec{r} \right)
+\]
+
+Per determinare l'\textbf{equazione agli autovalori}, si parte dall'equazione di Schrödinger generale:
+
+\[
+\hat{H}\Psi = j\hbar\dfrac{\partial\Psi}{\partial t}
+\]
+
+dove l'hamiltoniana $\hat{H}$ (l'energia totale del sistema) non dipende dal tempo:
+
+\[
+\hat{H} = -\dfrac{\hbar^{2}}{2m}\nabla^{2} + V(\vec{r})
+\]
+
+Poiché l'hamiltoniana agisce solo sulle coordinate spaziali, l'esponenziale temporale può essere trattato come una costante rispetto all'operatore:
+
+\[
+\hat{H}\Psi = \hat{H}\left( \phi\left( \vec{r} \right)\exp\left( - \dfrac{j}{\hbar}Et \right) \right) = \exp\left( - \dfrac{j}{\hbar}Et \right)\left( -\dfrac{\hbar^{2}}{2m}\nabla^{2} + V(\vec{r}) \right)\phi\left( \vec{r} \right)
+\]
+
+Per definizione dell'operatore hamiltoniano, si ottiene:
+
+\[
+\hat{H}\Psi = \exp\left( - \dfrac{j}{\hbar}Et \right)\hat{H}\phi\left( \vec{r} \right)
+\]
+
+La derivata temporale di $\Psi$, tenendo conto che \(\phi\left( \vec{r} \right)\) non dipende dal tempo, è:
+
+\[
+j\hbar\dfrac{\partial\Psi}{\partial t} = j\hbar \phi\left( \vec{r} \right)\dfrac{\partial}{\partial t}\exp\left( - \dfrac{j}{\hbar}Et \right) = j\hbar \phi\left( \vec{r} \right)\left( - \dfrac{j}{\hbar}E\exp\left( - \dfrac{j}{\hbar}Et \right) \right)
+\]
+
+Svolgendo i prodotti ($j  (-j) = -j^2 = 1$), si ha:
+
+\[
+j\hbar\dfrac{\partial\Psi}{\partial t} = E\phi\left( \vec{r} \right)\exp\left( - \dfrac{j}{\hbar}Et \right)
+\]
+
+Uguagliando i risultati dell'applicazione dell'operatore hamiltoniano e della derivata temporale, si ottiene l'equazione di Schrödinger:
+
+\[
+\hat{H}\Psi = j\hbar\dfrac{\partial\Psi}{\partial t}
+\Leftrightarrow\exp\left( - \dfrac{j}{\hbar}Et \right)\hat{H}\phi\left( \vec{r} \right) = E\phi\left( \vec{r} \right)\exp\left( - \dfrac{j}{\hbar}Et \right)
+\]
+
+Semplificando il fattore temporale $\exp\left( - {j}/{\hbar}Et \right)$, si ottiene l'equazione di Schrödinger \textbf{indipendente dal tempo}:
+
+\[
+\hat{H}\phi\left( \vec{r} \right) = E\phi\left( \vec{r} \right)
+\]
+
+Questa è un'equazione agli \textbf{autovalori e autofunzioni}. L'energia $E$ è l'autovalore dell'operatore hamiltoniano $\hat{H}$. Infatti, l'equazione può essere riscritta come:
+
+\[
+\left( -\dfrac{\hbar^{2}}{2m}\nabla^{2} + V\left( \vec{r} \right) \right) \phi\left( \vec{r} \right) = E\phi\left( \vec{r} \right)
+\]
+
+o, raggruppando i termini:
+
+\[
+\left( \dfrac{\hbar^{2}}{2m}\nabla^{2} + \left( E - V\left( \vec{r} \right) \right) \right) \phi\left( \vec{r} \right) = 0
+\]
+
+dove \(E\) è l'energia totale del sistema supposta costante. L'energia \(E\) rappresenta gli autovalori dell'operatore hamiltoniano \(\hat{H}\). Questo risultato è coerente con gli esperimenti, poiché gli autovalori sono, in genere, un'infinità numerabile e, dunque, discreti. Di conseguenza, risulta che:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Quantizzazione dell'energia}: la risoluzione di questa equazione, in presenza di potenziali di confinamento (es. l'atomo), produce un insieme di soluzioni $\phi_n$ associate a un insieme di energie $E_n$. Questo spiega la \textbf{quantizzazione dell'energia} (discreta) degli orbitali atomici, coerentemente con gli esperimenti;
+    \item \textbf{Spettro energetico}: gli autovalori $E$ (lo \textbf{spettro energetico}) possono essere \textbf{discreti} (nel caso di stati legati, come nell'atomo) o \textbf{continui} (nel caso di stati di diffusione, come per una particella libera);
+    \item \textbf{Densità di probabilità}: la funzione $\phi\left( \vec{r} \right)$ è l'autofunzione di stato stazionario. Il suo modulo quadro, $|\phi(\vec{r})|^2$, rappresenta la \textbf{densità di probabilità} di trovare la particella nella posizione $\vec{r}$ quando il sistema ha energia $E$.
+\end{itemize}
+
+
+Sia \(V\left( \vec{r} \right)\) l'energia potenziale a cui la particella è soggetta, ad esempio un elettrone attratto dal nucleo. L'operatore hamiltoniano si scrive:
+
+\[
+\hat{H} = - \dfrac{\hbar^{2}}{2m}\nabla^{2} + V\left( \vec{r} \right)
+\]
+
+Sia \({\hat{E}}_{c}\) l'operatore energia cinetica:
+
+\[
+{\hat{E}}_{c} = - \dfrac{\hbar^{2}}{2m}\nabla^{2}
+\]
+
+L'operatore hamiltoniano è dato da:
+
+\[
+\hat{H} = \hat{E} = - \dfrac{\hbar^{2}}{2m}\nabla^{2} + V\left( \vec{r} \right)
+\]
+
+Nel caso dell'elettrone attratto dal nucleo, il potenziale è di tipo coulombiano:
+
+\[
+V\left( \vec{r} \right) = -\dfrac{1}{4\pi\varepsilon_{0}}\dfrac{Ze^{2}}{r}
+\]
+
+dove \(Z\) è il numero atomico, ovvero il numero di protoni nel nucleo. L'equazione agli autovettori dell'hamiltoniano si scrive come:
+
+\[
+\hat{H}\phi\left( \vec{r} \right) - E\phi\left( \vec{r} \right) = 0 \Leftrightarrow - \dfrac{\hbar^{2}}{2m}\nabla^{2}\phi + V\left( \vec{r} \right)\phi = E\phi
+\]
+
+Moltiplicando per \(- 1\), si ha:
+
+\[
+\dfrac{\hbar^{2}}{2m}\nabla^{2}\phi - V\left( \vec{r} \right)\phi + E\phi = 0
+\]
+
+Raccogliendo, si ha:
+
+\[
+\left( \dfrac{\hbar^{2}}{2m}\nabla^{2} + \left( E - V\left( \vec{r} \right) \right) \right) \phi = 0
+\]
+
+In generale, è possibile scrivere un'equazione agli autovalori per ogni operatore. I corrispondenti autovalori sono i valori che quell'operatore può assumere.
+
+Se la particella è soggetta anche a un campo magnetico $\vec{B}$, l'operatore hamiltoniano si modifica per includere il termine di interazione magnetica $\hat{V}_{\mathrm{mag}}$.
+Considerando l'interazione tra il momento magnetico di spin e il campo (trascurando altre interazioni):
+
+\[
+\hat{V}_{\mathrm{mag}} = - \hat{\vec{\mu}} \cdot \vec{B}
+\]
+
+Poiché il momento magnetico $\hat{\vec{\mu}}$ è legato al momento angolare $\hat{\vec{L}}$ dal fattore giromagnetico $\gamma$ ($\hat{\vec{\mu}} = - \gamma\hat{\vec{L}}$). L'operatore hamiltoniano totale diventa:
+
+\[
+\hat{H} = \hat{H}_{\mathrm{cinetica}} + \hat{V}_{\mathrm{coulomb}} + \hat{V}_{\mathrm{mag}} = - \dfrac{\hbar^{2}}{2m}\nabla^{2} + V\left( \vec{r} \right) + \gamma\hat{\vec{L}} \cdot \vec{B}
+\]
+
+\subsection{Buco di potenziale}\label{buco-di-potenziale}
+
+In accordo con la teoria della meccanica classica, l'energia cinetica di una particella è:
+
+\[
+T = \dfrac{1}{2}mv^{2}
+\]
+
+Mentre l'energia totale è data da:
+
+\[
+E = T + V
+\]
+
+Con \(V\) energia potenziale. Dalla relazione per l'energia totale è possibile valutare l'energia cinetica in funzione di quella totale e potenziale:
+
+\[
+T = E - V
+\]
+
+Secondo la meccanica classica, una particella si muove solo nelle regioni in cui l'energia cinetica $T = E - V$ è positiva, ovvero dove l'\textbf{energia totale} $E$ è maggiore dell'\textbf{energia potenziale} $V$. Pertanto, in ambito classico, il moto della particella può avvenire solo nelle regioni in cui \(E > V\). In meccanica quantistica, si considera una buca di potenziale unidimensionale a pareti infinite (\autoref{fig:4_BucaPotenziale}), definita da:
+
+\[
+V\left(x\right) = \begin{cases}
+0 & 0 < x < a \\
+\infty & x \leq 0 \text{ oppure } x \geq a
+\end{cases}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.813, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_BucaPotenziale.tex}
+\end{adjustbox}
+\caption{Buca di potenziale}
+\label{fig:4_BucaPotenziale}
+\end{figure}
+
+La condizione $V \rightarrow \infty$ impone che la funzione d'onda $\phi\left(x\right)$ (e con essa la probabilità di trovare la particella) sia \textbf{identicamente nulla} all'esterno della regione $0 < x < a$. La particella è confinata nella regione di spazio in cui il potenziale è finito. All'interno della buca ($0 < x < a$), dove $V\left(x\right)=0$ e la particella è libera, l'equazione di Schrödinger indipendente dal tempo ($\hat{H}\phi = E\phi$) ha soluzioni non nulle solo dove il potenziale è finito. In termini di hamiltoniana:
+
+\[
+\hat{H}\phi\left(x\right) = E\phi\left(x\right)
+\]
+
+Poiché la particella è libera all'interno della buca, l'operatore hamiltoniano nel caso generale è:
+
+\[
+\hat{H} = - \dfrac{\hbar^{2}}{2m}\nabla^{2}
+\]
+
+Il moto avviene solamente lungo l'asse \(x\), per cui l'operatore è:
+
+\[
+\hat{H} = - \dfrac{\hbar^{2}}{2m}\dfrac{d^{2}}{d x^{2}}
+\]
+
+L'equazione di Schrödinger per la buca di potenziale e, quindi:
+
+\[
+- \dfrac{\hbar^{2}}{2m}\dfrac{d^{2}\phi}{dx^{2}} = E\phi
+\Leftrightarrow
+\dfrac{d^{2}\phi}{dx^{2}} + \dfrac{2mE}{\hbar^{2}}\phi = 0
+\]
+
+L'equazione differenziale ottenuta (l'oscillatore armonico) ha la soluzione generale:
+
+\[
+\phi\left(x\right) = A\cos\left( kx \right) + B\sin\left( kx \right)
+\]
+
+dove $k = \sqrt{2mE/\hbar^{2}}$. I termini \(A\) e \(C\) sono due costanti dipendenti dalle condizioni al contorno, ottenute considerando la funzione d'onda continua nei punti \(x = a\) e \(x = b\):
+
+\[
+\begin{cases}
+\phi(a) = 0 \\
+\phi(0) = 0
+\end{cases} 
+\]
+
+Si applica la prima condizione \(\phi(a) = 0 \):
+
+\[
+\phi(0) = A\cos(0) + B\sin(0) = A(1) + B(0) = A
+\]
+
+Pertanto, si deve avere \textbf{$A = 0$}. La soluzione si riduce a:
+
+\[
+\phi\left(x\right) = B\sin\left(kx\right)
+\]
+
+Si applica la seconda condizione al contorno:
+
+\[
+\phi(a) = B\sin\left( ka \right) = 0
+\]
+
+Poiché $B$ non può essere zero (altrimenti $\phi\left(x\right)$ sarebbe nulla ovunque, stato non fisico), l'unica soluzione possibile è che l'argomento del seno sia un multiplo intero di $\pi$:
+
+\[
+ka = n\pi, \quad n = 1, 2, 3, \ldots
+\]
+
+Sostituendo $k = \sqrt{2mE/\hbar^{2}}$, si ricava:
+
+\[
+\sqrt{\dfrac{2mE_{n}}{\hbar^{2}}}a = n\pi
+\]
+
+Risolvendo per l'energia $E_n$, si ottengono i \textbf{livelli energetici quantizzati}. Si eleva al quadrato e si divide ambo i membro per \(2m\):
+
+\[
+E_{n} = \dfrac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\quad n = 1, 2, 3, \ldots
+\]
+
+Gli $E_{n}$ sono gli \textbf{autovalori} possibili dell'operatore hamiltoniano (ovvero i possibili livelli energetici che può assumere la particella in una buca di potenziale monodimensionale), e sono \textbf{discreti}. Si nota che lo stato con $n=0$ (energia $E_0=0$) non è fisicamente ammesso: esso implicherebbe infatti un'energia cinetica nulla e quindi un momento nullo. La particella risulterebbe pertanto ferma e perfettamente localizzata, in contrasto con il principio di indeterminazione di Heisenberg. L'energia minima possibile è:
+
+\[
+E_1 = \dfrac{\pi^{2}\hbar^{2}}{2 m a^{2}}
+\]
+
+Si estende il caso a una scatola di potenziale 3D con dimensioni $a, b, c$:
+
+\[
+V(x,y,z) = \begin{cases}
+0 & 0 < x < a,0 < y < b,0 < z < c \\
+\infty & altrove
+\end{cases} 
+\]
+
+L'equazione di Schrödinger fornisce valori non nulli solamente nella regione di spazio in cui il potenziale è finito (\(\left[ 0;a\right] \times \left[ 0;b\right] \times \left[0;c\right]\)). L'equazione di Schrödinger nella scatola è:
+
+\[
+\hat{H}\phi\left( \vec{r} \right) - E\phi\left( \vec{r} \right) = 0
+\]
+
+Esplicitando l'operatore hamiltoniano, si ottiene:
+
+\[
+- \dfrac{\hbar^{2}}{2m}\nabla^{2}\phi\left( \vec{r} \right) = E\phi\left( \vec{r} \right)
+\]
+
+In coordinate cartesiane, l'equazione è data:
+
+\[
+\dfrac{\partial^{2}\phi}{\partial x^{2}} + \dfrac{\partial^{2}\phi}{\partial y^{2}} + \dfrac{\partial^{2}\phi}{\partial z^{2}} + \dfrac{2m}{\hbar^{2}}E\phi = 0
+\]
+
+Per il metodo della \textbf{separazione delle variabili}, la soluzione è del tipo:
+
+\[
+\phi\left( \vec{r} \right) = \alpha\left(x\right)\beta\left(y\right)\gamma\left(z\right)
+\]
+
+Si sostituisce questa espressione nell'equazione di Schrödinger in coordinate cartesiane:
+
+\[
+\beta\gamma\dfrac{\partial^{2}\alpha}{\partial x^{2}} + \alpha\gamma\dfrac{\partial^{2}\beta}{\partial y^{2}} + \alpha\beta\dfrac{\partial^{2}\gamma}{\partial z^{2}} + \dfrac{2mE}{\hbar^{2}}\alpha\beta\gamma = 0
+\]
+
+Si divide per \(\phi\left( \vec{r} \right) = \alpha\left(x\right)\beta\left(y\right)\gamma\left(z\right)\):
+
+\[
+\dfrac{1}{\alpha}\dfrac{\partial^{2}\alpha}{\partial x^{2}} + \dfrac{1}{\beta}\dfrac{\partial^{2}\beta}{\partial y^{2}} + \dfrac{1}{\gamma}\dfrac{\partial^{2}\gamma}{\partial z^{2}} + \dfrac{2mE}{\hbar^{2}} = 0
+\]
+
+I tre termini dipendono solamente da una variabile spaziale, dunque, è possibile scrivere tre equazioni diverse:
+
+\[
+\begin{cases}
+\dfrac{\partial^{2}\alpha}{\partial x^{2}} + k_{x}^{2}\alpha = 0 \\[0.7em]
+\dfrac{\partial^{2}\beta}{\partial y^{2}} + k_{y}^{2}\beta = 0 \\[0.7em]
+\dfrac{\partial^{2}\gamma}{\partial z^{2}} + k_{z}^{2}\gamma = 0
+\end{cases}
+\]
+
+La soluzione delle equazioni è del tipo:
+
+\[
+f(q) = c\exp\left( - jk_{q}q \right),\quad q = x,y,z
+\]
+
+Dunque, la integrale generale è del tipo:
+
+\[
+\begin{aligned}
+\phi(x,y,z) = &\left( A_x \cos(k_x x) + B_x \sin(k_x x) \right) \cdot \left( A_y \cos(k_y y) + B_y \sin(k_y y) \right) \cdot \\
+              &\Bigl( A_z \cos(k_z z) + B_z \sin(k_z z) \Bigr)
+\end{aligned}
+\]
+
+Dove:
+
+\[
+k_x = \sqrt{2m\dfrac{E_x}{\hbar^2}},\quad k_y = \sqrt{2m\dfrac{E_y}{\hbar^2}}, \quad k_z = \sqrt{2m\dfrac{E_z}{\hbar^2}}
+\]
+
+mentre $A_i$ e $B_i$ sono costanti determinate dalle condizioni al contorno. Le condizione da imporre riguardano la continuità della funzione d'onda ai bordi della buca di potenziale:
+
+\[
+\begin{cases}
+\phi(0,y,z) = 0 \\
+\phi(a,y,z) = 0 \\
+\phi(x,0,z) = 0 \\
+\phi(x,b,z) = 0 \\
+\phi(x,y,0) = 0 \\
+\phi(x,y,c) = 0
+\end{cases} 
+\]
+
+Le condizioni al contorno portano a un'equazione del tipo:
+
+\[
+\sin\left( ak_{x} \right) = 0
+\]
+
+Le cui soluzioni sono:
+
+\[
+k_{x} = n_{x}\dfrac{\pi}{a},\quad n_{x}\in \mathbb{N}
+\]
+
+Da cui si ottengono gli autovalori lungo \(x\) dell'equazione di Schrödinger:
+
+\[
+E_{x} = k_{x}^{2}\dfrac{\hbar}{2m} = n_{x}^{2}\dfrac{\pi^{2}}{a^{2}}\dfrac{\hbar^{2}}{2m},\quad n_{x}\in\mathbb{ N}
+\]
+
+Analogo risultato lo si ottiene per \(E_{y}\):
+
+\[
+E_{y} = n_{y}^{2}\dfrac{\pi^{2}}{b^{2}}\dfrac{\hbar^{2}}{2m},\quad n_{y}\in\mathbb{ N}
+\]
+
+ed \(E_{z}\):
+
+\[
+E_{z} = n_{z}^{2}\dfrac{\pi^{2}}{c^{2}}\dfrac{\hbar^{2}}{2m},\quad n_{z}\in\mathbb{N}
+\]
+
+L'\textbf{energia totale} $E_{n_{x}, n_{y}, n_{z}}$ è la somma delle energie lungo le tre direzioni:
+
+\[
+E_{n_{x}, n_{y}, n_{z}} = E_{x} + E_{y} + E_{z}
+\]
+
+Sostituendo i risultati ottenuti da $E_{i} = k_{i}^{2}{\hbar^{2}}/{2m}$:
+
+\[
+E_{n_{x}, n_{y}, n_{z}} = \left( \dfrac{n_{x}^{2}}{a^{2}} + \dfrac{n_{y}^{2}}{b^{2}} + \dfrac{n_{z}^{2}}{c^{2}} \right)\dfrac{\pi^{2}\hbar^{2}}{2m}
+\]
+
+dove $E_{n_{x}, n_{y}, n_{z}}$ sono gli autovalori dell'operatore hamiltoniano per la scatola di potenziale. 
+
+Allo stesso modo è possibile ottenere i livelli energetici per un atomo qualsiasi, come quello di idrogeno. In questo caso, il potenziale per l'elettrone è di tipo coulombiano:
+
+\[
+V(r) = \dfrac{1}{4\pi\varepsilon_{0}}\dfrac{e^{2}}{r}
+\]
+
+La risoluzione dell'equazione di Schrödinger in coordinate sferiche, applicata a un elettrone in un potenziale \textbf{coulombiano}, conferma le previsioni sperimentali:
+
+\begin{itemize}[noitemsep]
+    \item L'energia dei livelli atomici, ottenuta risolvendo l'equazione, coincide perfettamente con l'energia misurata;
+    \item Le \textbf{transizioni elettroniche} avvengono solo quando l'energia del fotone assorbito o emesso ($E = h\nu$) è \textbf{esattamente uguale} alla differenza di energia tra i due livelli quantici coinvolti ($\Delta E = E_{\mathrm{finale}} - E_{\mathrm{iniziale}}$).
+\end{itemize}
+
+\subsection{Gradino di potenziale}\label{gradino-di-potenziale}
+
+In \textbf{meccanica classica}, il moto di una particella non può avvenire nella regione di spazio in cui la sua energia $E$ è minore del potenziale $V$ (ovvero $E < V$). Se una particella non possiede energia sufficiente, essa viene \textbf{totalmente riflessa} dal gradino di potenziale. Si considera una particella elementare, come un elettrone, con energia $E$, lanciata verso un \textbf{gradino di potenziale} $V_0$ (\autoref{fig:4_GradPot}), definito come:
+
+\[
+V\left(x\right) = \begin{cases}
+V_{0} & x > 0 \quad (\text{Regione II}) \\
+0 & x < 0 \quad (\text{Regione I})
+\end{cases}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.628, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_GradPot.tex}
+\end{adjustbox}
+\caption{Gradino di potenziale}
+\label{fig:4_GradPot}
+\end{figure}
+
+È possibile scrivere l'equazione di Schrödinger per le due regioni dello spazio, in base al potenziale \(V\left(x\right)\). Essendo il moto monodimensionale, risulta:
+
+\[
+\begin{cases}
+\text{Regione I } (x < 0):& \dfrac{d^{2}\phi_{I}}{dx^{2}} + k_{1}^{2}\phi_{I} = 0 \\
+\text{Regione II } (x > 0):&  \dfrac{d^{2}\phi_{II}}{dx^{2}} + k_{2}^{2}\phi_{II} = 0
+\end{cases}
+\]
+
+dove:
+
+\[
+k_{1}^{2} = \dfrac{2mE}{\hbar^{2}} \quad \text{e} \quad k_{2}^{2} = \dfrac{2m}{\hbar^{2}}\left( E - V_{0} \right)
+\]
+
+Si considera il caso in cui l'energia della particella è \textbf{minore del gradino} ($E < V_0$). Nella regione I ($x < 0$), il termine $E > V\left(x\right)=0$, quindi $k_1$ è reale. La soluzione generale è un'onda con parte \textbf{incidente} (progressiva) e parte \textbf{riflessa} (regressiva):
+
+\[
+\phi_{I}\left(x\right) = A\exp\left( jk_{1}x \right) + C\exp\left( - jk_{1}x \right)
+\]
+
+dove $A$ è l'ampiezza dell'onda incidente e $C$ è l'ampiezza dell'onda riflessa.
+
+All'interfaccia del gradino di potenziale, si genera un'onda riflessa che prosegue in verso retrogrado (\autoref{fig:4_OndeProgRifl}). Dunque, Nella regione di spazio \(x < 0\) vi sono due onde: una progressiva (o incidente) e una regressiva (o riflessa). 
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.827, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_OndeProgRifl.tex}
+\end{adjustbox}
+\caption{Onda riflessa e trasmessa all'interfaccia del gradino di potenziale}
+\label{fig:4_OndeProgRifl}
+\end{figure}
+
+Nella regione II ($x > 0$), poiché $E < V_{0}$, il termine $E - V_{0}$ è negativo. Si definisce:
+
+\[
+\kappa_{2}^{2} = \dfrac{2m}{\hbar^{2}}\left( V_{0} - E \right) > 0
+\]
+
+per cui:
+
+\[
+k_{2}^{2} = -\kappa_{2}^{2}
+\]
+
+L'equazione differenziale diventa
+
+\[
+\dfrac{d^{2}\phi_{II}}{dx^{2}} - \kappa_{2}^{2}\phi_{II} = 0
+\]
+
+La soluzione è un esponenziale reale:
+
+\[
+\phi_{II}\left(x\right) = B\exp\left( \kappa_{2}x \right) + D\exp\left( - \kappa_{2}x \right)
+\]
+
+Affinché la soluzione sia fisicamente accettabile, $\phi_{II}\left(x\right)$ deve essere limitata per $x \rightarrow \infty$, quindi il termine crescente $B\exp\left( \kappa_{2}x \right)$ deve essere nullo, il che implica $B = 0$. La soluzione in questa regione è un esponenziale smorzato (evanescente):
+
+\[
+\phi_{II}\left(x\right) = D\exp\left( - \kappa_{2}x \right)
+\]
+    
+Per collegare le due soluzioni, si applicano le \textbf{condizioni di continuità} all'interfaccia $x = 0$:
+
+\[
+\begin{cases}
+\phi_{I}\left( 0^- \right) = \phi_{II}\left( 0^+ \right) & \text{(continuità della funzione d'onda)} \\
+\phi'_{I}\left( 0^- \right) = \phi'_{II}\left( 0^+ \right)& \text{(continuità della derivata prima)}
+\end{cases}
+\]
+
+Applicando la prima condizione al contorno, si ottiene:
+
+\[
+\phi_{I}\left( 0 \right) = \phi_{II}\left( 0 \right) \Leftrightarrow A\exp\left( 0\right) + C\exp\left( 0 \right) = D\exp\left( 0 \right)
+\]
+
+ovvero:
+
+\[
+A + C = D
+\]
+
+La \textbf{seconda condizione di continuità} impone che la derivata prima della funzione d'onda, ovvero la sua pendenza, sia la stessa all'interfaccia $x = 0$:
+
+\[
+\dfrac{d\phi_{I}}{dx}\bigg|_{x=0} = \dfrac{d\phi_{II}}{dx}\bigg|_{x=0}
+\]
+
+Si deriva $\phi_{I}\left(x\right) = A\exp\left( jk_{1}x \right) + C\exp\left( - jk_{1}x \right)$ rispetto a $x$:
+
+\[
+\dfrac{d\phi_{I}}{dx} = \dfrac{d}{dx} \left( A\exp\left( jk_{1}x \right) + C\exp\left( - jk_{1}x \right) \right) = A(jk_1)\exp\left( jk_{1}x \right) + C(-jk_1)\exp\left( - jk_{1}x \right)
+\]
+
+Valutando in $x=0$:
+
+\[
+\dfrac{d\phi_{I}}{dx}\bigg|_{x=0} = jk_1 A\exp(0) - jk_1 C\exp(0) = jk_1 (A - C)
+\]
+
+Si deriva $\phi_{II}\left(x\right) = D\exp\left( - \kappa_{2}x \right)$ rispetto a $x$:
+
+\[
+\dfrac{d\phi_{II}}{dx} = \dfrac{d}{dx} \left[ D\exp\left( - \kappa_{2}x \right) \right]= D(-\kappa_2)\exp\left( - \kappa_{2}x \right)
+\]
+
+Valutando in $x=0$:
+
+\[
+\dfrac{d\phi_{II}}{dx}\bigg|_{x=0} = -\kappa_2 D\exp(0) = -\kappa_2 D
+\]
+
+Uguagliando i risultati ottenuti si ricava la condizione al contorno della derivata prima:
+
+\[
+j k_1 (A - C) = -\kappa_2 D
+\]
+
+Questa equazione, insieme alla condizione di continuità della funzione d'onda ($A + C = D$), è cruciale per determinare i coefficienti di riflessione e penetrazione.
+
+Il sistema di equazioni da risolvere, derivante dalle condizioni di continuità in $x=0$, è:
+
+\[
+\begin{cases}
+A + C = D \\
+j k_1 (A - C) = -\kappa_2 D \label{eq:continuita_dphi}
+\end{cases}
+\]
+
+Sostituendo la prima equazione nella seconda si ottiene:
+
+\[
+j k_1 (A - C) = -\kappa_2 (A + C)
+\]
+
+Si sviluppano i prodotti:
+
+\[
+j k_1 A - j k_1 C = -\kappa_2 A - \kappa_2 C
+\]
+
+Si raggruppano i termini contenenti $C$ a sinistra e $A$ a destra:
+
+\[
+\kappa_2 C - j k_1 C = -j k_1 A - \kappa_2 A
+\]
+
+Si isola $C$:
+
+\[
+C (\kappa_2 - j k_1) = -A (j k_1 + \kappa_2)
+\]
+
+Il coefficiente di riflessione in ampiezza $r = C/A$ è:
+
+\[
+C = -A \dfrac{\kappa_2 + j k_1}{\kappa_2 - j k_1} \quad \text{o} \quad r = \dfrac{C}{A} = - \dfrac{\kappa_2 + j k_1}{\kappa_2 - j k_1}
+\]
+
+Si usa l'equazione di continuità della funzione d'onda $D = A + C$ e si sostituisce $C$:
+
+\[
+D = A + \left( -A \dfrac{\kappa_2 + j k_1}{\kappa_2 - j k_1} \right) = A \left( 1 - \dfrac{\kappa_2 + j k_1}{\kappa_2 - j k_1} \right)
+\]
+
+Si porta a denominatore comune $(\kappa_2 - j k_1)$:
+
+\[
+D = A \left( \dfrac{(\kappa_2 - j k_1) - (\kappa_2 + j k_1)}{\kappa_2 - j k_1} \right)
+\]
+
+Si semplifica il numeratore:
+
+\[
+D = A \left( \dfrac{\kappa_2 - j k_1 - \kappa_2 - j k_1}{\kappa_2 - j k_1} \right)
+\]
+
+Il coefficiente di penetrazione in ampiezza $t = D/A$ è:
+
+\[
+D = A \left( \dfrac{-2 j k_1}{\kappa_2 - j k_1} \right) \quad \text{o} \quad t = \dfrac{D}{A} = \dfrac{-2 j k_1}{\kappa_2 - j k_1}
+\]
+
+Nella prima regione, la funzione d'onda è la somma dell'onda incidente e di quella riflessa ($\phi\left(x\right) = A\exp\left( jk_{1}x \right) + C\exp\left( - jk_{1}x \right)$). Da cui:
+
+\[
+\begin{aligned}
+\phi_{I}\left(x\right) &= A\exp\left( jk_{1}x \right) + A \left( - \dfrac{\kappa_2 + j k_1}{\kappa_2 - j k_1} \right) \exp\left( - jk_{1}x \right) \\
+&= A \left( \exp\left( jk_{1}x \right) + r  \exp\left( - jk_{1}x \right) \right)
+\end{aligned}
+\]
+
+La funzione d'onda è un'onda evanescente (penetrazione):
+
+\[
+\phi\left(x\right) = D\exp\left( - \kappa_{2}x \right)
+\]
+
+da cui:
+
+\[
+\phi_{II}\left(x\right) = A \left( \dfrac{-2 j k_1}{\kappa_2 - j k_1} \right) \exp\left( - \kappa_{2}x \right) = A \left[ t  \exp\left( - \kappa_{2}x \right) \right]
+\]
+
+Il modulo quadro di $\phi_{II}\left(x\right)$ mostra che, sebbene la particella sia penetrata nel gradino, la probabilità di trovarla in profondità si annulla esponenzialmente. Il fatto che la funzione $\phi_{II}\left(x\right)$ sia \textbf{non nulla} in $x=0$ implica che esista una \textbf{probabilità non nulla} di trovare la particella oltre il gradino di potenziale ($x>0$), anche se l'energia è insufficiente. Questo fenomeno è puramente quantistico. La probabilità di trovare la particella decresce rapidamente allontanandosi dall'interfaccia, con una lunghezza di penetrazione proporzionale a $1/\kappa_2$ (\autoref{fig:4_OndaEvanescente}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.866, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_OndaEvanescente.tex}
+\end{adjustbox}
+\caption{Onda evanescente oltre il gradino di potenziale}
+\label{fig:4_OndaEvanescente}
+\end{figure}
+
+L'effetto del gradino di potenziale è un precursore dell'effetto \textbf{tunneling}, ed è fondamentale per la comprensione dei \textbf{dispositivi a semiconduttore}.
+
+\subsection{Effetto tunnel}\label{effetto-tunnel}
+
+Si considera una particella con energia $E$, lanciata da sinistra, che incontra una \textbf{barriera di potenziale} di altezza $V_0$ e spessore $a$ (\autoref{fig:4_TunnelPot}), definita come:
+
+\[
+V\left(x\right) = \begin{cases}
+0 & x < 0 \quad (\text{Regione I}) \\
+V_{0} & 0 \leq x \leq a \quad (\text{Regione II}) \\
+0 & x > a \quad (\text{Regione III})
+\end{cases}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=1.018, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_TunnelPot.tex}
+\end{adjustbox} 
+\caption{Impulso di tensione per effetto tunnel}
+\label{fig:4_TunnelPot}
+\end{figure}
+
+Secondo la \textbf{visione classica}, se l'energia $E$ della particella è \textbf{minore} dell'altezza della barriera ($E < V_0$), la particella viene \textbf{completamente riflessa}. È come lanciare una palla contro un muro troppo alto per essere scavalcato; non c'è modo che finisca dall'altra parte. Viceversa, in accordo con la \textbf{visione quantistica}, la particella non è descritta da una traiettoria precisa, ma da una \textbf{funzione d'onda} ($\phi$). Quando l'onda incontra la barriera, una parte viene riflessa, ma una parte \textbf{penetra} nell'ostacolo.
+
+Si analizza il caso in cui l'energia della particella è \textbf{minore dell'altezza della barriera} ($E < V_0$). L'equazione di Schrödinger stazionaria è:
+
+\[
+\dfrac{d^2\phi}{dx^2} + \dfrac{2mE}{\hbar^2}\phi = 0
+\]
+
+Per studiare questo fenomeno, si divide lo spazio in tre regioni, risolvendo l'equazione di Schrödinger in ciascuna di esse:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Regione I (prima della barriera, $x < 0$)}: l'elettrone si muove liberamente. La funzione d'onda è composta dall'onda \textbf{incidente} (che si avvicina alla barriera) e dall'onda \textbf{riflessa} (che torna indietro);
+    \item \textbf{Regione II (all'interno della barriera, $0 \leq x \leq a$)}: poiché l'energia $E$ è insufficiente ($E < V_0$), l'onda non può oscillare, ma \textbf{decade esponenzialmente} con la distanza. Questa è chiamata \textbf{onda evanescente}. L'ampiezza dell'onda si riduce rapidamente;
+    \item \textbf{Regione III (dopo la barriera, $x > a$)}: se lo spessore $a$ non è eccessivo, l'onda evanescente non si è annullata completamente al confine. La piccola ampiezza residua si trasforma in una nuova onda oscillante: l'\textbf{onda trasmessa}.
+\end{enumerate}
+
+Nella prima regione, la soluzione dell'equazione di Schrödinger stazionaria è:
+
+\[
+\phi_{I}\left(x\right) = I\exp\left( jkx \right) + R\exp\left( - jkx \right) \quad x<0
+\]
+
+dove \(I\) è l'ampiezza dell'onda incidente, \(R\) quella dell'onda riflessa e $k = {\sqrt{2mE}}/{\hbar}$
+
+Nella regione intermedia (\(0 < x < a\)), dove il potenziale è costante e maggiore dell'energia della particella (\(V_0 > E\)), la soluzione è un'onda di tipo esponenziale reale smorzato. Data la presenza dell'interfaccia successiva, per ottenere la soluzione completa, è necessario prevedere la presenza di due onde: una progressiva e una regressiva:
+
+\[
+\phi_{II}\left(x\right) = A\exp\left( \kappa x \right) + B\exp\left( - \kappa x \right) \quad 0<x<a
+\]
+
+dove $\kappa = {\sqrt{2m(V_0 - E)}}/{\hbar}$.
+
+Nella regione \(x > a\), invece, si ha un'unica onda che si allontana dalla barriera poiché non vi sono fenomeni di riflessione. L'equazione stazionaria è la stessa della regione per \(x < 0\):
+
+\[
+\dfrac{d^{2}\phi}{d x^{2}} + \dfrac{2mE}{\hbar^{2}}\phi = 0,\quad x > a
+\]
+
+Dove la soluzione è:
+
+\[
+\phi_{x > a}\left(x\right) = S\exp\left( j\dfrac{\sqrt{2mE}}{\hbar}x \right)
+\]
+
+Oltre la barriera di potenziale di ampiezza $V_0 > E$, esiste una probabilità non nulla di trovare la particella, poiché $\phi_{II}\left(x\right)$ decade ma non si annulla istantaneamente (\autoref{fig:4_ProbTunnel}). Tale fenomeno è noto come \textbf{effetto tunnel} e rappresenta uno dei risultati più controintuitivi e utilizzati della meccanica quantistica.
+
+Il fenomeno è quantificato dal \textbf{Coefficiente di Trasmissione} $T$, definito come il rapporto tra il flusso di probabilità trasmessa e il flusso di probabilità incidente:
+
+\[
+T = \dfrac{|S|^2}{|I|^2}
+\]
+
+Il \textbf{Coefficiente di Riflessione} ($R$), invece, quantifica la probabilità che la particella sia riflessa dalla barriera e torni indietro:
+
+\[
+R = \dfrac{|R|^2}{|I|^2}
+\]
+
+dove $R$ è l'ampiezza dell'onda riflessa (Regione I) e $I$ è l'ampiezza dell'onda incidente (Regione I).
+
+Per l'equazione di Schrödinger stazionaria, che garantisce la conservazione della probabilità, la somma della probabilità di trasmissione e della probabilità di riflessione deve essere pari a 1:
+
+\[
+R + T = 1
+\]
+
+Questo è un risultato fondamentale che conferma la conservazione del flusso di probabilità in questo sistema.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=1.003, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_ProbTunnel.tex}
+\end{adjustbox}
+\caption{Andamento della funzione d'onda in presenza di barriera di potenziale}
+\label{fig:4_ProbTunnel}
+\end{figure}
+
+Nel caso di una barriera spessa, dove $\kappa a \gg 1$, si ricorre all'approssimazione di Wentzel–Kramers–Brillouin (WKB), che fornisce la seguente espressione approssimata per $T$:
+
+\[
+T \approx \exp\left( -2\kappa a \right)
+\]
+
+dove l'esponente è dato da:
+
+\[
+2\kappa a = \dfrac{2a}{\hbar}\sqrt{2m(V_0 - E)}
+\]
+
+Il coefficiente $T$ è estremamente sensibile allo \textbf{spessore della barriera} ($a$), alla \textbf{differenza energetica} ($V_0 - E$) e alla \textbf{massa} ($m$), decadendo rapidamente all'aumentare di questi parametri.
+
+A differenza della meccanica classica, in cui $E < V_0$ implica sempre $T=0$ e $R=1$, nella meccanica quantistica, anche se la barriera è alta e larga, il coefficiente di riflessione $R$ non raggiunge mai l'unità a meno che lo spessore $a$ o la differenza di potenziale $(V_0 - E)$ siano infiniti. Per una barriera spessa ($\kappa a \gg 1$), poiché $T \approx \exp\!\left(-2\kappa a\right)$, si ha:
+
+\[
+R = 1 - T \approx 1 - \exp\!\left(-2\kappa a\right)
+\]
+
+Ciò significa che, sebbene la probabilità di riflessione sia estremamente vicina all'unità, la probabilità di trasmissione $T$ è sempre (seppur minuscola) maggiore di zero.
+
+L'effetto tunnel ha importanti applicazioni, tra cui il \textbf{microscopio a scansione a effetto tunnel (STM)} e i \textbf{diodi tunnel}. 
+
+In medicina nucleare, l'effetto tunnel riveste un ruolo fondamentale nel descrivere il decadimento radioattivo dei nuclei instabili. In particolare, nel decadimento $\alpha$, la particella $\alpha$ è inizialmente confinata all'interno del nucleo atomico da una barriera coulombiana. Grazie all'effetto tunnel, essa può attraversare tale barriera ed essere emessa all'esterno del nucleo. Questo meccanismo consente di spiegare il tempo di decadimento e la probabilità di emissione delle particelle, parametri essenziali per la scelta dei radioisotopi utilizzati come radiofarmaci. Le tecniche di imaging come la PET e la SPECT si basano proprio sulle proprietà di decadimento dei radionuclidi, che sono descritte efficacemente dalla meccanica quantistica attraverso l'effetto tunnel. Pertanto, l'effetto tunnel rappresenta un concetto teorico chiave per comprendere i principi fisici alla base della medicina nucleare e delle sue applicazioni diagnostiche.
+
+
+\section{Meccanica quantistica con notazione di Dirac}\label{meccanica-quantistica-con-notazione-di-dirac}
+
+La \textbf{meccanica ondulatoria} (sviluppata da Schrödinger) e la \textbf{meccanica matriciale} (introdotta da Heisenberg) sono formulazioni equivalenti della meccanica quantistica. Paul Dirac ha unificato queste teorie attraverso un approccio algebrico basato sugli \textbf{spazi di Hilbert}, una generalizzazione astratta degli spazi vettoriali complessi.
+
+Ogni sistema microscopico è descritto, in ogni istante, da uno \textbf{stato quantico} rappresentato da un vettore nello spazio di Hilbert, indicato con $\ket{\psi}$, dove $\psi$ rappresenta lo stato del sistema. In generale, uno stato può essere \textbf{puro} (vettore normalizzato) oppure \textbf{misto} (operatore densità).
+
+Uno spazio di Hilbert $\mathcal{H}$ è uno spazio vettoriale \textbf{complesso} dotato di un \textbf{prodotto interno sesquilineare} e \textbf{positivo definito}. Una forma sesquilineare è una funzione $B: V \times V \rightarrow \mathbb{C}$ lineare in un argomento e coniugata lineare nell'altro. Nella convenzione fisica, il prodotto interno $\left\langle \phi \middle| \psi \right\rangle$ è \textbf{antilineare nel primo argomento} ($\bra{\phi}$) e \textbf{lineare nel secondo} ($\ket{\psi}$). 
+
+Lo spazio di Hilbert gode delle seguenti proprietà: 
+
+\begin{itemize}[noitemsep]  
+    \item \textbf{Completezza}: $\mathcal{H}$ è completo rispetto alla norma indotta dal prodotto interno. Completezza vuol dire che ogni successione di Cauchy rispetto a questa norma converge a un elemento dello spazio: $\forall \varepsilon > 0, \exists N \in \mathbb{N}\text{ tale che } \left\|x_n - x_m\right\| < \varepsilon, \forall n,m \ge N$;
+    \item \textbf{Norma}: la norma associata al prodotto interno è:  
+    \[  
+    \left\|\psi\right\| = \sqrt{\left\langle \psi \middle| \psi \right\rangle}  
+    \] 
+    \item \textbf{Normalizzazione}: uno stato è normalizzato se:
+    \[
+    \left\langle \psi \middle| \psi \right\rangle = 1
+    \]
+    \item \textbf{Distanza}: la distanza tra due stati è definita come:  
+    \[  
+    d(\phi,\psi) = \left\| \phi - \psi \right\|
+    \]  
+    \item \textbf{Principio di sovrapposizione}: se $\ket{\psi_1}$ e $\ket{\psi_2}$ sono stati possibili, allora qualsiasi combinazione lineare $c_1 \ket{\psi_1} + c_2 \ket{\psi_2}$, con $c_1, c_2 \in \mathbb{C}$, è anch'essa uno stato valido.  
+\end{itemize}
+
+La notazione di Dirac formalizza l'associazione tra vettori e funzionali lineari:  
+ 
+\begin{itemize}[noitemsep]  
+    \item \textbf{Ket} ($\ket{\psi}$): vettore colonna che rappresenta lo \textbf{stato fisico} del sistema. Questo vettore appartiene allo spazio di Hilbert $\mathcal{H}$; 
+    \item \textbf{Bra} ($\bra{\phi}$): vettore riga, elemento dello spazio duale $\mathcal{H}^*$. Si ottiene dal vettore ket tramite l'operazione di \textbf{coniugazione hermitiana} ($\dagger$):  
+    \[  
+    \left( \left| \phi \right\rangle \right)^\dagger = \bra{\phi} 
+    \] 
+\end{itemize}
+
+Il \textbf{prodotto interno} $\left\langle \phi \middle| \psi \right\rangle$ è l'\textbf{ampiezza di probabilità} che il sistema nello stato $\ket{\psi}$ sia misurato nello stato $\ket{\phi}$. La probabilità $P$ è data dal modulo quadro dell'ampiezza: 
+ 
+\[  
+P(\psi \rightarrow \phi) = \left| \braket{\phi}{\psi} \right|^2  
+\]
+
+Le grandezze fisiche misurabili sono \textbf{osservabili} e corrispondono a \textbf{operatori lineari autoaggiunti} ($\hat{A}$) che agiscono su $\mathcal{H}$. Un operatore $\hat{A}$ agisce su $\ket{\psi}$ per generare un nuovo stato $\ket{\phi}$: 
+
+\[   
+\hat{A} \ket{\psi} = \ket{\phi}   
+\]   
+ 
+I risultati possibili della misura di $\hat{A}$ sono esclusivamente i suoi \textbf{autovalori} $\lambda$, che soddisfano l'equazione:  
+
+\[   
+\hat{A} |\lambda\rangle = \lambda |\lambda\rangle   
+\]  
+
+Se gli autostati $\{|\lambda_i\rangle\}$ formano una base (completa), valgono le proprietà di: 
+\begin{itemize}[noitemsep] 
+    \item \textbf{Ortonormalità}:
+    \[
+    \langle \lambda_i | \lambda_j \rangle = \delta_{ij}
+    \]
+    \item \textbf{Completezza (relazione di chiusura)}: l'operatore identità $\hat{I}$ è espresso come:
+    \[\hat{I} = \sum_i \left|\lambda_i\right\rangle \left\langle \lambda_i\right|
+    \] 
+\end{itemize}
+
+L'operazione di misura \textbf{perturba} il sistema, causando il \textbf{collasso} dello stato quantico: dopo la misura, lo stato del sistema evolve istantaneamente nell'autostato $|\lambda\rangle$ corrispondente all'autovalore $\lambda$ misurato. Ad esempio, 
+
+Ad esempio, l'\textbf{energia di un sistema quantistico} è associata all'\textbf{operatore hamiltoniano} $\hat{H}$, i cui autovalori $E$ rappresentano i livelli energetici possibili:  
+
+\[  
+\hat{H} |\psi_E\rangle = E |\psi_E\rangle  
+\]  
+
+Il \textbf{momento angolare} è quantizzato. Per l'operatore al quadrato $\hat{\vec{L}}^2$ e per la sua componente $\hat{L}_z$, gli autovalori discreti sono: 
+
+\[   
+\hat{\vec{L}}^2 \ket{\ell, m} = \hbar^2 \ell(\ell+1) \ket{\ell, m}, \qquad \hat{L}_z \ket{\ell, m} = \hbar m \ket{\ell, m}   
+\] 
+
+Il valor medio (o valore di aspettazione) di un'osservabile $\hat{A}$ sullo stato normalizzato $\ket{\psi}$ è dato dal \textbf{sandwich} di Dirac: 
+
+\[   
+\langle \hat{A} \rangle = \bra{\psi} \hat{A} \ket{\psi}   
+\] 
+
+L'operazione di misura \textbf{perturba} e \textbf{modifica} lo stato quantico. L'impossibilità di conoscere simultaneamente con precisione due osservabili coniugate (come posizione $x$ e quantità di moto $p$) è espressa dal \textbf{principio di indeterminazione di Heisenberg}:  
+
+\[  
+\Delta x \, \Delta p \geq \dfrac{\hbar}{2}  
+\] 
+
+dove $\Delta x$ e $\Delta p$ sono le deviazioni standard delle distribuzioni di probabilità.
+
+\subsection{Autovalori dell'operatore hamiltoniano}\label{autovalori-delloperatore-hamiltoniano}
+
+Gli autovalori dell'operatore hamiltoniano $\hat{H}$ rappresentano i possibili \textbf{livelli energetici} $E$ che un sistema quantistico può assumere. Per un elettrone legato a un nucleo atomico (come nell'atomo di idrogeno), questi autovalori, corrispondenti alle soluzioni dell'equazione di Schrödinger, sono discreti e quantizzati e definiscono l'energia associata agli orbitali atomici ($s$, $p$, $d$, $f$).
+
+La \textbf{struttura elettronica} degli atomi polielettronici è determinata da questi autovalori e dalle regole di riempimento, in particolare dal \textbf{principio di esclusione di Pauli}: due fermioni (come gli elettroni) non possono occupare lo stesso stato quantico $|\psi\rangle$ simultaneamente. Poiché lo stato quantico è definito dai numeri quantici $n, l, m_l, m_s$, ogni orbitale (definito da $n, l, m_l$) può contenere al massimo \textbf{due elettroni con spin opposto} ($m_s = \pm 1/2$).
+
+L'atto di misurare un'osservabile $\hat{A}$ su uno stato $\ket{\psi}$ che non è un autostato di $\hat{A}$ causa una \textbf{perturbazione} istantanea nota come \textbf{collasso dello stato quantico} (o riduzione del pacchetto d'onda) sull'autostato $|\lambda\rangle$ corrispondente all'autovalore misurato.
+
+Il \textbf{principio di indeterminazione di Heisenberg}, invece, è una conseguenza della struttura non-commutativa degli operatori in meccanica quantistica, non dell'atto di misura. Esso stabilisce l'impossibilità di \textbf{preparare} un sistema in uno stato in cui due osservabili non-commutanti ($\hat{A}$ e $\hat{B}$) abbiano contemporaneamente una precisione arbitraria (varianza piccola). La relazione di indeterminazione per le deviazioni standard $\Delta A$ e $\Delta B$ è data da: 
+
+\[ 
+\Delta A \Delta B \geq \dfrac{1}{2} |\langle [\hat{A}, \hat{B}] \rangle| 
+\]
+
+dove $[\hat{A}, \hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$ è il commutatore. La relazione \textbf{energia-tempo}: 
+
+\[ 
+\Delta E \Delta t \geq \dfrac{\hbar}{2} 
+\]
+
+è spesso utilizzata, ma è interpretata in modo diverso. Non è una disuguaglianza tra varianze standard (poiché $t$ non è un operatore hermitiano), ma piuttosto una relazione tra l'incertezza $\Delta E$ nella misura dell'energia di uno stato e il tempo $\Delta t$ necessario affinché lo stato evolva significativamente (tempo di vita). 
+
+\subsection{Risultato dell'operatore di misura}\label{risultato-delloperatore-di-misura}
+
+Il \textbf{postulato del risultato di misura} della meccanica quantistica stabilisce che il risultato di una misura di un'osservabile $\hat{A}$ deve essere un \textbf{autovalore} $a_{n}$ dell'operatore di misura, soluzione dell'equazione agli autovalori:
+
+\[ 
+\hat{A} \left| a_{n} \right\rangle = a_{n} \left| a_{n} \right\rangle 
+\]
+
+L'autovettore associato all'autovalore è detto \textbf{autostato} $\left| a_{n} \right\rangle$. Se lo stato iniziale del sistema è un autostato $\left| a_{n} \right\rangle$ dell'operatore $\hat{A}$, la misura restituirà con certezza l'autovalore $a_{n}$. Se il sistema si trova in uno stato generico $\left| \varphi \right\rangle$, questo può essere espresso come \textbf{combinazione lineare} degli autostati dell'operatore, i quali formano una \textbf{base ortonormale} completa dello spazio di Hilbert $\mathcal{H}$:
+
+\[
+\left| \varphi \right\rangle = \sum_{n} \varphi_{n} \left| a_{n} \right\rangle
+\]
+
+Applicando l'operatore $\hat{A}$ allo stato $\left| \varphi \right\rangle$:
+
+\[
+\hat{A} \left| \varphi \right\rangle = \hat{A} \sum_{n} \varphi_{n} \left| a_{n} \right\rangle
+\]
+
+Per linearità dell'operatore sommatoria, è possibile scrivere:
+
+\[
+\hat{A}\left| \varphi \right\rangle = \sum_{n}{\varphi_{n}\hat{A}\left| a_{n} \right\rangle}
+\]
+
+Poiché \(\left| a_{n} \right\rangle\) è autovettore dell'operatore applicato (\(\hat{A}\left| a_{n} \right\rangle = a_{n}\left| a_{n} \right\rangle\)). Lo stato trasformato:
+
+\[
+\hat{A}\left| \varphi \right\rangle = \sum_{n}{\varphi_{n}a_{n}\left| a_{n} \right\rangle}
+\]
+
+Ovvero, si è espresso lo stato \(\hat{A}\left| \varphi \right\rangle\) come combinazione degli autovettori dell'operatore \(\hat{A}\). In meccanica quantistica, il risultato $a_n$ non è prevedibile con certezza. La \textbf{probabilità} $P_n$ che la misura di $\hat{A}$ sullo stato $\left| \varphi \right\rangle$ dia come esito l'autovalore $a_{n}$ è data dal \textbf{modulo quadro dell'ampiezza di probabilità} $\left\langle a_{n} \middle| \varphi \right\rangle$, secondo la regola di Born:
+
+\[ 
+P_n = \left| \left\langle a_{n} \middle| \varphi \right\rangle \right|^2 
+\] 
+
+La notazione di Dirac (o bra-ket) distingue tra il vettore di stato nello spazio di Hilbert e il suo coniugato hermitiano:
+\begin{itemize}[noitemsep]
+    \item Ket: la notazione $\left| \varphi \right\rangle$ è detta ket e rappresenta il vettore di stato del sistema nello spazio di Hilbert ($\mathcal{H}$);
+    \item Bra: la notazione $\bra{\varphi}$ è detta bra e rappresenta il vettore duale o coniugato hermitiano del ket $\left| \varphi \right\rangle$. Il bra appartiene allo spazio duale di $\mathcal{H}$ (indicato con $\mathcal{H}^*$).
+\end{itemize}
+
+Il prodotto scalare tra i due vettori è il bra-ket (la parola "bra-ket" deriva dalla contrazione delle due notazioni, $\left\langle \mathrm{bra} \middle| \mathrm{ket} \right\rangle$):
+
+\[
+\left\langle a_{n} \middle| \varphi \right\rangle
+\]
+
+Questo prodotto è un numero complesso che proietta lo stato iniziale $\left| \varphi \right\rangle$ sull'autostato $\left| a_{n} \right\rangle$, fornendo l'ampiezza di probabilità del risultato $a_n$.
+
+
+Dirac assunse che il \textbf{valor medio} (o \textbf{valore di aspettazione}) di una grandezza fisica, associata all'operatore $\hat{A}$, per un sistema nello stato $\ket{\varphi}$, è dato da:
+
+\[
+\left\langle \hat{A} \right\rangle = \bra{\varphi} \hat{A} \ket{\varphi}
+\]
+
+Ad esempio, l'energia media \(\left\langle E \right\rangle\) si ottiene applicando l'operatore hamiltoniano:
+
+\[
+\left\langle E \right\rangle = \bra{\varphi} \hat{H} \left| \varphi \right\rangle
+\]
+
+In generale, il vettore \(\varphi\) può essere espresso come combinazione lineare degli autostati dell'operatore di misura \(\hat{A}\):
+
+\[
+\left| \varphi \right\rangle = \sum_{n} \varphi_{n} \left| a_{n} \right\rangle
+\]
+
+Il valor medio dell'operatore di misura è, dunque:
+
+\[
+\bra{\varphi}\hat{A}\left| \varphi \right\rangle = \bra{\varphi}\hat{A}\sum_{n}{\varphi_{n}\left| a_{n} \right\rangle
+}
+\]
+
+Per la linearità si ha:
+
+\[
+\bra{\varphi}\hat{A}\left| \varphi \right\rangle = \bra{\varphi}\hat{A}\sum_{n}{\varphi_{n}\left| a_{n} \right\rangle} = \bra{\varphi}\sum_{n}{\varphi_{n}\hat{A}\left| a_{n} \right\rangle}
+\]
+
+Anche il vettore bra può essere espresso mediante gli autovettori dell'operatore \(\hat{A}\), tuttavia, si rende necessario l'uso del complesso coniugato dell'ampiezza:
+
+\[
+\bra{\varphi} = \sum_{k} \varphi_{k}^{*} \left\langle a_{k} \right|
+\]
+
+Sostituendo nell'espresso per il valor medio si ha:
+
+\[
+\bra{\varphi}\hat{A}\left| \varphi \right\rangle = \sum_{k}{\varphi_{k}^{*}\left\langle a_{k} \right|}\sum_{n}{\varphi_{n}\hat{A}\left| a_{n} \right\rangle} = \sum_{n}{\sum_{k}{\varphi_{k}^{*}\varphi_{n}\left\langle a_{k} \right|\hat{A}\left| a_{n} \right\rangle}}
+\]
+
+Poiché \(\hat{A} \left| a_{n} \right\rangle = a_{n} \left| a_{n} \right\rangle\), ovvero \(\left| a_{n} \right\rangle\) sono gli autostati dell'operatore \(\hat{A}\), si ha:
+
+\[
+\bra{\varphi}\hat{A}\left| \varphi \right\rangle  = \sum_{n}{\sum_{k}{\varphi_{k}^{*}\varphi_{n}\left\langle a_{k} \right|\hat{A}\left| a_{n} \right\rangle}} = \sum_{n}{\sum_{k}{\varphi_{k}^{*}\varphi_{n}a_{n}\left\langle a_{k} \middle| a_{n} \right\rangle}}
+\]
+
+Si scelgono gli autostati dell'operatore \(\hat{A}\) in modo che siano ortonormali, ovvero sono ortogonali tra loro, mentre la loro norma è unitaria. Per cui risulta:
+
+\[
+\left\langle a_{k} \middle| a_{n} \right\rangle = \delta_{kn} =  \begin{cases}
+1,  & k = n \\
+0,  & k \neq n
+\end{cases}
+\]
+
+Il valor medio è quindi la media pesata degli autovalori, dove i pesi sono le probabilità $P_n = \left| \varphi_{n} \right|^2$:
+
+\[
+\bra{\varphi}\hat{A}\left| \varphi \right\rangle = \sum_{n}{\left| \varphi_{n} \right|^{2}a_{n}}
+\]
+
+Questo mostra la consistenza del postulato del valor medio con il postulato della probabilità. La misura non solo fornisce un risultato, ma modifica anche lo stato del sistema. Questo è il \textbf{postulato del collasso} (o postulato di proiezione).
+
+Se la misura dell'osservabile $\hat{A}$ sullo stato $\ket{\varphi}$ produce l'autovalore $a_{k}$, \textbf{immediatamente dopo la misura} il sistema si trova nello stato proiettato $\ket{a_{k}}$ corrispondente a quell'autovalore. Di conseguenza, lo stato precedente alla misura non è più conoscibile, ma quello successivo sì. 
+
+Riassumendo:
+
+\begin{itemize}[noitemsep]
+    \item Se si ripete la misura in un tempo sufficientemente breve (prima che lo stato si evolva), il risultato sarà nuovamente $a_{k}$ con probabilità unitaria ($P=1$), poiché il sistema è già in un autostato di $\hat{A}$;
+    \item Se il tempo tra le due misure è lungo, lo stato $\ket{a_{k}}$ evolve secondo l'equazione di Schrödinger:
+    \[
+    \hat{H}\ket{\psi} = j\hbar\dfrac{\partial}{\partial t}\ket{\psi}
+    \]
+    dove $\hat{H}$ è l'hamiltoniana. Il risultato della seconda misura potrebbe essere un altro autovalore (anche se non degenerato), con una probabilità data dalla regola di Born applicata allo stato evoluto.
+\end{itemize}
+
+
+\subsection{Evoluzione libera degli stati}\label{evoluzione-libera-degli-stati}
+
+Se il sistema microscopico non viene perturbato (ovvero, evolve sotto l'azione esclusiva dell'hamiltoniana $\hat{H}$), il suo stato $\ket{\varphi\left( t \right)}$ evolve liberamente secondo l'equazione differenziale deterministica di Schrödinger:
+
+\[
+\hat{H}\left| \varphi\left( t \right) \right\rangle = j\hbar\dfrac{d}{dt}\left| \varphi\left( t \right) \right\rangle
+\]
+
+Dove $\hat{H}$ è l'operatore hamiltoniano del sistema. Se lo stato $\ket{\varphi}$ è un autostato di $\hat{H}$ (stato stazionario), la sua energia $E_{n}$ è ben definita:
+
+\[
+\hat{H}\left| \varphi_{n} \right\rangle = E_{n}\left| \varphi_{n} \right\rangle
+\]
+
+In questo caso, l'equazione di Schrödinger per l'autostato $\ket{\varphi_n}$ si scrive:
+
+\[
+j\hbar\dfrac{d}{dt}\left| \varphi_{n}\left( t \right) \right\rangle = \hat{H}\left| \varphi_{n}\left( t \right) \right\rangle = E_{n}\left| \varphi_{n}\left( t \right) \right\rangle
+\]
+
+La soluzione di questa equazione differenziale è:
+
+\[
+\left| \varphi_{n}\left( t \right) \right\rangle = \left| \varphi_{n}\left( t_{0} \right) \right\rangle\exp\left( -j\dfrac{E_{n}}{\hbar}\left( t - t_{0} \right) \right)
+\]
+
+Dove \(t_{0}\) è l'istante iniziale di misura. Per uno stato generico $\left| \varphi\left( t \right) \right\rangle$, è possibile generalizzare questo risultato sviluppando lo stato iniziale come combinazione lineare degli autostati dell'operatore hamiltoniano (base energetica), con coefficienti $c_n = \braket{\varphi_{n}\left(t_0\right)} {\varphi\left(t_0\right)}$:
+
+\[
+\left| \varphi\left( t_0 \right) \right\rangle = \sum_{n}{c_{n}\left| \varphi_{n}\left( t_{0} \right) \right\rangle}
+\]
+
+L'evoluzione dello stato generico è data dall'evoluzione di ciascun autostato componente:
+
+\[
+\left| \varphi\left( t \right) \right\rangle = \sum_{n}{c_{n}\left| \varphi_{n}\left( t_{0} \right) \right\rangle\exp\left( -j\dfrac{E_{n}}{\hbar}\left( t - t_{0} \right) \right)}
+\]
+
+Questa è l'espressione formale del \textbf{propagatore temporale} nello spazio di Hilbert.
+
+Il \textbf{principio di indeterminazione di Heisenberg} è una conseguenza intrinseca della struttura non-commutativa degli operatori in meccanica quantistica. Dati due operatori $\hat{A}$ e $\hat{B}$, se il loro commutatore è diverso da zero, si ha che $\left[\hat{A}, \hat{B}\right] = \hat{A}\hat{B} - \hat{B}\hat{A} \neq 0$. La non-commutatività implica l'impossibilità di \textbf{preparare} il sistema in uno stato in cui le due osservabili $\hat{A}$ e $\hat{B}$ abbiano simultaneamente una precisione arbitrariamente piccola (varianza $\Delta A$ e $\Delta B$). La relazione di indeterminazione per la posizione ($\hat{x}$) e la quantità di moto ($\hat{p}$) è data da:
+
+\[
+\Delta x \Delta p \geq \dfrac{\hbar}{2}
+\]
+
+dove $\hbar$ è la costante di Planck ridotta. 
+
+Questo effetto non è primariamente legato all'atto di misura che perturba il sistema (sebbene la misura sia un esempio del limite), ma riflette una proprietà fondamentale degli stati quantistici. Nel contesto probabilistico della meccanica quantistica, il concetto deterministico di \textbf{traiettoria} classica perde di significato. Inoltre, se si misura la posizione di una particella, l'atto di misura causa il \textbf{collasso della funzione d'onda} su un autostato di posizione (spesso approssimato da una funzione Delta), annullando la probabilità di ritrovare la particella in altre posizioni, ma al costo di una completa indeterminazione della sua quantità di moto. In altre parole, una misura di posizione altera la misura della quantità di moto e viceversa. Questo effetto è legato alla necessità di perturbare il sistema per osservare una grandezza. 
+
+\subsection{Notazione di Dirac per lo spin}\label{notazione-di-dirac-per-lo-spin}
+
+L'esperimento di Stern e Gerlach ha evidenziato che il momento angolare delle particelle microscopiche deve essere quantizzato. Affinché i risultati sperimentali siano in accordo con le previsioni teoriche, è necessario ammettere l'esistenza dell'operatore spin $\hat{S}$, rappresentante il \textbf{momento angolare intrinseco} di una particella.
+
+Nel caso di un protone o di un elettrone (particelle di spin 1/2), gli stati possibili dello spin sono due, indicati con $+$ e $-$, in base alle due possibili orientazioni lungo la direzione $z$. Siano $\left| + \right\rangle$ e $\left| - \right\rangle$ i due autostati dello spin, e $\hat{S}_z$ l'operatore di spin lungo l'asse $z$ (\autoref{fig:4_spinLevel}). Applicando l'operatore $\hat{S}_z$ a un suo autostato, si ha:
+
+\[
+\hat{S}_z \left| \varphi \right\rangle = s_z \left| \varphi \right\rangle
+\]
+
+dove $s_z$ sono gli autovalori dell'operatore $\hat{S}_z$, che possono assumere solo due valori:
+
+\[
++ \dfrac{\hbar}{2}, \quad - \dfrac{\hbar}{2}
+\]
+
+I vettori $\left| + \right\rangle$ e $\left| - \right\rangle$ sono gli autovettori dell'operatore $\hat{S}_{z}$, dunque, risulta:
+
+\[
+\hat{S}_z \left| + \right\rangle = + \dfrac{\hbar}{2} \left| + \right\rangle, \quad
+\hat{S}_z \left| - \right\rangle = - \dfrac{\hbar}{2} \left| - \right\rangle
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.442, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_spinLevel.tex}
+\end{adjustbox}
+\caption{Orientazione dello spini}
+\label{fig:4_spinLevel}
+\end{figure}
+
+Un qualsiasi stato $\ket{\varphi}$ può essere espresso come combinazione lineare dei due autostati dell'operatore $\hat{S}_{z}$:
+
+\[
+\left| \varphi \right\rangle = \varphi_{+}\left| + \right\rangle + \varphi_{-}\left| - \right\rangle
+\]
+
+L'operazione di misura dello spin \({\hat{S}}_{z}\) lungo l'asse \(z\) è fondamentale poiché si dimostra che le proiezioni del momento magnetico della particella lungo gli altri assi sono dipendente da \({\hat{S}}_{z}\).
+
+Sia $\bra{\varphi}$ lo stato iniziale dello spin della particella e $\ket{\psi}$ lo stato finale. La quantità $\bra{\varphi}{\hat{S}}_{z}\ket{\psi}$ indica l'\textbf{elemento di matrice} dell'operatore $\hat{S}_z$ tra i due stati. Se lo stato iniziale coincide con l'autostato $\left\langle + \right|$ e quello finale $\left| + \right\rangle$, il valore di aspettazione è:
+
+\[
+\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle = \left\langle + \right|\left( + \dfrac{\hbar}{2} \right)\left| + \right\rangle = + \dfrac{\hbar}{2}\left\langle + \middle| + \right\rangle
+\]
+
+Se lo stato iniziale coincide con l'autostato \(\left\langle + \right|\) e anche quello finale \(\left| + \right\rangle\), allora risulta:
+
+\[
+\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle = \left\langle + \right|\left( + \dfrac{\hbar}{2} \right)\left| + \right\rangle = + \dfrac{\hbar}{2}\left\langle + \middle| + \right\rangle
+\]
+
+Siccome gli autovettori sono ortonormali ($\left\langle + \middle| + \right\rangle = 1$), si ottiene:
+
+\[
+\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle = + \dfrac{\hbar}{2}
+\]
+
+Se lo stato iniziale coincide con $\left\langle - \right|$ e quello finale con $\left| - \right\rangle$, poiché gli autovettori sono ortonormali, si ha:
+
+\[
+\left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle = \left\langle - \right| - \dfrac{\hbar}{2}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle - \middle| - \right\rangle = - \dfrac{\hbar}{2}
+\]
+
+Se lo stato iniziale coincide con l'autostato \(\left\langle + \right|\) e anche quello finale \(\left| - \right\rangle\), risulta:
+
+\[
+\left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle = \left\langle + \right| - \dfrac{\hbar}{2}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle + \middle| - \right\rangle = 0
+\]
+
+Se lo stato iniziale coincide con l'autostato \(\left\langle - \right|\) e anche quello finale \(\left| + \right\rangle\), risulta:
+
+\[
+\left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle = \left\langle - \right| + \dfrac{\hbar}{2}\left| + \right\rangle = + \dfrac{\hbar}{2}\left\langle - \middle| + \right\rangle = 0
+\]
+
+Generalizzando, in caso di stati iniziali e finali diversi (ortogonali), gli elementi di matrice sono nulli. Siccome i vettori della base dell'operatore \({\hat{S}}_{z}\) sono due, è possibile associare il vettore \((1,0)^{T}\) all'autostato \(\left| + \right\rangle\) e \((0,1)^{T}\) all'autostato \(\left| - \right\rangle\). Poiché sono possibili quattro combinazioni, tra stato iniziale e finale dopo la misura, l'operatore \({\hat{S}}_{z}\) ha dimensione finita. È possibile associare una matrice alla trasformazione:
+
+\[
+\begin{pmatrix}
+\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle & \left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle \\
+\left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle & \left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle
+\end{pmatrix} = \begin{pmatrix}
+ + \dfrac{\hbar}{2} & 0 \\
+0 & - \dfrac{\hbar}{2}
+\end{pmatrix} = \dfrac{\hbar}{2}\begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}
+\]
+
+La matrice:
+
+\[
+\boldsymbol{\sigma}_{z} = \begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}
+\]
+
+È detta matrice di Pauli e riassume i valori dello spin lungo l'asse \(z\) e consente di scrivere l'operatore di misura del momento magnetico come:
+
+\[
+{\hat{S}}_{z} = \dfrac{\hbar}{2}{\boldsymbol{\sigma}}_{z}
+\]
+
+Tramite la matrice di Pauli è possibile verificare l'azione dell'operatore su uno stato. Ad esempio, se lo stato iniziale di una particella è $\left| + \right\rangle$, lo stato finale può essere espresso:
+
+\[
+{\hat{S}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}{\boldsymbol{\sigma}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = \dfrac{\hbar}{2}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = \dfrac{\hbar}{2}\left| + \right\rangle
+\]
+
+È possibile definire le matrici di Pauli anche per la misura del momento magnetico intrinseco lungo gli altri assi, come:
+
+\[
+\hat{S}_x = \dfrac{\hbar}{2}
+\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}, \quad
+\hat{S}_y = \dfrac{\hbar}{2}
+\begin{pmatrix}
+0 & -j \\
+j & 0
+\end{pmatrix}
+\]
+
+Se una particella si trova in uno stato $\left| + \right\rangle$, autovettore di $\hat{S}_{z}$, l'applicazione dell'operatore $\hat{S}_x$ mostra come risultato:
+
+\[
+{\hat{S}}_{x}\left| + \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = \dfrac{\hbar}{2}\begin{pmatrix}
+0 \\
+1
+\end{pmatrix} = \dfrac{\hbar}{2}\left| - \right\rangle
+\]
+
+Se, invece, lo stato iniziale è $\left| - \right\rangle$, lungo l'asse $x$, si ha:
+
+\[
+{\hat{S}}_{x}\left| - \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}\begin{pmatrix}
+0 \\
+1
+\end{pmatrix} = \dfrac{\hbar}{2}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = \dfrac{\hbar}{2}\left| + \right\rangle
+\]
+
+Poiché l'applicazione dell'operatore $\hat{S}_x$ a uno degli stati $\ket{+}$ o $\ket{-}$ non restituisce un vettore parallelo a quello iniziale, i vettori $\left| + \right\rangle$ e $\left| - \right\rangle$ \textbf{non sono una base per l'operatore} $\hat{S}_{x}$ (né per $\hat{S}_{y}$).
+
+Analogamente, è possibile ripetere lo stesso discorso per l'operatore \({\hat{S}}_{y}\):
+
+\[
+{\hat{S}}_{y}\left| + \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+0 & - j \\
+j & 0
+\end{pmatrix}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = j\dfrac{\hbar}{2}\begin{pmatrix}
+0 \\
+1
+\end{pmatrix} = j\dfrac{\hbar}{2}\left| - \right\rangle
+\]
+
+Applicando questo operatore allo stato $\left| - \right\rangle$, si ottiene:
+
+\[
+{\hat{S}}_{y}\left| - \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+0 & - j \\
+j & 0
+\end{pmatrix}\begin{pmatrix}
+0 \\
+1
+\end{pmatrix} = - j\dfrac{\hbar}{2}\begin{pmatrix}
+1 \\
+0
+\end{pmatrix} = - j\dfrac{\hbar}{2}\left| + \right\rangle
+\]
+
+Anche per \({\hat{S}}_{y}\), i vettori \(\left| + \right\rangle\) e \(\left| - \right\rangle\) non sono una base per questo operatore.
+
+Posizionando un campo magnetico $\vec{B}$ diretto lungo l'asse $z$ e misurando $\hat{S}_z$, si ottiene un valore certo di $S_z$ ($\pm \hbar/2$). Tuttavia, a causa della \textbf{non-commutatività} degli operatori di spin, ovvero:
+
+\[
+\left[\hat{S}_i, \hat{S}_j\right] = i\hbar \varepsilon_{ijk} \hat{S}_k \neq 0 \quad \text{per } i \neq j
+\]
+
+lo stato risultante $\left| + \right\rangle$ o $\left| - \right\rangle$ (autostati di $\hat{S}_z$) non è un autostato di $\hat{S}_x$ o $\hat{S}_y$. Di conseguenza, non è possibile conoscere simultaneamente le componenti dello spin lungo gli assi $x$ e $y$: la misura di $S_z$ rende le componenti $S_x$ e $S_y$ completamente \textbf{indeterminate}, con valore di aspettazione nullo e massima incertezza:
+
+\[
+\Delta S_x = \Delta S_y = \dfrac{\hbar}{2}
+\]
+
+Non è dunque possibile ricostruire tridimensionalmente il vettore momento intrinseco con precisione illimitata.
+
+\subsection{Split dei livelli energetici}\label{split-dei-livelli-energetici}
+
+Per un \textbf{nucleo immerso in un campo magnetico} $\vec{B}$ diretto lungo l'asse $z$ (\autoref{fig:4_AtomB}), l'\textbf{operatore hamiltoniano totale} $\hat{H}$ è dato dall'\textbf{hamiltoniano imperturbato} $\hat{H}^{(0)}$ (energia cinetica e potenziale) e dall'\textbf{energia potenziale magnetica} $\hat{U}$:
+
+\[ 
+\hat{H} = \hat{H}^{(0)} + \hat{U} = \left( \dfrac{{\hat{p}}^{2}}{2m} + \hat{V} \right) - \hat{\vec{\mu}} \cdot \vec{B} 
+\]
+
+dove $\hat{V}$ è l'energia potenziale coulombiana che agisce sul nucleo, $\hat{\vec{\mu}}$ è l'\textbf{operatore momento magnetico intrinseco} e $\hat{U}$ è l'energia potenziale magnetica: 
+
+\[
+\hat{U} = - \hat{\mu} \cdot \vec{B}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.548, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_AtomB.tex}
+\end{adjustbox}
+\caption{Nucleo immerso in un campo magnetico}
+\label{fig:4_AtomB}
+\end{figure}
+
+Proiettando lungo $z$, il momento magnetico è legato all'operatore di spin dal \textbf{rapporto giromagnetico} $\gamma$: $\hat{\mu}_z = \gamma \hat{S}_z$. Poiché il campo magnetico ha solo componente lungo l'$\hat{\imath}_z$, ovvero $\vec{B} = B \hat{\imath}_z$, l'hamiltoniano si scrive: 
+
+\[
+\hat{H} = \left( \dfrac{{\hat{p}}^{2}}{2m} + \hat{V} \right) - \gamma{\hat{S}}_{z}B 
+\]
+
+Sia $E_n^{(0)}$ l'autovalore di $\hat{H}^{(0)}$ per uno stato orbitale $\left| \varphi_n \right\rangle$, tale che:
+
+\[ 
+\left( \dfrac{{\hat{p}}^{2}}{2m} + \hat{V} \right)\left| \varphi_{n} \right\rangle = E_{n}^{(0)}\left| \varphi_{n} \right\rangle 
+\]
+
+Assumendo che lo stato totale sia separabile in una parte orbitale e una di spin, $\left| \psi_{n,s} \right\rangle = \left| \varphi_n \right\rangle \otimes \left| s_z \right\rangle$, l'applicazione dell'hamiltoniano produce:
+
+\[ 
+\hat{H}\left| \psi_{n,s} \right\rangle = E_{n}^{(0)}\left| \psi_{n,s} \right\rangle - \gamma B{\hat{S}}_{z}\left| \psi_{n,s} \right\rangle 
+\] 
+
+L'operatore \(\hat{S}_z\) possiede solo due autovalori per lo spin \(1/2\):
+
+\[ 
+s_z = \pm \dfrac{\hbar}{2} 
+\]
+
+Sostituendo tali autovalori, l'\textbf{energia totale si divide in due livelli}:
+
+\[ 
+E = E_n^{(0)} - \gamma B s_z = 
+\begin{cases} 
+E_{\mathrm{low}} = E_n^{(0)} - \dfrac{\hbar}{2} \gamma B, & \text{per } s_z = +\dfrac{\hbar}{2} \text{ (Spin Up, } \left| + \right\rangle \text{)} \\
+E_{\mathrm{high}} = E_n^{(0)} + \dfrac{\hbar}{2} \gamma B, & \text{per } s_z = -\dfrac{\hbar}{2} \text{ (Spin Down, } \left| - \right\rangle \text{)} 
+\end{cases} 
+\] 
+
+Per effetto del campo magnetico diretto lungo $z$, ogni autovalore dell'energia si divide in due livelli energetici che differiscono di: 
+
+\[
+\Delta E = E_{\mathrm{high}} - E_{\mathrm{low}} = \hbar \gamma B
+\]
+
+Questo fenomeno è noto come \textbf{split dei livelli energetici} o \textbf{effetto Zeeman nucleare} (\autoref{fig:4_SplitLivEner}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.632, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_SplitLivEner.tex}
+\end{adjustbox}
+\caption{Split di livelli energetici di un nucleo immerso in un campo magnetico}
+\label{fig:4_SplitLivEner}
+\end{figure}
+
+L'hamiltoniano di un nucleo in un campo magnetico diretto lungo l'asse $z$ contiene i termini $\pm \dfrac{\hbar}{2} \gamma B$. Gli spin si orientano quindi in direzione parallela o antiparallela rispetto al campo magnetico applicato. 
+
+Si può trascurare il termine \(\hat{p}^{2}/2m\) poiché il nucleo, avendo massa elevata, può essere considerato fermo. Se il nucleo è in equilibrio, anche il potenziale coulombiano può essere trascurato. L'hamiltoniano si riduce quindi a:
+
+\[ 
+\hat{H}\left| \varphi_{n} \right\rangle = - \gamma B{\hat{S}}_{z}\left| \varphi_{n} \right\rangle 
+\]
+
+Se lo stato del nucleo è $\left| + \right\rangle$ ($\hat{S}_z \ket{+} = +{\hbar}/{2}\ket{+}$), allora: 
+
+\[ 
+\hat{H}\left| + \right\rangle = - \gamma B{\hat{S}}_{z}\left| + \right\rangle = - \dfrac{\hbar}{2}\gamma B \left| + \right\rangle 
+\]
+
+Per $\gamma > 0$ come nel protone, lo stato $\ket{+}$ (\textit{spin up}) è lo stato a energia minima e lo spin è \textbf{parallelo} al campo magnetico applicato.
+
+Al contrario, se lo stato è $\left| - \right\rangle$ ($\hat{S}_z \ket{-} = -{\hbar}/{2}\ket{-}$), risulta: 
+ 
+\[ 
+\hat{H}\left| - \right\rangle = - \gamma B{\hat{S}}_{z}\left| - \right\rangle = - \gamma B \left( - \dfrac{\hbar}{2} \right)\left| - \right\rangle = \dfrac{\hbar}{2}\gamma B \left| - \right\rangle 
+\] 
+
+Per $\gamma > 0$, lo stato $\ket{-}$ (\textit{spin down}) è lo stato a energia massima e lo spin è \textbf{antiparallelo} al campo magnetico applicato.
+
+\subsection{Energia media di un nucleo in base allo spin}\label{energia-media-di-un-nucleo-in-base-allo-spin}
+
+Uno stato qualsiasi del sistema microscopico è descritto dal vettore ket $\ket{\psi}$, che può essere decomposto come combinazione lineare degli autostati dell'operatore spin $\hat{S}_z$:
+
+\[ 
+\ket{\psi} = C_{+}\left| + \right\rangle + C_{-}\left| - \right\rangle 
+\]
+
+Si calcola l'energia del sistema applicando l'operatore hamiltoniano $\hat{H}$: 
+ 
+\[ 
+\hat{H}\ket{\psi} = \hat{H}\left( C_{+}\left| + \right\rangle + C_{-}\left| - \right\rangle \right) = C_{+}\hat{H}\left| + \right\rangle + C_{-}\hat{H}\left| - \right\rangle 
+\]
+
+Si valuta il valor medio dell'energia del nucleo, mediante la definizione $\left\langle \hat{H} \right\rangle = \bra{\psi}\hat{H}\ket{\psi}$. Sostituendo l'equazione ottenuta per $\hat{H}\ket{\psi}$, si ha:
+
+\[ 
+\bra{\psi}\hat{H}\ket{\psi} = \bra{\psi}\left( C_{+}\hat{H}\left| + \right\rangle + C_{-}\hat{H}\left| - \right\rangle \right) = C_{+}\bra{\psi}\hat{H}\left| + \right\rangle + C_{-}\bra{\psi}\hat{H}\left| - \right\rangle 
+\]
+
+L'autostato bra $\bra{\psi}$ è il duale del ket e si esprime come combinazione lineare degli autostati dell'operatore $\hat{S}_{z}$ mediante coefficienti complessi coniugati:
+
+\[ 
+\bra{\psi} = C_{+}^{*}\left\langle + \right| + C_{-}^{*}\left\langle - \right| 
+\]
+
+Sostituendo nella relazione per \(\bra{\psi}\hat{H}\ket{\psi}\), si ha:
+
+\[
+\bra{\psi}\hat{H}\ket{\psi} = C_{+}\left( C_{+}^{*}\left\langle + \right| + C_{-}^{*}\left\langle - \right| \right)\hat{H}\left| + \right\rangle + C_{-}\left( C_{+}^{*}\left\langle + \right| + C_{-}^{*}\left\langle - \right| \right)\hat{H}\left| - \right\rangle
+\]
+
+Svolgendo i prodotti, si ottiene:
+ 
+\[ 
+\bra{\psi}\hat{H}\ket{\psi} = C_{+}C_{+}^{*}\left\langle + \right|\hat{H}\left| + \right\rangle + C_{+}C_{-}^{*}\left\langle - \right|\hat{H}\left| + \right\rangle + C_{-}C_{+}^{*}\left\langle + \right|\hat{H}\left| - \right\rangle + C_{-}C_{-}^{*}\left\langle - \right|\hat{H}\left| - \right\rangle 
+\]
+
+Utilizzando la notazione per il modulo quadro dell'ampiezza \(C_{+}C_{+}^{*} = \left| C_{+} \right|^{2}\) e \(C_{-}C_{-}^{*} = \left| C_{-} \right|^{2}\), è possibile scrive:
+
+\[ 
+\bra{\psi}\hat{H}\ket{\psi} = \left| C_{+} \right|^{2}\left\langle + \right|\hat{H}\left| + \right\rangle + C_{+}C_{-}^{*}\left\langle - \right|\hat{H}\left| + \right\rangle + C_{-}C_{+}^{*}\left\langle + \right|\hat{H}\left| - \right\rangle + \left| C_{-} \right|^{2}\left\langle - \right|\hat{H}\left| - \right\rangle 
+\]
+
+Per un nucleo immerso in un campo magnetico di ampiezza $B_{0}$ diretto lungo $z$, l'operatore hamiltoniano, trascurando i contributi di energia cinetica e potenziale (stati stazionari e nucleo fermo), è dato da:
+
+\[
+\hat{H} = - \gamma B_0 \hat{S}_z
+\]
+
+Il valor medio dell'energia $\left\langle \hat{H} \right\rangle$ diventa:
+
+\[
+\bra{\psi}\hat{H}\ket{\psi} = - \gamma B_{0}\left( \left| C_{+} \right|^{2}\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle + C_{+}C_{-}^{*}\left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle + C_{-}C_{+}^{*}\left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle + \left| C_{-} \right|^{2}\left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle \right) 
+\] 
+
+Dalla definizione di matrice di Pauli, risulta:
+
+\[
+{\hat{S}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}{\boldsymbol{\sigma}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}\left( \begin{array}{r}
+1 \\
+0
+\end{array} \right) = \dfrac{\hbar}{2}\left( \begin{array}{r}
+1 \\
+0
+\end{array} \right) = \dfrac{\hbar}{2}\left| + \right\rangle
+\]
+
+\[
+{\hat{S}}_{z}\left| - \right\rangle = \dfrac{\hbar}{2}{\boldsymbol{\sigma}}_{z}\left| - \right\rangle = \dfrac{\hbar}{2}\begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}\left( \begin{array}{r}
+0 \\
+1
+\end{array} \right) = \dfrac{\hbar}{2}\left( \begin{array}{r}
+0 \\
+ - 1
+\end{array} \right) = - \dfrac{\hbar}{2}\left| - \right\rangle
+\]
+
+Inoltre, i vettori \(\left| + \right\rangle\) e \(\left| - \right\rangle\) sono ortonormali, dunque, risulta che:
+
+\[
+\begin{cases}
+\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle = \left\langle + \right|\dfrac{\hbar}{2}\left| + \right\rangle = \dfrac{\hbar}{2}\left\langle + \middle| + \right\rangle = \dfrac{\hbar}{2} \\
+\left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle = - \left\langle - \right|\dfrac{\hbar}{2}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle - \middle| - \right\rangle = - \dfrac{\hbar}{2} \\
+\left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle = \left\langle - \right|\dfrac{\hbar}{2}\left| + \right\rangle = \dfrac{\hbar}{2}\left\langle - \middle| + \right\rangle = 0 \\
+\left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle = - \left\langle + \right|\dfrac{\hbar}{2}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle + \middle| - \right\rangle = 0
+\end{cases}
+\]
+
+Si ottiene:
+
+\[
+\bra{\psi}\hat{H}\ket{\psi} = - \gamma B_{0}\left( \dfrac{\hbar}{2}\left| C_{+} \right|^{2} - \dfrac{\hbar}{2}\left| C_{-} \right|^{2} \right) = - \gamma B_{0}\dfrac{\hbar}{2}\left( \left| C_{+} \right|^{2} - \left| C_{-} \right|^{2} \right)
+\]
+
+Il parametro $\left| C_{+} \right|^{2} = P_{+}$ rappresenta la probabilità che il nucleo sia nello stato $\left| + \right\rangle$ (energia più bassa per $\gamma>0$). Analogamente, $\left| C_{-} \right|^{2} = P_{-}$ rappresenta la probabilità che il nucleo sia nello stato $\left| - \right\rangle$.
+
+In un insieme di \(N\) nuclei (come in un campione NMR), se si assume che la probabilità di trovare un singolo nucleo negli autostati \(|+\rangle\) o \(|-\rangle\) sia data dalle popolazioni termiche di equilibrio, il numero atteso di nuclei in ciascuno stato è, per lo stato \(|+\rangle\):
+
+\[
+N_{+} = N P_{+} = N\left| C_{+} \right|^{2}
+\]
+
+per lo stato \(|-\rangle\), invece:
+
+\[
+N_{-} = N P_{-} = N\left| C_{-} \right|^{2}
+\]
+
+Sia \(\Delta N = N_{+} - N_{-}\) la differenza di popolazione tra gli spin nello stato \(\left| + \right\rangle\) e quelli nello stato \(\left| - \right\rangle\):
+
+\[
+\Delta N = N_{+} - N_{-} = N\left| C_{+} \right|^{2} - N\left| C_{-} \right|^{2} = N \left( \left| C_{+} \right|^{2} - \left| C_{-} \right|^{2} \right)
+\]
+
+Dividendo per \(N\), si ottiene l'\textbf{eccesso di popolazione normalizzato}:
+
+\[
+\dfrac{\Delta N}{N} = \dfrac{N_{+} - N_{-}}{N} = \left| C_{+} \right|^{2} - \left| C_{-} \right|^{2}
+\]
+
+Sostituendo questa relazione nell'espressione del valor medio dell'energia $\left\langle \hat{H} \right\rangle$, si ottiene:
+
+\[
+\left\langle \hat{H} \right\rangle = \bra{\psi}\hat{H}\ket{\psi} = - \gamma B_{0}\dfrac{\hbar}{2}\dfrac{\Delta N}{N} 
+\]
+
+L'energia media dei nuclei è data dalla differenza di nuclei nello stato $\left| + \right\rangle$ rispetto a quelli nello stato $\left| - \right\rangle$, rapportata al numero totale dei nuclei.
+
+\subsection{Evoluzione temporale dello stato spin up}\label{evoluzione-temporale-dello-stato-left-mathbf-rightrangle}
+
+A seguito della misura, il sistema evolve secondo la legge deterministica dell'equazione di Schrödinger, il cui stato quantico ha un'evoluzione temporale descritta dalla soluzione generale:
+
+\[ 
+\left| \varphi_{n}\left( t \right) \right\rangle = \left| \varphi_{n}\left( t_{0} \right) \right\rangle\exp\left( -j\dfrac{E_{n}}{\hbar}\left( t - t_{0} \right) \right) 
+\]
+
+ 
+Se il sistema si trova nello stato $\left| + \right\rangle$ (\textit{spin up}, autostato di energia minima per $\gamma > 0$), l'energia associata è:
+
+\[ 
+E^{+} = - \dfrac{\hbar}{2}\gamma B_{0} 
+\]
+
+ 
+Per cui, l'evoluzione temporale dello stato è: 
+ 
+\[ 
+\left| + \left( t \right) \right\rangle = \left| + \left( t_{0} \right) \right\rangle\exp\left( - j \dfrac{1}{\hbar} \left( - \dfrac{\hbar}{2}\gamma B_{0} \right) \left( t - t_{0} \right) \right) = \left| + \left( t_{0} \right) \right\rangle\exp\left( + j\dfrac{\gamma B_{0}}{2}\left( t - t_{0} \right) \right) 
+\]
+
+Analogamente, nello stato $\left| - \right\rangle$ (\textit{spin down}, autostato di energia massima per $\gamma > 0$) il sistema possiede un'energia data da:
+
+\[ 
+E^{-} = \dfrac{\hbar}{2}\gamma B_{0} 
+\]
+
+Per cui, l'andamento dello stato è: 
+ 
+\[
+\left| - \left( t \right) \right\rangle = \left| - \left( t_{0} \right) \right\rangle\exp\left( - j \dfrac{1}{\hbar} \left( + \dfrac{\hbar}{2}\gamma B_{0} \right) \left( t - t_{0} \right) \right) = \left| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{\gamma B_{0}}{2}\left( t - t_{0} \right) \right) 
+\] 
+
+Un qualsiasi stato $\left| \psi\left( t \right) \right\rangle$ del sistema, espresso della combinazione lineare degli autostati di $\hat{S}_{z}$, al tempo $t_0$ evolve come:
+
+\[ 
+\left| \psi\left( t \right) \right\rangle = C_{+}\left| + \left( t_{0} \right) \right\rangle\exp\left( + j\dfrac{\gamma B_{0}}{2}\left( t - t_{0} \right) \right) + C_{-}\left| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{\gamma B_{0}}{2}\left( t - t_{0} \right) \right) 
+\]
+
+\subsection{Valore medio del momento magnetico sull'asse longitudinale}\label{valore-medio-del-momento-magnetico-su-mathbfz}
+
+L'\textbf{operatore momento magnetico longitudinale} su $z$, $\hat{\mu}_{z}$, è legato all'operatore di spin $\hat{S}_{z}$, dalla relazione (attraverso il rapporto giromagnetico $\gamma$):
+
+\[
+\hat{\mu}_{z} = \gamma\hat{S}_{z} 
+\]
+
+È possibile calcolare il \textbf{valor medio} di tale operatore per uno stato generico $\ket{\psi}$ mediante la definizione:
+
+\[ 
+\left\langle \hat{\mu}_{z} \right\rangle = \bra{\psi}\hat{\mu}_{z}\ket{\psi} = \bra{\psi}\gamma\hat{S}_{z}\ket{\psi} = \gamma\bra{\psi}{\hat{S}}_{z}\ket{\psi} 
+\]
+
+Lo stato $\ket{\psi}$ può essere espresso come sovrapposizione degli autostati di spin ($\ket{+}$ e $\ket{-}$), dove $\ket{\psi} = C_{+}\left| + \right\rangle + C_{-}\left| - \right\rangle$ e $\bra{\psi} = C_{+}^{*}\left\langle + \right| + C_{-}^{*}\left\langle - \right|$: 
+
+\[ 
+\left\langle \hat{\mu}_{z} \right\rangle = \gamma \left( C_{+}^{*}\left\langle + \right| + C_{-}^{*}\left\langle - \right| \right){\hat{S}}_{z}\left( C_{+}\left| + \right\rangle + C_{-}\left| - \right\rangle \right) 
+\] 
+
+Svolgendo i prodotti e riordinando i termini in base al modulo quadro dei coefficienti:
+
+\[ 
+\left\langle \hat{\mu}_{z} \right\rangle = \gamma\left( {C_{+}C}_{+}^{*}\left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle + C_{+}C_{-}^{*}\left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle + C_{-}C_{+}^{*}\left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle + C_{-}C_{-}^{*}\left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle \right) 
+\]
+
+Utilizzando le proprietà degli autostati di $\hat{S}_{z}$: 
+ 
+\[
+\begin{cases}
+    \left\langle + \right|{\hat{S}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}\left\langle + \middle| + \right\rangle = \dfrac{\hbar}{2} \\
+    \left\langle - \right|{\hat{S}}_{z}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle - \middle| - \right\rangle = - \dfrac{\hbar}{2} \\
+     \left\langle + \right|{\hat{S}}_{z}\left| - \right\rangle = - \dfrac{\hbar}{2}\left\langle + \middle| - \right\rangle = 0 \\
+     \left\langle - \right|{\hat{S}}_{z}\left| + \right\rangle = \dfrac{\hbar}{2}\left\langle - \middle| + \right\rangle = 0    
+\end{cases}
+\]
+
+Sostituendo i valori, i \textbf{termini fuori diagonale} si annullano, e il valor medio si riduce a:
+
+\[
+\left\langle \hat{\mu}_{z} \right\rangle = \gamma\left( \left| C_{+} \right|^{2}\dfrac{\hbar}{2} + \left| C_{-} \right|^{2}\left( - \dfrac{\hbar}{2} \right) \right) 
+\] 
+
+Da cui si ottiene il risultato finale: 
+ 
+\[ 
+\left\langle \hat{\mu}_{z} \right\rangle = \gamma\dfrac{\hbar}{2}\left( \left| C_{+} \right|^{2} - \left| C_{-} \right|^{2} \right) 
+\] 
+
+\subsection{Andamento temporale dello stato momento magnetico lungo l'asse trasversale}\label{andamento-temporale-dello-stato-momento-magnetico-lungo-mathbfx}
+
+Si vuole calcolare l'energia media nel tempo dell'\textbf{operatore momento magnetico trasversale} lungo \(x\), \({\hat{\mu}}_{x}\). Siccome il momento magnetico possiede solo due autostati, può assumere solamente due valori. Lo stato energetico dei due autostati \(\left| + \left( t \right) \right\rangle\) e \(\left| - \left( t \right) \right\rangle\) sono rispettivamente:
+
+\[
+E^{-} = \dfrac{\hbar}{2}\gamma B_{0},\quad E^{+} = - \dfrac{\hbar}{2}\gamma B_{0}
+\]
+
+L'evoluzione temporale dei due autostati stazionari è:
+
+\[
+\left| + \left( t \right) \right\rangle = \left| + \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right), \quad \left| - \left( t \right) \right\rangle = \left| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right)
+\]
+
+Sia \(\left| \psi\left( t \right) \right\rangle\) un qualsiasi stato, esso può essere ottenuto come combinazione lineare dei due autostati stazionari:
+
+\[
+\left| \psi\left( t_{0} \right) \right\rangle = C_{+}\left| + \left( t_{0} \right) \right\rangle + C_{-}\left| - \left( t_{0} \right) \right\rangle
+\]
+
+Dunque, l'evoluzione temporale è:
+
+\[
+\left| \psi\left( t \right) \right\rangle = C_{+}\left| + \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right) + C_{-}\left| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right)
+\]
+
+L'operatore momento magnetico lungo $x$ è $\hat{\mu}_{x} = \gamma\hat{S}_{x}$. Mediante la matrice di Pauli è possibile valutare l'azione di $\hat{\mu}_{x}$ sugli autostati di $\hat{S}_{z}$ è: 
+
+\[
+{\hat{\mu}}_{x}\left| + \right\rangle = \gamma{\hat{S}}_{x}\left| + \right\rangle = \gamma\dfrac{\hbar}{2}\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}\left( \begin{array}{r}
+1 \\
+0
+\end{array} \right) = \gamma\dfrac{\hbar}{2}\left( \begin{array}{r}
+0 \\
+1
+\end{array} \right) = \gamma\dfrac{\hbar}{2}\left| - \right\rangle\]
+
+\[{\hat{\mu}}_{x}\left| - \right\rangle = \gamma{\hat{S}}_{x}\left| - \right\rangle = \gamma\dfrac{\hbar}{2}\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}\left( \begin{array}{r}
+0 \\
+1
+\end{array} \right) = \gamma\dfrac{\hbar}{2}\left( \begin{array}{r}
+1 \\
+0
+\end{array} \right) = \gamma\dfrac{\hbar}{2}\left| + \right\rangle
+\]
+
+Si valuta il valor medio $\left\langle \hat{\mu}_{x} \right\rangle = \left\langle \psi\left( t \right) \right|{\hat{\mu}}_{x}\left| \psi\left( t \right) \right\rangle$. Sostituendo le relazioni di $\hat{\mu}_{x}\ket{\pm}$ si ha:
+
+\[
+\left\langle \hat{\mu}_{x} \right\rangle = \gamma\dfrac{\hbar}{2}\left\{ C_{+}\left\langle \psi\left( t \right) \middle| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right) + C_{-}\left\langle \psi\left( t \right) \middle| + \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right) \right\} 
+\]
+
+Il vettore bra può essere espresso come combinazione lineare degli autostati di \({\hat{S}}_{z}\):
+
+\[
+\begin{aligned}
+    \left\langle \psi\left( t \right) \right| = C_{+}^{*}\left\langle + \left( t \right) \right| + C_{-}^{*}\left\langle - \left( t \right) \right| &= C_{+}^{*}\left\langle + \left( t_{0} \right) \right|\exp\left( j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right) +\\
+     & + C_{-}^{*}\left\langle - \left( t_{0} \right) \right|\exp\left( j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right)
+\end{aligned}
+\]
+
+Sostituendo questa relazione nel calcolo dell'energia media, si ottengono i risultati:
+  
+\[
+C_{+}C_{+}^{*}\left\langle + \left( t_{0} \right) \middle| - \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right)\exp\left( j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right) = 0
+\]
+
+
+\[
+C_{-}^{*}C_{+}^{*}\left\langle - \left( t_{0} \right) \middle| + \left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right)\exp\left( j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right)= 0
+\]
+
+\[
+\begin{aligned}
+    C_{+}C_{-}^{*}\left\langle - \left( t_{0} \right) \middle| - \left( t_{0} \right) \right\rangle &\exp\left( - j\dfrac{E^{+}}{\hbar}\left( t - t_{0} \right) \right)\exp\left( j\dfrac{E^{-}}{\hbar}\left( t - t_{0} \right) \right) = \\
+    &= C_{+}C_{-}^{*}\exp\left( - j\dfrac{E^{+} - E^{-}}{\hbar}\left( t - t_{0} \right) \right)
+\end{aligned}
+\]
+
+L'energia media del momento magnetico lungo \(x\) è, dunque: 
+ 
+\[
+\left\langle \psi\left( t \right) \right|{\hat{\mu}}_{x}\left| \psi\left( t \right) \right\rangle = \gamma\dfrac{\hbar}{2}\left\{ C_{+}C_{-}^{*}\exp\left( - j\dfrac{E^{+} - E^{-}}{\hbar}\left( t - t_{0} \right) \right) + C_{-}C_{+}^{*}\exp\left( j\dfrac{E^{+} - E^{-}}{\hbar}\left( t - t_{0} \right) \right) \right\}
+\]
+
+Si definisce la \textbf{pulsazione di Larmor} $\omega_0$: 
+ 
+\[ 
+\omega_0 = \dfrac{E^{-} - E^{+}}{\hbar} = \dfrac{1}{\hbar}\left( \dfrac{\hbar}{2}\gamma B_{0} - \left( - \dfrac{\hbar}{2}\gamma B_{0} \right) \right) = \gamma B_0 
+\]
+
+dove $\omega_0$ è una quantità positiva se \(\gamma>0\). Sostituendo $\omega_0$ nell'espressione del valor medio: 
+ 
+\[
+\left\langle \hat{\mu}_{x} \right\rangle = \gamma\dfrac{\hbar}{2}\left\{ C_{+}C_{-}^{*}\exp\left( j\omega_0\left( t - t_{0} \right) \right) + C_{-}C_{+}^{*}\exp\left( - j\omega_0\left( t - t_{0} \right) \right) \right\} 
+\] 
+
+La quantità tra parentesi graffe è data dalla somma di un numero complesso e il coniugato del tipo $Z^* + Z$, dove $Z^* = C_{+}C_{-}^{*}\exp\!\left( j\omega_0\left( t - t_{0} \right) \right)$. Utilizzando la relazione $\left( Z^* + Z \right) = 2 \Re\{Z^*\}$, si ha:
+
+\[ 
+\left\langle \hat{\mu}_{x} \right\rangle = \gamma\hbar \Re\left\{ C_{+}C_{-}^{*}\exp\!\left( j\omega_0\left( t - t_{0} \right) \right) \right\} 
+\]
+
+Ponendo $C_{+}C_{-}^{*} = A\exp\!\left(j\beta\right)$, dove $A = \left| C_{+}C_{-}^{*} \right|$ e $\beta = \arg(C_{+}C_{-}^{*})$, l'espressione assume la forma armonica:
+
+\[ 
+\left\langle \hat{\mu}_{x} \right\rangle = \gamma\hbar A \cos\!\left( \omega_0\left( t - t_{0} \right) + \beta \right) 
+\] 
+ 
+Il valor medio del momento magnetico lungo $x$ \textbf{oscilla} nel tempo con la frequenza di Larmor $\omega_0 = \gamma B_0$. 
+
+\subsection{Transizioni di stato}\label{transizioni-di-stato}
+
+Gli autostati dell'operatore di misura \(\hat{A}\) presentano energie costanti, rappresentante dagli autovalori dell'operatore stesso di misura applicato.
+
+Finché il sistema si trova in un autostato stazionario, ovvero il sistema non è perturbato, l'evoluzione temporale avviene in maniera determinista, secondo l'equazione:
+
+\[
+\left| \psi\left( t \right) \right\rangle = \left| \psi\left( t_{0} \right) \right\rangle\exp\left( - j\dfrac{E_{n}}{\hbar}\left( t - t_{0} \right) \right) 
+\]
+
+In seguito a una misura, mediante l'applicazione dell'operatore $\hat{A}$, lo stato del sistema collassa in un autostato di $\hat{A}$, e la probabilità che lo stato $\ket{\psi}$ sia trovato nell'autostato $\left| \varphi \right\rangle$ è data da $|\langle \varphi | \psi \rangle|^2$.
+
+ 
+Il passaggio da uno stato energetico all'altro, ovvero la transizione di stato, può avvenire in modo guidato a seguito di una \textbf{sollecitazione elettromagnetica} di un'opportuna frequenza. L'efficacia di tale transizione è determinata dall'elemento di matrice di transizione, come ad esempio $\langle \varphi | \hat{\mu}_x | \psi \rangle$ per l'interazione magnetica trasversale.
+
+Se il sistema quantico si trova in un campo elettromagnetico oscillante, la sua dinamica è descritta dall'equazione di Schrödinger tempo dipendente:
+
+\[ 
+j\hbar\dfrac{\partial\psi}{\partial t} = \hat{H}\psi 
+\] 
+
+Questa equazione viene risolta con metodi approssimati, noti come \textbf{teoria delle perturbazioni dipendente dal tempo}. I metodi si basano sull'assunzione che l'hamiltoniana sia composta da un \textbf{termine imperturbato} $\hat{H}_{0}$ e un \textbf{termine perturbativo dipendente dal tempo} $\hat{H}_{1}\left( t \right)$: 
+
+\[
+\hat{H} = \hat{H}_0 + \hat{H}_1\left(t\right)
+\]
+
+Questo termine aggiuntivo rappresenta la probabilità di transizione dallo stato a energia \(l\) verso quello a energia \(k\). In simboli è possibile scrivere:
+
+\[
+H_{kl} = \left\langle k \right|{\hat{H}}_{1}\left| l \right\rangle
+\]
+ 
+La probabilità di transizione per unità di tempo dallo stato $a$ al livello $b$ (assumendo che la perturbazione $\hat{H}_1\left( t \right)$ sia applicata per un tempo $T$) è descritta dalla \textbf{teoria delle perturbazioni dipendente dal tempo}, generalizzazione dalla generalizzazione della \textbf{regola d'oro di Fermi} (\textit{Fermi's Golden Rule}). La probabilità $W_{a \rightarrow b}$ che il sistema passi dallo stato $a$ allo stato $b$ al tempo $t$ è proporzionale a: 
+
+\[
+W_{a \rightarrow b} = \dfrac{1}{\hbar^{2}}\left|\int_{t_0}^{t}H_{ba}(\tau)\,\exp\left( 
+j\dfrac{E_{b} - E_{a}}{\hbar}\,\tau\right)d\tau\right|^{2} 
+\] 
+
+dove:
+\begin{itemize}[noitemsep]
+    \item \( W_{a \rightarrow b} \): probabilità di transizione (proporzionale alla probabilità che il sistema passi dallo stato \( a \) allo stato \( b \));
+    \item \( H_{ab}(\tau) = \langle b | H'(\tau) | a \rangle \): elemento di matrice del termine perturbativo tra gli stati \( |a\rangle \) e \( |b\rangle \);
+    \item \( E_a, E_b \): energie degli stati iniziale e finale del sistema non perturbato;
+    \item \( \hbar \): costante di Planck ridotta, che lega energia e frequenza quantistica (\( E = \hbar \omega \)).
+    \item l'esponenziale: fattore di fase oscillante dovuto alla differenza di energia tra i due stati.
+\end{itemize}
+
+La probabilità di transizione tra lo stato \(a\) a quello \(b\) dipende dalla trasformata di Fourier dell'hamiltoniana associata alla radiazione oscillante, dove \({\Delta}E = E_{b} - E_{a}\) è la differenza di energia tra i due stati. Se la perturbazione \({\hat{H}}_{1}\) è costituita da un campo di frequenze, con spettro concentrato intorno alla frequenza:
+
+\[
+\omega_{ab} = \dfrac{E_{b} - E_{a}}{\hbar}
+\]
+
+La probabilità \(W_{a \rightarrow b}\) risulta essere molto più alta rispetto al caso in cui lo spettro della perturbazione non è concentrato intorno a questa frequenza ma è disperso (\autoref{fig:4_SpectrumFFT}). Tale fenomeno è noto come \textbf{condizione di risonanza di Bohr}.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.6816, max width=\textwidth, keepaspectratio}
+\includegraphics[]{media/4_Quantistica/4_SpectrumFFT.eps}
+\end{adjustbox}
+\caption{Spettro concentrato in alto e più disperso in basso}
+\label{fig:4_SpectrumFFT}
+\end{figure}
+
+A causa della presenza del modulo quadro, la probabilità di transizione inversa $W_{b \rightarrow a}$ è uguale a $W_{a \rightarrow b}$:
+
+\[
+W_{b \rightarrow a} = \dfrac{1}{\hbar^2}\left| \int_{t_0}^{t}{H_{ab}(\tau)\exp\left( j\dfrac{E_{a} - E_{b}}{\hbar}\tau \right)d\tau} \right|^{2} 
+\] 
+
+L'elemento di matrice dovrebbe è $H_{ba} = \langle a | \hat{H}_1 | b \rangle$, ma poiché $|H_{ba}| = |H_{ab}|$, l'uso di $H_{ab}$ è accettabile se si intende $|H_{ab}|^2$. Tuttavia, per rigore, si usa l'elemento di matrice corretto per la transizione $b \to a$.
+
+L'uguaglianza delle probabilità, $W_{a \rightarrow b} = W_{b \rightarrow a}$, è alla base dell'assorbimento e dell'emissione stimolata. Se la perturbazione ha una frequenza vicina a $\omega_{ab}$, si verifica la \textbf{risonanza} in cui è possibile avere le transizioni in entrambi i versi, ovvero, un sistema può sia passare dal livello energetico inferiore \(E_{b}\) a quello superiore \(E_{a}\) che il viceversa. 
+
+Al passaggio da $a$ a $b$ è associato l'assorbimento di un fotone, mentre il passaggio inverso avviene mediante l'emissione stimolata di un fotone, entrambi con energia data dalla \textbf{legge di Planck-Einstein} (\autoref{fig:4_TransizioniEner}):
+
+\[ 
+h\nu = \left| E_{b} - E_{a} \right| 
+\]
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=1.2, max width=\textwidth, keepaspectratio}
+\input{Image/4_Quantistica/4_TransizioniEner.tex}
+\end{adjustbox}
+\caption{Transizioni tra livelli energetici mediante assorbimento ed emissione di fotoni}
+\label{fig:4_TransizioniEner}
+\end{figure}

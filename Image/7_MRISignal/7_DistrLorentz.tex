@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=stealth, 
+    projection/.style={thick, dotted, black!70},
+    dimension/.style={<->, >=latex, thin}
+]
+
+    % --- Assi ---
+    \draw[->] (-5.5,0) -- (6,0) node[right] {$\omega$}; % Asse frequenza
+    \draw[->] (0,0) -- (0,4.5) node[above] {$S(\omega)$};
+
+    % --- Etichette Assi (Ticks) ---
+    \foreach \x in {-4,-2,0,2,4,6}
+        \draw (\x, 0.1) -- (\x, -0.1) node[below] {$\x$};
+
+    % --- Curva Lorentziana ---
+    % Formula: L(x) = A * [ gamma^2 / (x^2 + gamma^2) ]
+    % Usiamo gamma = 0.8 e ampiezza A = 3.8
+    \draw[very thick, orange!80!black] plot[domain=-5.2:5.2, samples=200] 
+        (\x, {3.8 * (0.64 / (\x*\x + 0.64))});
+
+    % --- Indicatori FWHM (Full Width at Half Maximum) ---
+    % A metà altezza (3.8 / 2 = 1.9), la larghezza è esattamente 2 * gamma
+    \def\gammaVal{0.8}
+    \def\halfHeight{1.9}
+    
+    \draw[projection] (\gammaVal, 0) -- (\gammaVal, \halfHeight);
+    \draw[projection] (-\gammaVal, 0) -- (-\gammaVal, \halfHeight);
+    
+    % Freccia per la larghezza a metà altezza
+    \draw[dimension] (-\gammaVal, \halfHeight) -- node[below, font=\tiny] {$FWHM = 2\gamma$} (\gammaVal, \halfHeight);
+
+
+\end{tikzpicture}

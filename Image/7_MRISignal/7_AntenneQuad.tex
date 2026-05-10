@@ -1,0 +1,47 @@
+\begin{tikzpicture}[>=stealth]
+
+    % --- Stile per le frecce direzionali ---
+    \tikzset{
+        ring arrow/.style={
+            postaction={decorate,
+                decoration={
+                    markings,
+                    mark=at position #1 with {\arrow[scale=1.5]{>}}
+                }
+            }
+        }
+    }
+
+    % --- Definizione Colori ---
+    \colorlet{myblue}{blue!70!black}
+    \colorlet{myred}{red!80!black}
+    \colorlet{frontcube}{black!85}
+    \colorlet{topcube}{black!65}
+    \colorlet{sidecube}{black!45}
+
+    % --- Cubo 3D (V') ---
+    \begin{scope}
+        \filldraw[fill=sidecube, draw=black] (1,1) -- (2,1.8) -- (2,-0.2) -- (1,-1) -- cycle;
+        \filldraw[fill=topcube, draw=black] (-1,1) -- (0,1.8) -- (2,1.8) -- (1,1) -- cycle;
+        \filldraw[fill=frontcube, draw=black] (-1,-1) rectangle (1,1);
+        \node[above, font=\huge] at (0.4,1.8) {$V'$};
+    \end{scope}
+
+    % --- Vettore Magnetizzazione (M) ---
+    \draw[->, line width=2pt, myred] (0,0) -- (2,3) node[right, black, font=\huge\bfseries] {$\vec{M}$};
+
+    % --- Anello Orizzontale (S) ---
+    % Schiacciato e ruotato per sembrare un piano orizzontale
+    \begin{scope}[shift={(1.2,5.5)}]
+        \draw[thick, myblue, ring arrow=0.1, ring arrow=0.6] (0,0) ellipse (3.5cm and 0.8cm);
+        \node[font=\huge, blue!50!black] at (2.2, 0) {$S$};
+    \end{scope}
+
+    % --- Anello Verticale (S) ---
+    % Ruotato di 90 gradi per sembrare sul piano laterale
+    \begin{scope}[shift={(-3.5,2)}]
+        \draw[thick, myblue, ring arrow=0.35, ring arrow=0.85] (0,0) ellipse (0.8cm and 3.5cm);
+        \node[font=\huge, blue!50!black] at (0, 1.8) {$S$};
+    \end{scope}
+
+\end{tikzpicture}

@@ -1,0 +1,65 @@
+\begin{tikzpicture}[line cap=round,line join=round,>=Stealth]
+  % -------- STILI ----------
+  \tikzset{
+    axis/.style={gray!70, line width=1.05pt, ->},
+    guide/.style={gray!30, line width=0.9pt},
+    waveH/.style={cyan!65!blue, line width=2.6pt},   % blu/ciano (sinistra)
+    waveV/.style={magenta!75, line width=2.6pt},     % magenta (destra)
+    lab/.style={black, font=\small\itshape}
+  }
+
+  % -------- PARAMETRI (calibrati per la somiglianza) ----------
+  \def\lunghezza{6.3}        % lunghezza lungo z
+  \def\amp{0.85}     % ampiezza
+  \def\nper{4}       % numero di periodi visibili (~4)
+  \def\tiltz{-30}    % inclinazione di z (gradi: verso basso-destra)
+  \def\alphax{20}    % direzione dell'asse x (leggermente verso l'alto a destra)
+  \def\alphay{90}    % direzione dell'asse y (verticale verso l'alto)
+  \def\phase{8}      % piccola fase per allineare le creste
+
+  % =================== PANNELLO SINISTRO ===================
+  \begin{scope}[shift={(0,0)}]
+    % assi locali x, y, z
+    \draw[axis] (0,0) -- ++({cos(\alphax)*1.35},{sin(\alphax)*1.35})
+       node[lab, above right=-1pt] {$x$};
+    \draw[axis] (0,0) -- ++({cos(\alphay)*1.45},{sin(\alphay)*1.45})
+       node[lab, above=2pt] {$y$};
+    \draw[axis] (0,0) -- ++({cos(\tiltz)*\lunghezza*1.1},{sin(\tiltz)*\lunghezza*1.1})
+       node[lab, right=1pt] {$z$};
+
+    % guida lungo z (tenue, come la linea obliqua del riferimento)
+    \draw[guide] (0,0) -- ++({\lunghezza*cos(\tiltz)},{\lunghezza*sin(\tiltz)});
+
+    % Onda polarizzata orizzontalmente: oscillazione lungo x
+    \draw[waveH]
+      plot[domain=0:\lunghezza, samples=360, variable=\t, smooth]
+      ({\t*cos(\tiltz) + \amp*sin(\phase + 360*\nper*\t/\lunghezza)*cos(\alphax)},
+       {\t*sin(\tiltz) + \amp*sin(\phase + 360*\nper*\t/\lunghezza)*sin(\alphax)});
+
+    % didascalia
+    \node[black] at ({\lunghezza*cos(\tiltz)}, {-4.2}) {Onda polarizzata orizzontalmente};
+  \end{scope}
+
+  % =================== PANNELLO DESTRO ===================
+  \begin{scope}[shift={(8.2,0)}] % distanza tra i due pannelli
+    % assi locali x, y, z
+    \draw[axis] (0,0) -- ++({cos(\alphax)*1.35},{sin(\alphax)*1.35})
+       node[lab, above right=-1pt] {$x$};
+    \draw[axis] (0,0) -- ++({cos(\alphay)*1.45},{sin(\alphay)*1.45})
+       node[lab, above=2pt] {$y$};
+    \draw[axis] (0,0) -- ++({cos(\tiltz)*\lunghezza*1.1},{sin(\tiltz)*\lunghezza*1.1})
+       node[lab, right=1pt] {$z$};
+
+    % guida lungo z
+    \draw[guide] (0,0) -- ++({\lunghezza*cos(\tiltz)},{\lunghezza*sin(\tiltz)});
+
+    % Onda polarizzata verticalmente: oscillazione lungo y
+    \draw[waveV]
+      plot[domain=0:\lunghezza, samples=360, variable=\t, smooth]
+      ({\t*cos(\tiltz) + \amp*sin(\phase + 360*\nper*\t/\lunghezza)*cos(\alphay)},
+       {\t*sin(\tiltz) + \amp*sin(\phase + 360*\nper*\t/\lunghezza)*sin(\alphay)});
+
+    % didascalia
+    \node[black] at ({\lunghezza*cos(\tiltz)}, {-4.2}) {Onda polarizzata verticalmente};
+  \end{scope}
+\end{tikzpicture}

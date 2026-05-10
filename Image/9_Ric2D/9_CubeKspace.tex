@@ -1,0 +1,27 @@
+\begin{tikzpicture}[ scale=3]
+
+% Dimensioni del cubo
+\def\a{1}
+
+% Colore del cubo
+\filldraw[fill=cyan!25, draw=black]
+  (0,0,0) -- (\a,0,0) -- (\a,\a,0) -- (0,\a,0) -- cycle;
+\filldraw[fill=cyan!25, draw=black]
+  (0,0,0) -- (0,\a,0) -- (0,\a,\a) -- (0,0,\a) -- cycle;
+\filldraw[fill=cyan!25, draw=black]
+  (0,0,0) -- (\a,0,0) -- (\a,0,\a) -- (0,0,\a) -- cycle;
+\filldraw[fill=cyan!25, draw=black]
+  (\a,\a,\a) -- (0,\a,\a) -- (0,0,\a) -- (\a,0,\a) -- cycle;
+\filldraw[fill=cyan!25, draw=black]
+  (\a,\a,\a) -- (\a,0,\a) -- (\a,0,0) -- (\a,\a,0) -- cycle;
+\filldraw[fill=cyan!25, draw=black]
+  (\a,\a,\a) -- (\a,\a,0) -- (0,\a,0) -- (0,\a,\a) -- cycle;
+
+% Assi k
+\draw[->, thick, red]   (0.5,0.5,0.5) -- (1.4,0.5,0.5) node[above] {$k_y$};
+\draw[->, thick, green!70!black]
+                       (0.5,0.5,0.5) -- (0.5,1.4,0.5) node[above] {$k_z$};
+\draw[->, thick, blue]  (0.5,0.5,0.5) -- (0.5,0.5,1.4) node[left] {$k_x$};
+
+
+\end{tikzpicture}

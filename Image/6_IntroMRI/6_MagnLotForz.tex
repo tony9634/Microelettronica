@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.1]
+
+% Assi
+\draw[->, very thick] (0,0) -- (0,5) node[above] {$M_z$};
+\draw[->, very thick] (0,0) -- (8,0) node[right] {$t$};
+
+% Linea M0
+\node[left] at (0,3.8) {$M_0$};
+\draw[dashed, thick] (0,3.8) -- (7.5,3.8);
+
+% Curva di rilassamento longitudinale
+\draw[thick]
+  plot[smooth, domain=0:7.5]
+  (\x, {3.8*(1-exp(-\x/2.2))});
+
+% Freccia verticale a destra (come nell'immagine)
+\draw[->, thick, red] (8.3,0.1) -- (8.3,5) node[above]{$B_0$};
+
+\end{tikzpicture}

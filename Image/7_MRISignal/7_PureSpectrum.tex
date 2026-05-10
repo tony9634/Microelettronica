@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=stealth] % Utilizza frecce in stile "stealth" per un aspetto più pulito
+
+    % --- Impostazioni dei colori ---
+    \def\axiscolor{black}
+    \def\deltacolor{red!90!black}
+
+    % --- Coordinate dei Punti Chiave ---
+    % Definiamo dei punti per posizionare le delta e le etichette
+    % in modo simmetrico e pulito.
+    \coordinate (Origin) at (0,0);
+    \coordinate (DeltaPos) at (3.5,0); % Posizione orizzontale della delta positiva
+    \coordinate (DeltaNeg) at (-3.5,0); % Posizione orizzontale della delta negativa
+
+    % --- Assi ---
+    \draw[thick, ->, \axiscolor] (-5.5,0) -- (5.5,0) node[below right] {\LARGE $\omega$}; % Asse ω
+    \draw[thick, ->, \axiscolor] (Origin) -- (0,5.5) node[left=1pt] {\LARGE $S(\omega)$}; % Asse S(ω)
+
+    % --- Delta di Dirac (Frecce Rosse) ---
+    % La delta positiva
+    \draw[ultra thick, ->, \deltacolor] (DeltaPos) -- ++(0,3.5);
+    % La delta negativa
+    \draw[ultra thick, ->, \deltacolor] (DeltaNeg) -- ++(0,3.5);
+
+    % --- Etichette Matematiche ---
+    % Etichetta sotto la delta positiva
+    \node[below=2pt, \axiscolor, font=\LARGE] at (DeltaPos) {$\omega_0 + \delta\omega_0$};
+    
+    % Etichetta sotto la delta negativa
+    \node[below=2pt, \axiscolor, font=\LARGE] at (DeltaNeg) {$-\omega_0 - \delta\omega_0$};
+
+\end{tikzpicture}

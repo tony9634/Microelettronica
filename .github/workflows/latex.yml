@@ -1,0 +1,77 @@
+name: Build LaTeX PDF
+
+on:
+  workflow_dispatch: # esecuzione manuale dalla UI di GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ✅ Creazione directory per evitare warning nel caching
+      - name: Prepare cache directories
+        run: |
+          mkdir -p ~/.texlive ~/.texmf-var ~/.texmf-config
+
+      - name: Cache TeX Live
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.texlive
+            ~/.texmf-var
+            ~/.texmf-config
+          key: ${{ runner.os }}-texlive-2025
+
+      - name: Install TeX Live
+        run: sudo apt-get update && sudo apt-get install -y texlive-full latexmk biber
+
+      - name: Create output folder
+        run: mkdir -p output
+
+      - name: Compile PDF Final
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          ls -l
+          cp main.pdf output/main_final.pdf
+
+      # ✅ Estrazione warning, info e errori
+      - name: Extract LaTeX warnings, info, and errors
+        run: |
+          if [ -f main.log ]; then
+            grep -E "LaTeX Warning|Package|Output written|! |Error" main.log > latex_warnings_info_errors.txt
+          else
+            echo "No log file found" > latex_warnings_info_errors.txt
+          fi
+
+      # ✅ Upload del file con warning + errori come artifact
+      - name: Upload warnings, info, and errors
+        uses: actions/upload-artifact@v4
+        with:
+          name: latex-warnings-info-errors
+          path: latex_warnings_info_errors.txt
+
+      # ✅ Fail se ci sono errori
+      - name: Fail if errors found
+        run: |
+          if grep -q "! " main.log; then
+            echo "❌ Errors detected in LaTeX compilation"
+            exit 1
+          fi
+
+      - name: Upload PDF Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-pdfs
+          path: output/
+      - name: Commit compiled PDF
+        run: |
+          git config user.name "GitHub Action"
+          git config user.email "actions@github.com"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}"

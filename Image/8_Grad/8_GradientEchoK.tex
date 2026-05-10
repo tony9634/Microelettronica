@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm, y=1cm, line width=1pt]
+
+  % --- COORDINATE VERTICALI ---
+  \def\yRF{4}
+  \def\yGz{2}
+  \def\yk{0}
+
+  % --- TRACCIA RF ---
+  \node[anchor=east] at (-0.5, \yRF) {$RF$};
+  \draw (-0.5, \yRF) -- (1, \yRF) -- (1, \yRF+1) -- (2.5, \yRF+1) -- (2.5, \yRF) -- (7.5, \yRF);
+  \node[above] at (1.75, \yRF+1) {\Large $\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+  % --- TRACCIA Gz(t) ---
+  \node[anchor=east] at (-0.5, \yGz) {$G_z\!\left(t\right)$};
+  \draw (-0.5, \yGz) -- (4, \yGz) -- (4, \yGz-0.8) -- (5.5, \yGz-0.8) -- (5.5, \yGz) -- (7.5, \yGz);
+  
+  % Etichette Gz
+  \node[above] at (4, \yGz) {$t_1$};
+  \node[above] at (5.5, \yGz) {$t_2$};
+  \node[left] at (4, \yGz-0.8) {$-G_z$};
+
+  % --- TRACCIA k ---
+  \node[anchor=east] at (-0.5, \yk) {$k$};
+  \draw (-0.5, \yk) -- (4, \yk) -- (5.5, \yk-1) -- (7.5, \yk-1);
+
+  % --- LINEE DI ALLINEAMENTO (TRATTEGGIATE) ---
+  \draw[dashed, thin] (1.75, \yRF+1) -- (1.75, \yGz) node[below] {$t_0$};
+  \draw[dashed, thin] (4, \yGz) -- (4, \yk);
+  \draw[dashed, thin] (5.5, \yGz) -- (5.5, \yk-1);
+
+\end{tikzpicture}

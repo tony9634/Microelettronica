@@ -1,0 +1,39 @@
+\begin{tikzpicture}[thick]
+
+% Livelli verticali
+\def\rfy{2}
+\def\gzy{0}
+
+% RF baseline
+\draw (-1,\rfy) -- (1,\rfy);
+\draw (3,\rfy) -- (9,\rfy);
+
+% RF pulse (rectangle)
+\draw (1,\rfy) -- (1,3) -- (3,3) -- (3,\rfy);
+
+% Label RF
+\node[left] at (-1,\rfy) {$RF$};
+
+% pi/2 label
+\node at (2,3.7) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+% dashed vertical line at t0
+\draw[dashed] (2,3) -- (2,\gzy-1);
+\node at (2,-1.5) {$t_0$};
+
+% Gz baseline
+\draw (-1,\gzy) -- (5,\gzy);
+\draw (7,\gzy) -- (9,\gzy);
+
+% Negative gradient pulse
+\draw (5,\gzy) -- (5,-1) -- (7,-1) -- (7,\gzy);
+
+% Labels Gz
+\node[left] at (-1,\gzy) {$G_z(t)$};
+\node at (6,-1.5) {$-G_z$};
+
+% t1 and t2
+\node at (5,0.5) {$t_1$};
+\node at (7,0.5) {$t_2$};
+
+\end{tikzpicture}

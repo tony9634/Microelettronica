@@ -1,0 +1,43 @@
+\begin{tikzpicture}[
+  scale=2.2,
+  line cap=round,
+  >={Stealth[length=3.3mm,width=2mm]}, % CORRETTO
+  every node/.style={font=\normalsize}
+]
+% --- Colori fedeli ---
+\definecolor{axisblue}{RGB}{69,114,196}
+\definecolor{dashblue}{RGB}{31,73,125}
+\definecolor{vecred}{RGB}{220,50,47}
+\definecolor{vecgold}{RGB}{193,139,25}
+\definecolor{vecblue}{RGB}{70,130,180}
+
+
+% Assi principali
+\draw[->, very thick, axisblue] (0,0) -- (2.2,0) node[below right=2pt] {$y'$};
+\draw[->, very thick, axisblue] (0,0) -- (0,2.2) node[above] {$z$};
+\draw[->, ultra thick, vecblue] (0,0) -- (-0.72,-0.95)
+  node[below left=2pt] {$x'$};
+% Punto origine
+\fill[vecred] (0,0) circle (1.3pt);
+
+% Vettori
+\draw[->, ultra thick, vecred] (0,0) -- (-0.48,-0.65) node[pos=0.5, right] {$B_{1}$};
+\draw[->, ultra thick, vecgold] (0,0) -- (-1.5,-0.1);
+
+
+% ---- ELLISSE con effetto 3D ----
+% Centro spostato indietro lungo x'
+\coordinate (C) at (-0.72,-0.95);
+
+% Rotazione per seguire x', proporzioni per prospettiva
+\begin{scope}[rotate around={-45:(C)}]
+  % Ellisse principale
+  \draw[
+    thick,
+    dashblue,
+    dash pattern=on 6pt off 4pt
+  ] (C) ellipse [x radius=1.15, y radius=0.45];
+
+\end{scope}
+
+\end{tikzpicture}

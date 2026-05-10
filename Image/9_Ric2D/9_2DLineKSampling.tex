@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=stealth]
+
+    % Grid and lines
+    \foreach \y in {-3,-2,...,3} {
+        \draw (-5, \y) -- (5, \y);
+    }
+
+    % Axes
+    \draw[->, red, very thick] (-5, 0) -- (5.5, 0) node[right, black] {$k_x$};
+    \draw[->, red, very thick] (0, -3.5) -- (0, 3.5) node[above, black] {$k_y$};
+
+    % Line numbers
+    \node[anchor=south east] at (5, 3) {7};
+    \node[anchor=south east] at (5, 2) {5};
+    \node[anchor=south east] at (5, 1) {3};
+    \node[anchor=south east] at (5, 0) {1};
+    \node[anchor=south east] at (5, -1) {2};
+    \node[anchor=south east] at (5, -2) {4};
+    \node[anchor=south east] at (5, -3) {6};
+
+\end{tikzpicture}

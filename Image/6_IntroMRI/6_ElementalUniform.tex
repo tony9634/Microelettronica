@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=3, x={(1cm,0cm)}, y={(0.5cm,0.2cm)}, z={(0cm,1cm)}]
+    % Assi con prospettiva
+    \draw[->, very thick] (0,0,0) -- (1.2,0,0) node[below left] {$x$};
+    \draw[->, very thick] (0,0,0) -- (0,2.8,0) node[below right] {$y$};
+    \draw[->, very thick] (0,0,0) -- (0,0,1.2) node[above] {$z$};
+
+    % Cubo con prospettiva
+    \fill[gray!50] (0.3,0.3,0) -- (0.8,0.3,0) -- (0.8,0.8,0) -- (0.3,0.8,0) -- cycle; % base
+    \fill[gray!70] (0.3,0.3,0) -- (0.3,0.3,0.5) -- (0.8,0.3,0.5) -- (0.8,0.3,0) -- cycle; % lato
+    \fill[gray!80] (0.8,0.3,0) -- (0.8,0.3,0.5) -- (0.8,0.8,0.5) -- (0.8,0.8,0) -- cycle; % lato
+
+    % Frecce B0 con prospettiva
+    \draw[->, thick, blue] (0.4,0.4,0.5) -- (0.4,0.4,1);
+    \draw[->, thick, blue] (0.55,0.55,0.5) -- (0.55,0.55,1);
+    \draw[->, thick, blue] (0.7,0.7,0.5) -- (0.7,0.7,1);
+
+    % Etichetta B0
+    \node at (0.55,0.55,1.1) {$\mathbf{B_0}$};
+\end{tikzpicture}

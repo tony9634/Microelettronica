@@ -1,0 +1,42 @@
+% =========================
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=9.2cm,
+        height=8.5cm,
+        view={-35}{30},
+        axis on top,
+        grid=major,
+        grid style={dashed,gray!60},
+        xlabel={$x\,[\mathrm{cm}]$},
+        ylabel={$y\,[\mathrm{cm}]$},
+        zlabel={$B_y\,[\mathrm{T}]$},
+        xmin=-30, xmax=20,
+        ymin=-30, ymax=30,
+        zmin=0.1930, zmax=0.1945,
+        ticklabel style={font=\scriptsize},
+        label style={font=\footnotesize},
+        colormap/jet,
+        samples=41,
+        domain=-30:20,
+        y domain=-30:30,
+        % asse tratteggiato stile wireframe simile
+        mesh/ordering=y varies
+      ]
+        % Superficie tipo sella con lieve pendenza per imitare il profilo
+        % Valori centrati intorno a ~0.194 T come nel riferimento
+        \addplot3[
+          surf, shader=interp, opacity=0.95
+        ]
+        ({x},{y},{
+          0.1940
+          + 0.00080*(x/20)^2   % contribuzione parabolica in x
+          - 0.00085*(y/30)^2   % contribuzione parabolica in y (sella)
+          + 0.00020*(x/20)     % lieve inclinazione in x
+          - 0.00010*(y/30)     % lieve inclinazione in y
+        });
+
+        % Annotazione "saddle point" vicino all'origine
+        \node[anchor=south west,font=\scriptsize] at (axis cs:0,0,0.1940) {Saddle point};
+        \draw[->,very thin] (axis cs:0,0,0.1940) -- (axis cs:2,3,0.1945);
+      \end{axis}
+    \end{tikzpicture}

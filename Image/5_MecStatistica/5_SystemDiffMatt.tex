@@ -1,0 +1,100 @@
+\begin{tikzpicture}[scale=1.05]
+
+% Seed per la casualità (cambialo o commentalo per variare a ogni compilazione)
+\pgfmathsetseed{12345}
+
+% Macro: scia casuale attorno a (x,y)
+% Uso: \randomtrail{xc}{yc}{n_steps}{step_mean}{step_jitter}{radius}{color}
+% - n_steps >= 1
+\newcommand{\randomtrail}[7]{%
+  % Parametri
+  \pgfmathsetmacro{\trailN}{#3}%
+  \pgfmathsetmacro{\trailR}{#6}%
+  \pgfmathsetmacro{\trailMean}{#4}%
+  \pgfmathsetmacro{\trailJit}{#5}%
+  % Posizione corrente
+  \pgfmathsetmacro{\xcurr}{#1}%
+  \pgfmathsetmacro{\ycurr}{#2}%
+  % Disegna le tracce fantasma: cammino casuale a ritroso
+  \pgfmathtruncatemacro{\trailNi}{\trailN}%
+  \foreach \k in {1,...,\trailNi}{%
+    \pgfmathsetmacro{\ang}{360*rand}%
+    \pgfmathsetmacro{\step}{\trailMean + \trailJit*(rand - 0.5)}%
+    \pgfmathsetmacro{\dx}{\step*cos(\ang)}%
+    \pgfmathsetmacro{\dy}{\step*sin(\ang)}%
+    \pgfmathsetmacro{\xcurr}{\xcurr - \dx}%
+    \pgfmathsetmacro{\ycurr}{\ycurr - \dy}%
+    \pgfmathsetmacro{\op}{0.65*(1 - (\k-1)/(\trailN))}%
+    \fill[#7,opacity=\op] (\xcurr,\ycurr) circle (\trailR);%
+  }%
+  % Punto attuale pieno
+  \fill[#7] (#1,#2) circle (\trailR);%
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --- PRIMA DEL CONTATTO ---
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\node at (4,3.6) {\Large (a) $t<0$};
+
+% Sistemi separati
+\draw[thick] (0,0) rectangle (4,3);
+\draw[thick] (4,0) rectangle (8,3);
+
+% Setto
+\draw[very thick] (4,0) -- (4,3);
+
+% Etichette
+\node at (2,-0.4) {Sistema A};
+\node at (6,-0.4) {Sistema B};
+
+% Particelle con scie casuali: \randomtrail{x}{y}{N}{mean}{jitter}{r}{color}
+\randomtrail{0.8}{0.8}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{1.4}{1.0}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{2.2}{0.9}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{1.6}{1.6}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{2.6}{1.3}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{1.0}{2.2}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{2.2}{2.3}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{3.1}{2.0}{3}{0.12}{0.06}{0.08}{blue}
+
+\randomtrail{5.7}{1.4}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{6.5}{1.9}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{7.2}{1.2}{3}{0.12}{0.06}{0.08}{blue}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --- DOPO IL CONTATTO ---
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{scope}[yshift=-4.8cm]
+
+\node at (4,3.6) {\Large (b) $t>0$};
+
+% Sistema unico
+\draw[thick] (0,0) rectangle (8,3);
+
+% Interruttore nel setto (vincolo rimosso)
+\draw[very thick] (4,2.0) -- (4,3.0);
+\draw[very thick] (4,1.3) -- (4.5,2.0);
+\draw[thick,->]
+    (4.0, 1.828) to[out=45,in=79] (4.5, 1.471) ;
+\draw[very thick] (4,0) -- (4,1.3);
+
+% Etichette
+\node at (2,-0.4) {Sistema A};
+\node at (6,-0.4) {Sistema B};
+\node at (1,2.6) {$\left(T, \mu\right)$};
+
+% Particelle diffuse con scie casuali
+\randomtrail{0.9}{1.0}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{1.7}{1.4}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{2.6}{1.1}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{3.4}{2.1}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{4.1}{1.3}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{4.9}{1.9}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{5.8}{1.1}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{6.6}{1.6}{3}{0.12}{0.06}{0.08}{blue}
+\randomtrail{7.3}{2.0}{3}{0.12}{0.06}{0.08}{blue}
+
+\end{scope}
+
+\end{tikzpicture}

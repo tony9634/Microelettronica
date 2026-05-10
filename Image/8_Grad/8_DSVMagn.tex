@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=stealth, font=\small]
+
+    % --- Disegno del Giogo (C-shape yoke) ---
+    \draw[thick] (-3, 3) -- (1, 3) -- (3, 2) -- (3, -2) -- (1, -3) -- (-3, -3) -- 
+                 (-3, -2.5) -- (0.5, -2.5) -- (0.5, 2.5) -- (-3, 2.5) -- cycle;
+
+    % --- Pezzi polari (Magneti principali) ---
+    % Superiore
+    \draw[thick] (-3, 2.4) rectangle (0.4, 1.4);
+    % Inferiore
+    \draw[thick] (-3, -2.4) rectangle (0.4, -1.4);
+
+    % --- Piastre di Shimming (Shimming plates) ---
+    % Superiore (con tratteggio interno per simulare la texture dell'immagine)
+    \draw[thick, fill=gray!20] (-2.8, 1.4) rectangle (0.2, 1.2);
+    \foreach \x in {-2.7,-2.5,...,0.1}
+        \draw[ultra thin] (\x, 1.4) -- (\x, 1.2);
+        
+    % Inferiore
+    \draw[thick, fill=gray!20] (-2.8, -1.4) rectangle (0.2, -1.2);
+    \foreach \x in {-2.7,-2.5,...,0.1}
+        \draw[ultra thin] (\x, -1.4) -- (\x, -1.2);
+
+    % --- DSV (Diameter Spherical Volume) ---
+    \draw[thick, dashed] (-1.3, 0) circle (0.6);
+
+    % --- Etichette e Frecce ---
+    
+    % Shimming plate
+    \draw[<-] (-2.7, 1.3) -- (-3.5, 1.8) node[left, yshift=5pt] {Shimming plate};
+    \draw[<-] (-2.7, -1.3) -- (-3.5, 1.8); % Seconda freccia che parte dallo stesso testo
+
+    % DSV
+    \draw[<-] (-0.75, 0.2) -- (1.5, 0.5) node[right] {DSV};
+
+\end{tikzpicture}

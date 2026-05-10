@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=stealth, line width=1.2pt]
+
+    % --- CONFIGURAZIONE ---
+    \def\radius{2.5}       % Raggio del DSV
+    \def\ext{4.5}          % Estensione asse z
+    \def\amp{2.2}          % Ampiezza verticale della funzione
+    
+    % 1. DISEGNO DEL DSV (Cerchio)
+    \draw[black, line width=1.5pt] (0,0) circle (\radius);
+
+    % 2. ASSE Z (Linea blu orizzontale)
+    \draw[->, black] (-\ext, 0) -- (\ext, 0) node[right, black] {$z$};
+
+    % 3. ETICHETTE z1 e z2 (punti di intersezione)
+    \node[below left] at (-\radius, 0) {$z_1$};
+    \node[below right] at (\radius, 0) {$z_2$};
+
+    % 4. FUNZIONE Gz (Lineare nel DSV, curva fuori)
+    % Definiamo i punti di transizione sulla circonferenza (a 45 gradi per semplicità)
+    \coordinate (A) at ({-0.7*\radius}, {-0.7*\radius});
+    \coordinate (B) at ({0.7*\radius}, {0.7*\radius});
+
+    \draw[blue!50!black] 
+        % Tratto non lineare a sinistra
+        (-\ext, -\amp) to[out=0, in=225] (A)
+        % TRATTO LINEARE (all'interno del DSV)
+        -- (B) 
+        % Tratto non lineare a destra
+        to[out=45, in=180] (\ext, \amp)
+        node[above left] {$G_z$};
+
+    % Opzionale: punti di controllo per evidenziare la linearità
+    \fill[red] (A) circle (1.5pt);
+    \fill[red] (B) circle (1.5pt);
+
+\end{tikzpicture}

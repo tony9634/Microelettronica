@@ -1,0 +1,52 @@
+\begin{tikzpicture}[x=1cm, y=1cm, line width=1pt, >=stealth]
+
+  % --- COORDINATE TEMPORALI ---
+  \def\xStart{0}
+  \def\xRFs{1.5} \def\xRFe{3} \def\xTzero{2.25}
+  \def\xTone{4.5} \def\xTtwo{6}
+  \def\xTthree{7.5} \def\xTe{9} \def\xTfour{11}
+  \def\xEnd{13}
+
+  % --- LIVELLI VERTICALI ---
+  \def\yRF{7}
+  \def\yGz{4}
+  \def\yk{1}
+
+  % --- TRACCIA RF ---
+  \node[anchor=east] at (-0.2, \yRF) {$RF$};
+  \draw (\xStart, \yRF) -- (\xRFs, \yRF) -- (\xRFs, \yRF+1) -- (\xRFe, \yRF+1) -- (\xRFe, \yRF) -- (\xEnd, \yRF);
+  \node[above] at (\xTzero, \yRF+1) {\Large $\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+  % --- TRACCIA Gz(t) ---
+  \node[anchor=east] at (-0.2, \yGz) {\textbf{$G_z\!\left(t\right)$}};
+  \draw (\xStart, \yGz) -- (\xTone, \yGz) 
+        -- (\xTone, \yGz-1) node[below left] {$-G_z$} -- (\xTtwo, \yGz-1) -- (\xTtwo, \yGz) 
+        -- (\xTthree, \yGz) node[above left, yshift=20pt] {$G_z$}
+        -- (\xTthree, \yGz+1) -- (\xTfour, \yGz+1) -- (\xTfour, \yGz) 
+        -- (\xEnd, \yGz);
+  
+  \node[above] at (\xTone, \yGz) {$t_1$};
+  \node[above] at (\xTtwo, \yGz) {$t_2$};
+  \node[below left] at (\xTthree, \yGz) {$t_3$};
+  \node[below right] at (\xTfour, \yGz) {$t_4$};
+
+  % --- TRACCIA k ---
+  \node[anchor=east] at (-0.2, \yk) {\textbf{$k$}};
+  \draw (\xStart, \yk) -- (\xTone, \yk) -- (\xTtwo, \yk-1.5) -- (\xTthree, \yk-1.5) -- (\xTfour, \yk+0.5) -- (\xEnd, \yk+0.5);
+  
+  % Annotazioni matematiche su k
+  \node[above] at (\xTzero, \yk) {0};
+  \node[below left] at (\xTone+0.5, \yk-0.8) {$-\dfrac{\gamma}{2\pi} G_z\!\left(t-t_1\right)$};
+  \node[below] at (\xTtwo+0.8, \yk-1.5) {$-\dfrac{\gamma}{2\pi} G_z \!\left(t_2-t_1\right)$};
+  \node[below right] at (\xTthree+1.4, \yk-0.5) {$\dfrac{\gamma}{2\pi} G_z \!\left(t-t_3\right) - \dfrac{\gamma}{2\pi} G_z\!\left(t_2-t_1\right)$};
+  \node[below right] at (\xEnd+0.1, \yk+1) {$\dfrac{\gamma}{2\pi} G_z \!\left(t_4-t_3\right) -  G_z \!\left(t_2-t_1\right)$};
+
+  % --- LINEE TRATTEGGIATE ---
+  \draw[dashed, thin] (\xTzero, \yRF+1) -- (\xTzero, \yGz-0.2) node[below] {$t_0$};
+  \draw[dashed, thin] (\xTone, \yGz) -- (\xTone, \yk);
+  \draw[dashed, thin] (\xTtwo, \yGz) -- (\xTtwo, \yk-1.5);
+  \draw[dashed, thin] (\xTthree, \yGz+1) -- (\xTthree, \yk-1.5);
+  \draw[dashed, thin] (\xTe, \yGz+1) -- (\xTe, \yk-0.5) node[above right, xshift=-20pt] {$T_E$};
+  \draw[dashed, thin] (\xTfour, \yGz+1) -- (\xTfour, \yk+0.5);
+
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+  %--- Stile/Colori ---
+  \definecolor{myblue}{RGB}{58,107,192}
+  \tikzset{
+    linea/.style={line width=2.8pt, myblue},
+    frecciaUp/.style={line width=2.8pt, -{Stealth[length=6pt,width=8pt]}, myblue},
+    frecciaDown/.style={line width=2.8pt, {Stealth[length=6pt,width=8pt]}-, myblue},
+    % Per avere frecce piene "riempite", usiamo path con punta Stealth
+  }
+
+  %--- Parametri geometrici ---
+  \def\L{13.0}   % lunghezza linee orizzontali
+  \def\gap{4.0}  % distanza verticale tra le linee
+  \def\marg{0.4} % margine a sinistra dalle etichette
+
+  %--- Linee orizzontali ---
+  % linea superiore (y = gap/2) e inferiore (y = -gap/2)
+  \draw[linea] (0,  \gap/2) -- (\L,  \gap/2);
+  \draw[linea] (0, -\gap/2) -- (\L, -\gap/2);
+
+  %--- Etichette N^+ e N^- a sinistra ---
+  \node[anchor=east] at (-\marg,  \gap/2) {$\mathbf{N^+}$};
+  \node[anchor=east] at (-\marg, -\gap/2) {$\mathbf{N^-}$};
+
+  %--- Freccia verso l'alto con etichetta W_{-\to+} ---
+  % Posizioni orizzontali scelte per ricordare l'immagine (sinistra la freccia su, destra la giù)
+  \def\xLeft{4.2}
+  \def\xRight{9.1}
+  \def\arrowH{2.4} % altezza frecce
+
+  % Freccia che va da sotto a sopra
+  \draw[frecciaUp] (\xLeft, -\gap/2+0.4) -- (\xLeft,  \gap/2-0.4);
+  \node[anchor=west] at (\xLeft+0.5, 0) {$W_{-\to+}$};
+
+  %--- Freccia verso il basso con etichetta W_{+\to-} ---
+  \draw[frecciaDown] (\xRight, -\gap/2+0.4) -- (\xRight,  \gap/2-0.4);
+  \node[anchor=west] at (\xRight+0.5, 0) {$W_{+\to-}$};
+
+\end{tikzpicture}

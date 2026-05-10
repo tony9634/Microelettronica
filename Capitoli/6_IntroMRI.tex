@@ -1,0 +1,3102 @@
+\chapter{Fondamenti di risonanza magnetica}\label{blx:IntroMRI\therefsection}
+
+\section{Diverse metodiche di imaging}\label{diverse-metodiche-di-imaging}
+
+Dal punto di vista strutturale, i macchinari per risonanza magnetica (\textit{Magnetic Resonance Imaging}, MRI), tomografia computerizzata (\textit{Computed Tomography}, CT) e tomografia a emissione di positroni (\textit{Positron Emission Tomography}, PET) presentano un'estetica simile, basata su un'apertura circolare in cui trasla un \textbf{tavolo porta-paziente} mobile (\autoref{fig:SalaScanner}). Tuttavia, la tecnologia interna e la terminologia specifica differiscono significativamente:
+
+\begin{itemize}[noitemsep]
+    \item Il \textbf{gantry} della CT e della PET ospita componenti rotanti (tubo radiogeno e rilevatori nella CT) o corone statiche di rilevatori (scintillatori accoppiati a fotomoltiplicatori o SiPM nella PET);
+    \item Nella \textbf{MRI}, la struttura è definita \textbf{bore} (o tunnel): è statica e contiene il magnete primario superconduttore, le bobine di gradiente per la codifica spaziale e le bobine a radiofrequenza (RF) per l'eccitazione dei nuclei \cite{BrownMRI}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.2547, max width=\textwidth, keepaspectratio}
+\includegraphics{media/6_IntroMRI/6_MRI_scannerPhoto.png}
+\end{adjustbox}
+\caption{Tipica struttura di una strumentazione di imaging}
+\label{fig:SalaScanner}
+\end{figure}
+
+Le metodiche si distinguono per il principio fisico, il rischio radiologico e il tipo di informazione prodotta:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{CT (Imaging morfologico)}: sfrutta \textbf{radiazioni ionizzanti} (raggi X). Il segnale dipende dall'attenuazione del fascio, proporzionale alla \textbf{densità elettronica} dei tessuti (espressa in unità Hounsfield). L'osso, avendo alta densità, attenua fortemente la radiazione (iperdenso), offrendo un dettaglio superiore per le strutture scheletriche, mentre il parenchima polmonare appare ipodenso;
+    \item \textbf{MRI (Imaging multiparametrico)}: metodica \textbf{non ionizzante} che sfrutta la precessione dei nuclei di idrogeno (protoni) in un campo magnetico statico ($B_0$). Questo è l'esame di elezione per il contrasto dei \textbf{tessuti molli}. L'osso corticale appare ipointenso (nero) non solo per la bassa densità protonica, ma anche per i tempi di rilassamento trasversale ($T_2$) estremamente brevi dei solidi, mentre il midollo osseo e i tessuti ricchi d'acqua o grasso mostrano un segnale elevato;
+    \item \textbf{PET (Imaging molecolare/funzionale)}: rileva la distribuzione di un \textbf{radiofarmaco} (es. \ce{^{18}F-FDG}). Il radionuclide decade emettendo un positrone che, annichilandosi con un elettrone, produce due fotoni $\gamma$ da $\SI{511}{\kilo\electronvolt}$ emessi a circa $\SI{180}{\degree}$. Il sistema rileva queste coincidenze per mappare l'attività metabolica (es. il consumo di glucosio).
+\end{itemize}
+
+\subsection{Integrazione e applicazioni cliniche}
+
+La moderna diagnostica predilige sistemi ibridi come la \textbf{PET-CT} (o la più rara PET-MRI). In questi sistemi, l'immagine funzionale della PET, intrinsecamente povera di dettagli anatomici, viene co-registrata con la mappa morfologica della CT per localizzare con precisione millimetrica l'accumulo del tracciante. La MRI si distingue come l'unica tecnica in grado di fornire dettagli anatomici e funzionali (\textbf{fMRI}) simultaneamente. In neurologia, la fMRI sfrutta l'effetto \textbf{BOLD} (\textit{Blood Oxygenation Level Dependent}): l'attivazione neuronale richiama sangue ossigenato (diamagnetico), la conseguente riduzione locale di deossiemoglobina (paramagnetica) mitiga le disomogeneità del campo magnetico, aumentando il segnale MRI nelle aree coinvolte in compiti cognitivi o motori.
+
+\subsection{Sicurezza e limiti operativi}
+
+L'impiego delle diverse metodiche richiede valutazioni di rischio e protocolli di sicurezza distinti:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Radiazioni e dose}: la CT e la PET utilizzano \textbf{radiazioni ionizzanti}; il rischio è principalmente di tipo stocastico (probabilistico). Mentre nella CT la dose è erogata da una sorgente esterna radiogena, la PET comporta una dose interna dovuta al radiofarmaco, rendendo il paziente una sorgente radiante attiva per alcune ore post-esame. Sebbene l'emivita del \ce{^18F} sia di $\SI{110}{\minute}$, per ragioni di radioprotezione si consiglia solitamente cautela per $\SI{24}{\hour}$, per includere l'escrezione biologica completa. La MRI non utilizza radiazioni ionizzanti, ma richiede il monitoraggio del \textbf{SAR} (\textit{Specific Absorption Rate}) per prevenire il riscaldamento dei tessuti indotto dagli impulsi RF;
+    \item \textbf{Controindicazioni e rischi meccanici}: la MRI presenta le restrizioni più rigorose. Questa tecnica è preclusa a pazienti con dispositivi medici non compatibili (\textit{MRI Unsafe}) come vecchi modelli di pacemaker, clip intracraniche ferromagnetiche o frammenti metallici intraoculari. 
+    
+    Oltre all'effetto proiettile dovuto al campo $B_0$, le rapide variazioni dei gradienti di campo e degli impulsi a RF possono indurre correnti parassite nei conduttori (sia oggetti metallici esterni, sia tessuti biologici del corpo umano come il sangue), con rischio di interferenze elettroniche o ustioni;
+    \item \textbf{Tempistiche e gestione dei costi}: la CT è estremamente rapida (scansioni \textit{total body} in meno di $\SI{10}{\second}$), rendendola il \textit{gold standard} per l'emergenza-urgenza (traumi, sospetto ictus emorragico). Al contrario, MRI e PET richiedono tempi lunghi ($\SIrange{20}{45}{\minute}$), risultando vulnerabili agli \textbf{artefatti da movimento}. I costi operativi della MRI sono elevati anche a causa della manutenzione dei sistemi criogenici (elio liquido) necessari per la superconduttività, soggetti al rischio di \textit{quench}.
+\end{enumerate}
+
+In sintesi, mentre la CT rimane fondamentale per lo \textit{screening} rapido e l'imaging del tessuto osseo, la MRI è l'indagine d'elezione per la neurologia e i tessuti molli grazie all'elevato contrasto intrinseco. La PET rimane insostituibile nell'imaging molecolare oncologico per la stadiazione e la valutazione della risposta precoce alle terapie antiblastiche.
+
+\section{Storia della risonanza magnetica}\label{storia-della-risonanza-magnetica}
+
+Le fondamenta della risonanza magnetica poggiano sulla scoperta dello spin. L'esperimento di \textbf{Stern e Gerlach} (1922) dimostrò che il momento angolare atomico è quantizzato, potendo assumere solo orientazioni discrete nello spazio rispetto a un campo magnetico esterno.  Sebbene l'esperimento originale riguardasse lo spin elettronico, esso fornì il quadro teorico per la successiva comprensione dello spin nucleare.
+
+Negli anni '30, \textbf{Isidor Isaac Rabi} riuscì a misurare per la prima volta il momento magnetico nucleare tramite fasci molecolari, lavoro che gli valse il Nobel nel 1944. La vera svolta avvenne però nel 1946, quando \textbf{Felix Bloch} (alla Stanford) e \textbf{Edward Purcell} (a Harvard) osservarono indipendentemente il fenomeno della \textbf{risonanza magnetica nucleare} (\textit{Nuclear Magnetic Resonance} o NMR) in sistemi macroscopici, rispettivamente l'acqua e la paraffina.
+
+Bloch sviluppò le celebri \textbf{equazioni fenomenologiche} che descrivono l'evoluzione temporale della magnetizzazione $\vec{M}$ in presenza di un campo magnetico $\vec{B}$, introducendo i tempi di rilassamento longitudinale ($T_1$) e trasversale ($T_2$):
+
+\begin{equation}
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times \vec{B} - \dfrac{M_x\hat{\imath}_x + M_y\hat{\imath}_y}{T_2} - \dfrac{(M_z - M_0)\hat{\imath}_z}{T_1}
+\end{equation}
+
+Purcell, invece, si concentrò sulla spettroscopia NMR, dimostrando che la risonanza magnetica poteva essere utilizzata per analizzare la composizione chimica di sostanze complesse. Per questi contributi, Bloch e Purcell condivisero il Nobel per la Fisica nel 1952.
+
+Fino agli anni '70, l'NMR fu confinata alla spettroscopia chimica. Il passaggio all'imaging (MRI) fu innescato da due scoperte:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Raymond Damadian} (1971) dimostrò che i tempi di rilassamento NMR dei tessuti tumorali sono significativamente diversi da quelli dei tessuti sani, suggerendo un potenziale diagnostico medico;
+    \item \textbf{Paul Lauterbur} (1973) ebbe l'intuizione di applicare dei \textbf{gradienti di campo magnetico} spazialmente dipendenti. Sovrapponendo un gradiente al campo statico $B_0$, la frequenza di risonanza (frequenza di Larmor) diventa funzione della posizione ($\omega = \gamma B\left(x\right)$), permettendo di localizzare spazialmente il segnale. Questa tecnica permette di codificare la posizione spaziale degli spin, associando la frequenza di risonanza alla coordinata spaziale, rendendo possibile la ricostruzione di immagini bidimensionali.
+\end{itemize}
+
+Contrariamente ad alcuni aneddoti che citano un limone, la prima immagine storica di Lauterbur pubblicata su \textit{Nature} raffigurava due provette d'acqua da $\SI{1}{\milli\meter}$ di diametro. Il primo oggetto biologico analizzato fu una piccola vongola raccolta sulla spiaggia di Long Island.
+
+Successivamente, \textbf{Sir Peter Mansfield} perfezionò l'analisi matematica dei segnali (trasformata di Fourier) e introdusse la tecnica \textit{Echo Planar Imaging} (EPI), capace di acquisire immagini in frazioni di secondo. Per questi contributi rivoluzionari, Lauterbur e Mansfield ricevettero il Premio Nobel per la Medicina nel 2003 (escludendo Damadian, decisione che scatenò accese polemiche).
+
+Oggi, l'evoluzione tecnologica punta verso magneti a campo ultra-alto ($\SI{7}{\tesla}, \SI{11.7}{\tesla}$) per aumentare il rapporto segnale-rumore e verso l'integrazione dell'intelligenza artificiale per la ricostruzione accelerata delle immagini.
+
+La storia della MRI è riassunta in \autoref{fig:6_MRIHistory}.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.4681, max width=\textwidth, keepaspectratio}
+\input{Image/6_IntroMRI/6_MRIHistory}
+\end{adjustbox}
+\caption{Evoluzione storica della risonanza magnetica con anni alternati sulla linea temporale}
+\label{fig:6_MRIHistory}
+\end{figure}
+
+\section{Introduzione al principio di risonanza magnetica}\label{introduzione-al-principio-di-risonanza-magnetica}
+
+Il principio della risonanza magnetica nucleare (\textit{Nuclear Magnetic Resonance}, NMR), alla base dell'imaging a risonanza magnetica (\textit{Magnetic Resonance Imaging}, MRI), si fonda sulle proprietà magnetiche di specifici nuclei con spin nucleare non nullo (tipicamente con numero di massa o numero atomico dispari), i quali possiedono un momento angolare intrinseco (spin) non nullo. In presenza di tale momento angolare, il nucleo agisce come un dipolo magnetico, con momento magnetico $\vec{\mu}$ proporzionale al proprio spin $\vec{I}$ tramite una costante di proporzionalità nota come rapporto giromagnetico $\gamma$.
+
+In ambito biologico, il nucleo di riferimento è il protone (\ce{^1H}), per via della sua elevata abbondanza nei tessuti organici e del suo alto rapporto giromagnetico, che lo rende particolarmente sensibile ai campi magnetici esterni. L'interazione tra lo spin protonico e un campo magnetico statico $\vec{B}_0$ induce una separazione dei livelli energetici (effetto Zeeman), determinando un allineamento preferenziale dei momenti magnetici secondo la distribuzione statistica di Boltzmann. Questo fenomeno genera una magnetizzazione macroscopica $\vec{M}$ orientata parallelamente alla direzione del campo applicato.
+
+A livello microscopico, i momenti magnetici immersi nel campo $\vec{B}_0$ non sono statici, ma precessano attorno alla direzione del campo con una frequenza caratteristica, detta frequenza di Larmor, definita come:
+
+\[
+\omega_0 = \gamma B_0, \quad \text{oppure} \quad f_0 = \dfrac{\gamma}{2\pi} B_0
+\]
+
+L'applicazione di un campo magnetico oscillante a radiofrequenza (RF), indicato come $\vec{B}_1$ e sintonizzato sulla frequenza di Larmor, consente di fornire l'energia necessaria per perturbare lo stato di equilibrio della magnetizzazione. Dal punto di vista classico, ciò corrisponde a una rotazione del vettore di magnetizzazione macroscopica verso il piano trasversale ($xy$), determinando il fenomeno della risonanza.
+
+
+Una volta interrotta la sollecitazione RF, la magnetizzazione ritorna spontaneamente verso lo stato di equilibrio attraverso due processi di rilassamento simultanei ma fisicamente distinti: il rilassamento longitudinale ($T_1$), legato allo scambio di energia con l'ambiente circostante (reticolo), e il rilassamento trasversale ($T_2$), dovuto alla perdita di coerenza di fase tra gli spin. L'evoluzione temporale della magnetizzazione nel piano trasversale genera un segnale di induzione elettromagnetica captato dalle bobine di ricezione. Tale segnale, opportunamente campionato e processato tramite trasformata di Fourier, costituisce la base per la ricostruzione dell'immagine RM.
+
+L'insieme di questi fenomeni fisici permette di ottenere immagini ad elevato contrasto e risoluzione, sensibili alle proprietà strutturali e biochimiche dei tessuti. La versatilità nella scelta delle sequenze di impulsi e dei parametri di acquisizione rende la risonanza magnetica uno strumento diagnostico di elezione per l'indagine morfologica e funzionale del corpo umano.
+
+\subsection{Fondamenti fisici e magnetizzazione di equilibrio} 
+
+Un nucleo con spin $I = 1/2$ possiede un momento magnetico intrinseco $\vec{\mu}$ legato al suo momento angolare di spin $\vec{I}$ tramite la relazione fondamentale:
+
+\[ 
+\vec{\mu} = \gamma \hbar \vec{I} 
+\]
+
+dove $\gamma$ è il \textbf{rapporto giromagnetico}, parametro caratteristico del nucleo considerato.
+
+In assenza di un campo magnetico esterno, l'agitazione termica orienta casualmente i momenti magnetici, per cui la magnetizzazione macroscopica risulta nulla:
+
+\[
+\vec{M} = \sum_{i} \vec{\mu}_i = \vec{0}
+\]
+
+Quando i nuclei vengono immersi in un \textbf{campo magnetico statico} $\vec{B}_0$ (assunto per convenzione lungo l'asse $z$), si verifica la \textbf{scissione Zeeman} dei livelli energetici. Per un nucleo a spin $1/2$, come il protone, compaiono due stati quantici distinti (\autoref{fig:6_SplitSpinEnerg}):
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Stato parallelo} ($m = +1/2$): livello a energia inferiore:
+    \[
+    E_{\uparrow} = -\dfrac{1}{2}\gamma\hbar B_0
+    \]
+    \item \textbf{Stato antiparallelo} ($m = -1/2$): livello a energia superiore:
+    \[
+    E_{\downarrow} = +\dfrac{1}{2}\gamma\hbar B_0
+    \]
+\end{itemize} 
+
+La differenza di energia tra i due livelli, o \textbf{splitting Zeeman}, risulta:
+
+\[
+\Delta E = E_{\downarrow} - E_{\uparrow} = \gamma \hbar B_0
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.510, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_SplitSpinEnerg.tex}
+    \end{adjustbox}
+    \caption{Scissione energetica degli stati di spin in presenza del campo magnetico $B_0$.}
+    \label{fig:6_SplitSpinEnerg}
+\end{figure}
+
+All'equilibrio termodinamico, l'occupazione dei due livelli segue la \textbf{distribuzione di Boltzmann}:
+
+\[
+\dfrac{N_{\downarrow}}{N_{\uparrow}} = \exp\!\left(-\dfrac{\Delta E}{k_B T}\right)
+\]
+
+In condizioni di interesse clinico (campi magnetici \SIrange{1.5}{3}{\tesla} e temperatura fisiologica), l'energia termica $k_B T$ è molto superiore allo splitting energetico ($\Delta E \ll k_B T$). Di conseguenza, l'eccesso di spin nello stato parallelo è estremamente ridotto (circa 1 su $10^6$ protoni), ma sufficiente a generare una \textbf{magnetizzazione macroscopica misurabile}, dovuta alla polarizzazione $\vec{P}$.
+
+Nel regime di \textbf{alta temperatura}, perfettamente valido nelle condizioni operative della MRI, la magnetizzazione longitudinale di equilibrio $M_0$ risulta proporzionale a $B_0$ e a $\rho$ ed è descritta dal limite classico della \textbf{legge di Curie}, applicata al caso dei nuclei con spin $1/2$:
+
+\[
+M_0 = \rho \dfrac{\gamma^2 \hbar^2}{4 k_B T} B_0 
+\]
+
+dove:
+
+\begin{itemize}[noitemsep] 
+    \item $\rho = N/V$ è la densità protonica (numero di spin per unità di volume); 
+    \item $\gamma$ è il rapporto giromagnetico (per il protone $\gamma_p \simeq \SI{2.675e8}{\radian\per\second\per\tesla}$); 
+    \item $\hbar$ è la costante di Planck ridotta; 
+    \item $k_B$ è la costante di Boltzmann; 
+    \item $T$ è la temperatura assoluta in Kelvin (\si{\kelvin}); 
+    \item $B_0$ è l'intensità del campo magnetico statico.
+\end{itemize}
+
+\subsection{Strategie per l'ottimizzazione del segnale} 
+
+La legge di Curie evidenzia che la magnetizzazione di equilibrio $M_0$ cresce linearmente con il campo magnetico $B_0$, con la densità di spin $\rho$ e con il quadrato del rapporto giromagnetico $\gamma^2$, mentre decresce all'aumentare della temperatura. 
+
+Per incrementare il segnale acquisito in risonanza magnetica, che è proporzionale alla magnetizzazione macroscopica netta \(M_0\), è quindi possibile intervenire sui seguenti parametri:
+
+\begin{itemize}[noitemsep]
+\item \textbf{Selezione di particelle con elevato rapporto giromagnetico}. Poiché $M_0 \propto \gamma^2$, particelle con un $\gamma$ maggiore generano una magnetizzazione di equilibrio più intensa. Un confronto emblematico è quello tra l'elettrone e il protone: 
+\[ 
+\gamma_e \simeq -\SI{1.76e11}{\radian\per\second\per\tesla}, \quad \gamma_p \simeq \SI{2.675e8}{\radian\per\second\per\tesla} 
+\] 
+Il rapporto tra i moduli è: 
+\[ 
+\dfrac{\left|\gamma_e\right|}{\gamma_p} = \dfrac{\SI{1.76e11}{\radian\per\second\per\tesla}}{\SI{2.675e8}{\radian\per\second\per\tesla}} \simeq 658 
+\] 
+Il \textbf{momento magnetico dell'elettrone} risulta quindi centinaia di volte maggiore di quello protonico, comportando una magnetizzazione di equilibrio molto più elevata per gli elettroni rispetto ai nuclei di idrogeno. 
+
+Il rapporto giromagnetico compare anche nella \textbf{frequenza di Larmor}, che definisce la precessione degli spin nel campo $B_0$:
+\[
+\omega_0 = \gamma B_0
+\]
+La frequenza di risonanza degli spin, alla quale il campo RF deve essere sintonizzato,  aumenta al crescere del rapporto giromagnetico. Per l'elettrone, con un campo di $\SI{1.5}{\tesla}$, si ottiene:
+\[
+f_0 = \dfrac{\omega_0}{2\pi}
+    = \dfrac{\gamma_e B_0}{2\pi}
+    \simeq \dfrac{\SI{1.76e11}{\radian\per\tesla\per\second}}{2\pi} \SI{1.5}{\tesla} \simeq \SI{42}{\giga\hertz}
+\]
+Nonostante la magnetizzazione sia molto elevata, la \textbf{ri\-so\-nanza para\-mag\-ne\-tica elet\-tro\-nica} (\textit{Electron Paramagnetic Resonance}, EPR) non è utilizzabile per \textit{imaging} macroscopico umano perché:
+
+\begin{itemize}[noitemsep] 
+    \item \textbf{Effetto pelle (skin effect)}: a \SI{1.5}{\tesla}, la frequenza di Larmor dell'elettrone è $f_0 \simeq \SI{42}{\giga\hertz}$, corrispondente a onde millimetriche (lunghezza d'onda dell'ordine di pochi millimetri) che presentano una profondità di penetrazione nei tessuti biologici (caratterizzati da elevata permittività e conducibilità elettrica rilevante) trascurabile, a causa delle perdite e della dispersione del campo elettromagnetico associate alla conducibilità elettrica dei tessuti;
+    \item \textbf{Sicurezza}: l'elevato assorbimento energetico comporterebbe valori di SAR (\textit{Specific Absorption Rate}) incompatibili con la sicurezza del paziente. 
+    \item \textbf{Biochimica}: i tessuti biologici presentano concentrazioni minime di radicali liberi o elettroni spaiati necessari per il segnale EPR. 
+\end{itemize} 
+Per tali motivi, la risonanza magnetica clinica si concentra quasi esclusivamente sul nucleo di \textbf{protone \ce{^1H}}.
+
+\item \textbf{Sfruttamento dell'abbondanza isotopica}. 
+La \textbf{den\-si\-tà di spin} $\rho$ contribuisce direttamente all'ampiezza del segnale. L'idrogeno è l'elemento ideale poiché l'acqua costituisce circa il $60\%$ del peso corporeo; una concentrazione di \SI{111}{\mole\per\liter} circa di protoni (nell'acqua pura) garantisce un segnale rilevabile anche con voxel millimetrici. Poiché il corpo umano è composto mediamente per il $60\%$ di acqua, la concentrazione media di protoni è di circa \SI{66}{\mole\per\liter}.
+
+Altri nuclei (come $^{31}P$ o $^{23}Na$) sono presenti in concentrazioni da $10^3$ a $10^5$ volte inferiori, rendendo l'imaging molto più complesso. La \textbf{straordinaria abbondanza di \ce{^1H}} è quindi uno dei principali motivi del suo utilizzo in imaging.
+\item \textbf{Temperatura ($T$)}. 
+Sebbene $M_0 \propto 1/T$, in ambito clinico la temperatura del paziente è un vincolo fisiologico non modificabile (circa $\SI{310}{\kelvin}$). Raffreddare i tessuti per aumentare il segnale non è praticabile, pertanto l'unica ottimizzazione termica riguarda l'elettronica delle bobine di ricezione (spesso raffreddate per ridurre il rumore termico di Johnson nelle applicazioni di ricerca). La stabilità termica della sala dello scanner è fondamentale, quindi, per la stabilità dell'elettronica, dei gradienti (per evitare derive di resistenze e deformazioni meccaniche) e per il mantenimento dell'omogeneità del campo magnetico.
+
+\item \textbf{Incrementare il valore del campo magnetico utilizzato}. 
+Sebbene il segnale indotto $s$ scali idealmente con $B_0^2$, il \textbf{rapporto segnale-rumore (SNR)} effettivo segue una legge quasi lineare (\(\propto B_0\)) o al massimo cresce come \(B_0^{1.5}\), poiché all'aumentare della frequenza cresce anche il rumore captato dall'antenna a causa delle perdite nel corpo del paziente. Aumenti significativi del rapporto segnale-rumore (SNR), del contrasto e della risoluzione spaziale rendono l'uso dei campi ultra-alti molto promettente, pur con le limitazioni legate a omogeneità, artefatti e sicurezza.
+\end{itemize}
+
+Per l'imaging clinico si utilizzano tipicamente campi di $\SI{1.5}{\tesla}$ e $\SI{3}{\tesla}$, mentre per la ricerca si ricorre a sistemi ultra-alti di $\SI{7}{\tesla}$ e oltre (\autoref{tab:campi-magnetici-tipici}).
+
+\begin{table}[H] 
+    \centering 
+    \caption{Applicazioni tipiche in base all'intensità del campo magnetico statico $B_0$} 
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio} 
+    \begin{tabular}{l p{\textwidth}}
+        \hline 
+        \textbf{Campo magnetico $B_0$} & \textbf{Applicazione principale} \\ \hline 
+        \SIrange{0.5}{1.0}{\tesla} & Sistemi aperti o per applicazioni specifiche \\  
+        \SI{1.5}{\tesla} & Standard clinico consolidato \\  
+        \SI{3}{\tesla}   & Standard per neurologia e imaging avanzato, in particolare muscolo-scheletrico \\  
+        \SI{7}{\tesla} e superiori & Ricerca scientifica e imaging \textit{Ultra-High Field} (UHF) \\ \hline 
+    \end{tabular} 
+    \end{adjustbox} 
+    \label{tab:campi-magnetici-tipici} 
+\end{table}
+
+\subsection{Dinamica del segnale e rilevazione}
+
+Il vettore di magnetizzazione macroscopica $\vec{M}$ è definito su un elemento di volume (voxel) contenente un numero macroscopico di spin (tipicamente dell'ordine di $10^{18}\div10^{20}$ per un voxel millimetrico). L'intero volume del paziente può essere modellato come una distribuzione spaziale di tali vettori $\vec{M}(\vec{r})$. La ricostruzione dell'immagine consiste nella misura spazialmente selettiva del comportamento dinamico di questi vettori.
+
+Sebbene dal punto di vista quantistico la transizione tra due stati \(\ket{\psi}\) e \(\ket{\varphi}\) possa essere descritta come un'oscillazione nel piano trasversale con frequenza di Larmor $\omega_0$, la dinamica collettiva di un grande ensemble di spin può essere descritta in modo efficace tramite il modello classico. La componente trasversale risultante può essere schematizzata come: 
+
+\[
+M_\perp \propto \gamma \hbar \cos(\beta - \omega_0 t)
+\quad \omega_0 = \gamma B_0
+\]
+
+Applicando un campo magnetico statico \(B_0\), gli spin, inizialmente orientati in modo casuale, si allineano parzialmente lungo $\hat{\imath}_z$ e precessano nel piano $xy$ alla frequenza di Larmor $\omega_0 = \gamma B_0$ (\autoref{fig:6_SpinOrientation}). Il vettore di magnetizzazione globale, somma di miliardi di spin, presenta un comportamento più complesso rispetto a un semplice vettore classico: le componenti trasversali individuali sono distribuite casualmente in fase, rendendo nulla la magnetizzazione trasversale macroscopica ($\vec{M}_+ = 0$). 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.971, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_SpinOrientation.tex}
+    \end{adjustbox}
+    \caption{Allineamento e precessione degli spin in un campo magnetico statico}
+    \label{fig:6_SpinOrientation}
+\end{figure}
+
+Questa descrizione classica, pur non essendo esatta, permette di ottenere gli stessi risultati osservabili derivati dalla meccanica quantistica con un livello di complessità molto inferiore.
+
+All'equilibrio, la magnetizzazione $\vec{M}$ è parallela a $B_0$ e \textbf{non varia nel tempo}, quindi \textbf{non induce segnale}. Per ottenere una componente dinamica misurabile, il sistema viene perturbato da un campo a radiofrequenza $\vec{B}_1$, oscillante alla frequenza di Larmor. 
+ 
+L'applicazione di un campo magnetico a radiofrequenza $\vec{B}_1$, oscillante alla frequenza di Larmor, introduce coerenza di fase tra gli spin e inclina il vettore $\vec{M}$ di un angolo $\alpha$ (\textit{flip angle}) rispetto all'asse $z$. La magnetizzazione trasversale risultante $M_+$ precessa nel piano $xy$ alla frequenza $\omega_0 = \gamma B_0$.
+
+Questa magnetizzazione precessionante genera un segnale di induzione elettromagnetica nell'antenna ricevente. Secondo il \textbf{principio di reciprocità}, il segnale $s\!\left(t\right)$ indotto è dato dal tasso di variazione del flusso magnetico concatenato con la bobina (\autoref{fig:6_RotMagnB1}):
+
+\[ 
+s\left(t\right) = -\dfrac{d\Phi}{dt} = -\dfrac{d}{dt} \int_V {\vec{M}_\perp\!\left(\vec{r}, t\right) \cdot \vec{B}_{\mathrm{RF}}\!\left(\vec{r}\right)\, dV}
+\]
+
+
+dove $\vec{B}_{\mathrm{RF}}$ è il campo magnetico che la bobina produrrebbe nel punto $\vec{r}$ se fosse percorsa da una corrente unitaria. Trascurando i fattori geometrici e l'eterogeneità spaziale, il segnale è proporzionale alla derivata temporale della componente trasversale della magnetizzazione:  
+
+\[
+s\left(t\right) \propto \dfrac{dM_\perp}{dt}
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.69, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_RotMagnB1.tex}
+    \end{adjustbox}
+    \caption{Rotazione del vettore magnetizzazione a opera di uno stimolo esterno}
+    \label{fig:6_RotMagnB1}
+\end{figure}
+
+Poiché $M_+$ precessa con pulsazione $\omega_0$, la derivata introduce un ulteriore fattore proporzionale a $\omega_0 = \gamma B_0$. Sostituendo l'espressione della magnetizzazione di equilibrio $M_0$, si ottiene:
+
+\[
+s \propto \omega_0 M_0 = (\gamma B_0) \left( \rho \dfrac{\gamma^2 \hbar^2}{4 k_B T} B_0 \right) = \rho\dfrac{\gamma^{3}\hbar^{2}}{4k_{B}T}B_{0}^{2}
+\]
+
+Trascurando le costanti moltiplicative:
+
+\[
+s \propto \rho \dfrac{\gamma^3}{T} B_0^2
+\]
+
+il segnale RM cresce quindi con: 
+
+\begin{itemize}[noitemsep] 
+    \item La \textbf{densità protonica} $\rho$; 
+    \item Il \textbf{cubo del rapporto giromagnetico} $\gamma^3$; 
+    \item L'\textbf{inverso della temperatura} $1/T$; 
+    \item Il \textbf{quadrato del campo magnetico} $B_0^2$. 
+\end{itemize} 
+
+È importante sottolineare che, sebbene il segnale aumenti quadraticamente con $B_0$, il \textbf{rapporto segnale-rumore (SNR)} nelle applicazioni cliniche non segue questa legge. Poiché il rumore termico (dovuto sia alle perdite nei tessuti che all'elettronica) cresce anch'esso con la frequenza, l'incremento sperimentale dell'SNR è tipicamente lineare ($\propto B_0$) o proporzionale a $B_0^{1.5}$.  L'utilizzo di campi magnetici elevati migliora comunque in modo significativo l'SNR, permettendo una maggiore risoluzione spaziale e una migliore capacità di rilevamento delle strutture anatomiche.
+
+\subsection{Chemical shift}
+
+I protoni non si trovano isolati, ma sono parte di complesse strutture molecolari (acqua, lipidi, proteine). A causa della \textbf{schermatura elettronica} operata dagli orbitali molecolari che circondano ciascun nucleo, i protoni sperimentano un campo magnetico locale $B_\mathrm{loc}$ leggermente inferiore rispetto al campo esterno applicato $B_0$.  
+ 
+Poiché la frequenza di Larmor è direttamente proporzionale al campo magnetico effettivamente percepito, nuclei identici inseriti in ambienti chimici diversi precessano a frequenze diverse. Questo fenomeno è noto come \textbf{chemical shift}. 
+
+La frequenza di precessione corretta per lo schermaggio elettronico è espressa da:
+
+\[
+\omega = \gamma B_0 (1 - \sigma),
+\]
+
+dove 
+
+\begin{itemize}[noitemsep]
+    \item $\gamma$ è il rapporto giromagnetico;
+    \item $B_0$ è il campo magnetico statico applicato;
+    \item $\sigma$ è il \textbf{fattore di schermatura}, una costante adimensionale che dipende dalla densità elettronica locale, tipicamente dell'ordine $10^{-6}\div 10^{-5}$ (decine di \si{ppm}).
+\end{itemize}
+
+In ambito MRI clinico, la distinzione più rilevante è quella tra i protoni dell'acqua e quelli dei lipidi (prevalentemente i gruppi metilenici \ce{-CH2-} delle catene aciliche \ce{R-C(=O)-}). La differenza di \textit{chemical shift} tra acqua e grasso è di circa \SI{3.4}{ppm}. Poiché tale scostamento è frazionario, la separazione in Hertz aumenta linearmente con l'intensità del campo $B_0$:
+ 
+\[ 
+\Delta f = \gbar B_0  \Delta \sigma 
+\] 
+ 
+Ad esempio, per i campi utilizzati nelle applicazioni cliniche standard si ottiene: 
+ 
+\[ 
+\Delta f_{H_2O - fat} \simeq  
+\begin{cases} 
+\SI{220}{\hertz}  \text{ a } \SI{1.5}{\tesla} \\ 
+\SI{440}{\hertz}  \text{ a } \SI{3}{\tesla} 
+\end{cases} 
+\] 
+ 
+Il \textit{chemical shift} è un parametro duale per l'imaging: da un lato è fonte di \textbf{artefatti da spostamento chimico} (misregistration spaziale lungo la direzione della codifica di frequenza), dall'altro è il principio fisico su cui si basano tecniche fondamentali come la \textbf{spettroscopia NMR} in vivo e le sequenze di separazione acqua-grasso (metodo \textbf{Dixon} o tecniche di saturazione spettrale).
+
+\subsection{Risonanza magnetica come tecnica spettroscopica}\label{risonanza-magnetica-come-tecnica-spettroscopica}
+
+La risonanza magnetica nucleare nasce storicamente come tecnica spettroscopica per lo studio della struttura molecolare. In ambito clinico, la \textbf{spettroscopia RM} (\textit{Magnetic Resonance Spectroscopy}, MRS) permette di superare l'informazione puramente morfologica per valutare il \textbf{profilo metabolico} dei tessuti \textit{in vivo}. 
+
+A causa dell'effetto di \textbf{schermatura elettronica}, i nuclei di idrogeno presenti in lipidi, proteine e altre biomolecole sperimentano un campo magnetico locale leggermente diverso rispetto al campo esterno. I vari protoni precessano quindi a \textbf{frequenze di Larmor differenti}, riflettendo le caratteristiche biochimiche dei rispettivi ambienti molecolari (\autoref{fig:6_MotPrecessionDiffFreq}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.47693, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_MotPrecessionDiffFreq.tex}
+    \end{adjustbox}
+    \caption{Moti di precessione con frequenze diverse}
+    \label{fig:6_MotPrecessionDiffFreq}
+\end{figure}
+
+Dopo un impulso di radiofrequenza a larga banda, capace di eccitare simultaneamente diverse specie molecolari, il ritorno all'equilibrio genera un segnale di decadimento induttivo libero (\textit{Free Induction Decay}, FID). Tale segnale è la risultante della sovrapposizione delle oscillazioni di tutte le popolazioni di spin:
+
+\[
+s\left(t\right) \propto \sum_k M\!\left(k\right)\omega\!\left(k\right)\, \exp\!\left( -j\,\omega\!\left(k\right)t \right)
+\]
+
+dove $M\left(k\right)$ è la magnetizzazione (proporzionale alla concentrazione) e $\omega\left(k\right)$ è la frequenza di risonanza della $k$-esima specie molecolare. Attraverso l'operazione di \textbf{Trasformata di Fourier}, il segnale viene convertito dal dominio del tempo a quello delle frequenze, producendo uno spettro in cui ogni picco corrisponde a una specifica molecola. 
+ 
+Poiché la composizione chimica dei tessuti biologici è peculiare, analizzando l'ampiezza e la posizione dei picchi spettrali è possibile stimare la concentrazione di metaboliti, fornendo informazioni sulla funzionalità cellulare e sullo stato patologico. Nell'encefalo, ad esempio, l'analisi della posizione e dell'area dei picchi spettrali permette di quantificare metaboliti essenziali quali: 
+
+\begin{itemize}[noitemsep] 
+    \item \textbf{NAA (N-acetilaspartato)}: marcatore di integrità neuronale; 
+    \item \textbf{Colina (Cho)}: indice di turnover delle membrane cellulari; 
+    \item \textbf{Creatina (Cr)}: riferimento per il metabolismo energetico; 
+    \item \textbf{Lattato (Lac)}: indicatore di metabolismo anaerobico (ipossia o neoplasie). 
+\end{itemize}
+ 
+Poiché la concentrazione dei metaboliti è di diversi ordini di grandezza inferiore a quella dell'acqua ($\si{\milli\mol\per\liter}$ contro $\si{\mol\per\liter}$), la spettroscopia richiede un \textbf{rapporto segnale-rumore (SNR)} molto elevato. Per tale ragione, a differenza dell'imaging anatomico, si utilizzano volumetti elementari (\textit{voxel}) molto più ampi (tipicamente maggiore di $\SI{1}{\cubic\centi\metre}$) per integrare un numero sufficiente di spin, accettando una risoluzione spaziale ridotta in favore della sensibilità biochimica.
+
+\subsection{Selezione di porzioni specifiche del corpo}
+Per la formazione delle immagini, al campo magnetico statico $B_0$ vengono sovrapposti dei \textbf{gradienti di campo magnetico} lineari lungo le direzioni spaziali ($x, y, z$). L'applicazione di un gradiente introduce una variazione spaziale del campo magnetico locale e, conseguentemente, della frequenza di precessione:
+
+\[
+\omega\left(\vec{r}\right) = \gamma B\!\left(\vec{r}\right)
+\]
+
+Assumendo l'applicazione di un gradiente lungo la direzione $z$ (tipicamente per fette assiali), il campo magnetico locale assume la forma:
+
+\[
+B\!\left(z\right) = B_0 + G_z z
+\]
+
+La frequenza di precessione (in $\si{\hertz}$) diventa quindi una funzione lineare della posizione: 
+
+\[
+f(z) = \dfrac{\omega\!\left(z\right)}{2\pi}
+     = \dfrac{\gamma}{2\pi}\left(B_0 + G_z z\right)
+\]
+
+Si definisce la costante giromagnetica ridotta:
+
+\[
+\gbar = \dfrac{\gamma}{2\pi}
+\]
+
+che per il protone assume il valore di riferimento:
+
+\[
+\gbar  = \dfrac{\gamma}{2\pi} = \dfrac{\SI{2.675e8}{\radian\per\tesla\per\second}}{2\pi} = \SI{42.57}{\mega\hertz\per\tesla}
+\]
+
+Con un campo statico principale di $\SI{1.5}{\tesla}$, la frequenza di Larmor è:
+
+\[
+f_{0} = \gbar B_{0} = \SI{42.57}{\mega\hertz\per\tesla} \times \SI{1.5}{\tesla} \simeq \SI{64}{\mega\hertz}
+\]
+
+mentre, per un campo di $\SI{3}{\tesla}$, risulta:
+
+\[
+f_{0} = \gbar B_{0} = \SI{42.57}{\mega\hertz\per\tesla} \times \SI{3}{\tesla} \simeq \SI{128}{\mega\hertz}
+\]
+
+Entrambe le frequenze appartengono alla banda VHF dello spettro radio ($\SI{64}{\mega\hertz}$ è sotto la banda FM commerciale IT $\SIrange{87.5}{108}{\mega\hertz}$ mentre $\SI{128}{\mega\hertz}$ è sopra).
+
+L'impiego dei gradienti consente di effettuare la \textbf{selezione di fetta} (\textit{slice selection}): inviando un impulso RF con una determinata frequenza centrale $f_\mathrm{RF}$ e una specifica larghezza di banda $\Delta f$, verranno eccitati selettivamente solo gli spin che soddisfano la condizione di risonanza all'interno di un piano di spessore $\Delta z$: 
+
+\[ 
+\Delta z = \dfrac{\Delta f}{\gbar G_z} 
+\] 
+
+Questa tecnica permette di eccitare selettivamente una singola fetta anatomica, inducendo la rotazione della magnetizzazione solo nel volume d'interesse. Variando la frequenza centrale dell'impulso o l'intensità del gradiente, è possibile spostare la posizione della fetta o modificarne lo spessore, rendendo la risonanza magnetica uno strumento estremamente flessibile per l'indagine di qualsiasi distretto corporeo.
+
+\section{Momento di precessione}\label{momento-di-precessione}
+
+Si consideri un singolo spin immerso in un campo magnetico statico diretto lungo l'asse $z$. All'equilibrio termico, il momento magnetico tende ad allinearsi (o contro-allinearsi) lungo la direzione del campo applicato. Dal punto di vista della meccanica classica, lo spin è soggetto a un \textbf{momento torcente} (o coppia) definito da:
+
+\[ 
+\vec{\tau} = \vec{\mu} \times \vec{B}_0 
+\] 
+ 
+dove $\vec{\mu}$ è il momento magnetico e $\vec{B}_0$ è il campo magnetico esterno. Poiché il momento torcente rappresenta la derivata temporale del momento angolare $\vec{L}$:
+
+\[
+\vec{\tau} = \dfrac{d\vec{L}}{dt}
+\]
+
+e il momento magnetico è legato al momento angolare tramite il \textbf{rapporto giromagnetico} $\gamma$:
+
+\[
+\vec{\mu} = \gamma \vec{L} \Leftrightarrow
+\vec{L} = \dfrac{1}{\gamma}\vec{\mu},
+\]
+
+si ottiene, sostituendo nella relazione del momento torcente, fondamentale della dinamica degli spin:
+
+\[
+\vec{\mu} \times \vec{B} 
+= \dfrac{d}{dt}\!\left( \dfrac{1}{\gamma}\vec{\mu} \right)
+\Leftrightarrow
+\dfrac{d\vec{\mu}}{dt} = \gamma\,\vec{\mu} \times \vec{B}.
+\]
+
+Questa equazione differenziale, pur derivata da un modello classico, fornisce la stessa soluzione della meccanica quantistica per la \textbf{precessione dello spin} tra gli stati $\ket{+}$ e $\ket{-}$. La componente del momento magnetico lungo $x$ oscilla infatti come:
+
+\[
+\mu_x\!\left(t\right) \propto \cos\!\left(\omega_0 t\right)
+\]
+
+dove $\omega_0 = \gamma B_0$ è la \textbf{frequenza di Larmor}. L'equazione fondamentale:
+
+\[
+\dfrac{d\vec{\mu}}{dt} = \gamma\vec{\mu} \times \vec{B}
+\]
+
+implica che il momento magnetico ruota attorno alla direzione di $\vec{B}_0$ mantenendo \textbf{modulo costante}. Si consideri il prodotto scalare tra \(\vec{\mu}\) e la sua derivata:
+
+\[
+\vec{\mu} \cdot \dfrac{d\vec{\mu}}{dt} = \gamma\vec{\mu} \cdot \left( \vec{\mu} \times \vec{B} \right)
+\]
+
+Poiché il vettore \(\vec{\mu} \times \vec{B}\) è ortogonale sia al vettore \(\vec{\mu}\) che \(\vec{B}\), il prodotto scalare è nullo:
+
+\[
+\vec{\mu} \cdot \dfrac{d\vec{\mu}}{dt} = \gamma\vec{\mu} \cdot \left( \vec{\mu} \times \vec{B} \right) = 0
+\]
+
+Scrivendo il prodotto scalare come derivata del modulo quadro, si ottiene:
+
+\[
+\vec{\mu} \cdot \dfrac{d\vec{\mu}}{dt} = \dfrac{1}{2}\dfrac{d}{dt}\left( \vec{\mu} \cdot \vec{\mu} \right) = \dfrac{1}{2}\dfrac{d}{dt}\left| \vec{\mu} \right|^{2} = 0
+\]
+
+La derivata del modulo quadro è nulla, dunque, il modulo del momento magnetico intrinseco è costante nel tempo:
+
+\[
+\left| \vec{\mu} \right| = \mathrm{const}
+\]
+
+Il modulo di $\vec{\mu}$ rimane costante, mentre la fase varia nel tempo secondo la relazione:
+
+\[
+\dfrac{d\varphi}{dt} = - \omega
+\]
+
+che rappresenta una rotazione nel piano $xy$ in senso orario (\autoref{fig:6_RotMotoPrecessione}). Integrando, la fase è:
+
+\[
+\varphi\left(t\right) = \varphi_{0} - \omega t
+\]
+
+dove \(\varphi_{0}\) è la fase iniziale.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.602, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_RotMotoPrecessione.tex}
+    \end{adjustbox}
+    \caption{Verso di rotazione del moto di precessione}
+    \label{fig:6_RotMotoPrecessione}
+\end{figure}
+
+Per risolvere l'equazione differenziale si scompone il prodotto vettoriale \(\vec{\mu} \times \vec{B}\) lungo gli assi:
+
+\[
+\vec{\mu} \times \vec{B}
+= 
+\begin{vmatrix}
+\hat{\imath}_x & \hat{\imath}_y & \hat{\imath}_z \\
+\mu_x & \mu_y & \mu_z \\
+0 & 0 & B_0
+\end{vmatrix}
+= 
+B_0\left(\mu_y\hat{\imath}_x - \mu_x\hat{\imath}_y\right)
+\]
+
+L'equazione differenziale diventa quindi:
+
+\[
+\dfrac{d\vec{\mu}}{dt} = \gamma B_{0}\left( \mu_{y}{\hat{\imath}}_{x} - \mu_{x}{\hat{\imath}}_{y} \right)
+\]
+
+Proiettando l'equazione differenziale lungo gli assi, si ottiene:
+
+\[
+\begin{cases}
+\dfrac{d\mu_{x}}{dt} = \gamma B_{0}\mu_{y} \\[0.7em]
+\dfrac{d\mu_{y}}{dt} = - \gamma B_{0}\mu_{x} \\[0.7em]
+\dfrac{d\mu_{z}}{dt} = 0
+\end{cases}
+\]
+
+Si deriva la prima equazione rispetto al tempo:
+
+\[
+\dfrac{d^{2}\mu_{x}}{dt^{2}} = \gamma B_{0}\dfrac{d\mu_{y}}{dt}
+\]
+
+Si sostituisce la seconda equazione:
+
+\[
+\dfrac{d^{2}\mu_{x}}{dt^{2}} = - \gamma^{2}B_{0}^{2}\mu_{x} \Leftrightarrow \dfrac{d^{2}\mu_{x}}{dt^{2}} + \gamma^{2}B_{0}^{2}\mu_{x} = 0
+\]
+
+si ottiene un'\textbf{equazione armonica}. Passando al polinomio associato si ha:
+
+\[
+\lambda^{2} + \gamma^{2}B_{0}^{2} = 0 \Leftrightarrow \lambda = \pm j\gamma B_{0}
+\]
+
+Ponendo \(\omega_{0} = \gamma B_{0}\), la soluzione \(\mu_{x}\) è del tipo:
+
+\[
+\mu_{x}\left(t\right) = A\cos\left( \omega_{0}t \right) + B\sin\left( \omega_{0}t \right)
+\]
+
+dove \(A\) e \(B\) sono due costanti di integrazione, ottenute applicando le condizioni iniziali. Nota l'espressione per \(\mu_{x}\!\left(t\right)\), è possibile ottenere quella di \(\mu_{y}\!\left(t\right)\); dalla prima equazione differenziale, infatti, risulta:
+
+\[
+\dfrac{d\mu_{x}}{dt} = \gamma B_{0}\mu_{y} \Leftrightarrow \mu_{y} = \dfrac{1}{\omega_{0}}\dfrac{d\mu_{x}}{dt} = \dfrac{1}{\omega_{0}}\dfrac{d}{dt}\left( A\cos\left( \omega_{0}t \right) + B\sin\left( \omega_{0}t \right) \right)
+\]
+
+Svolgendo la derivata si ha:
+
+\[
+\mu_{y}\left(t\right) =- A\sin\left( \omega_{0}t \right) + B\cos\left( \omega_{0}t \right)
+\]
+
+Lungo \(z\), la derivata del momento magnetico è nulla, dunque, \(\mu_{z}\) è costante. Si supponga di conoscere lo stato iniziale del momento magnetico:
+
+\[
+\begin{cases}
+\left. \mu_{x}\left(t\right) \right|_{t = 0} = \mu_{x}\left(0\right) \\
+\left. \mu_{y}\left(t\right) \right|_{t = 0} = \mu_{y}\left(0\right) \\
+\left. \mu_{z}\left(t\right) \right|_{t = 0} = \mu_{z}\left(0\right)
+\end{cases}
+\]
+
+Al fine di ricavare le due costanti di integrazione \(A\) e \(B\), si usano le prime due equazioni:
+
+\[
+\begin{cases}
+\left[ A\cos\left( \omega_{0}t \right) + B\sin\left( \omega_{0}t \right) \right]_{t = 0} = \mu_{x}\left(0\right) \\
+\left[ - A\sin\left( \omega_{0}t \right) + B\cos\left( \omega_{0}t \right) \right]_{t = 0} = \mu_{y}\left(0\right)
+\end{cases} \Leftrightarrow \begin{cases}
+A = \mu_{x}\left(0\right) \\
+B = \mu_{y}\left(0\right)
+\end{cases}
+\]
+
+La soluzione dell'equazione differenziale è, dunque:
+
+\[
+\begin{cases}
+\mu_{x}\left(t\right) = \mu_{x}\left(0\right)\cos\left( \omega_{0}t \right) + \mu_{y}\left(0\right)\sin\left( \omega_{0}t \right) \\
+\mu_{y}\left(t\right) = - \mu_{x}\left(0\right)\sin\left( \omega_{0}t \right) + \mu_{y}\left(0\right)\cos\left( \omega_{0}t \right) \\
+\mu_{z}\left(t\right) = \mu_{z}\left(0\right)
+\end{cases}
+\]
+
+La soluzione  descrive un moto circolare uniforme nel piano trasversale. Tale risultato può essere espresso elegantemente in forma matriciale tramite la \textbf{matrice di rotazione} $\mathbf{R}_z\left(\omega_0 t\right)$:
+
+\[
+{\mathbf{R}}_{z}\left( \omega_{0}t \right) = \begin{pmatrix}
+\cos\left( \omega_{0}t \right) & \sin\left( \omega_{0}t \right) & 0 \\
+ - \sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right) & 0 \\
+0 & 0 & 1
+\end{pmatrix}
+\]
+
+Con questa posizione, il momento magnetico \(\vec{\mu}\) in funzione del tempo è dato da:
+
+\[
+\vec{\mu}\left(t\right) = {\mathbf{R}}_{z}\left( \omega_{0}t \right)\vec{\mu}\left(0\right)
+\]
+
+che descrive in forma compatta la \textbf{rotazione uniforme oraria (per $\gamma > 0$)} del momento magnetico attorno all'asse del campo statico $B_0$.
+
+\subsection{Rappresentazione complessa}\label{rappresentazione-complessa}
+
+Poiché la precessione degli spin si sviluppa nel piano perpendicolare al campo magnetico statico $B_0$, risulta particolarmente conveniente adottare una \textbf{rappresentazione complessa} per descrivere la magnetizzazione trasversa. A tal fine, si introduce il fasore $\mu_{+}\!\left(t\right)$, definito come:
+
+\[
+\mu_{+}\left(t\right) = \mu_{x}\left(t\right) + j\mu_{y}\left(t\right)
+\]
+
+Questa formulazione permette di condensare le due equazioni differenziali del piano trasverso in un'unica equazione lineare del primo ordine. Derivando rispetto al tempo: 
+
+\[
+\dfrac{d\mu_{+}}{dt} = - j\omega_{0}\mu_{+}
+\]
+
+dove $\omega_0 = \gamma B_0$ è la \textbf{pulsazione di Larmor}. Sostituendo la definizione di $\mu_{+}\left(t\right)$ si ottiene:
+
+\[
+\dfrac{d\mu_{+}}{dt} = - j\omega_{0}\mu_{+} = - j\omega_{0}\mu_{x}\left(t\right) - j\omega_{0}\left( j\mu_{y}\left(t\right) \right) =  - j\omega_{0}\mu_{x}\left(t\right) +\omega_{0}\mu_{y}\left(t\right)
+\]
+
+Poiché la derivata è un'operazione lineare:
+
+\[
+\dfrac{d\mu_{+}}{dt} = \dfrac{d\mu_{x}}{dt} + j\dfrac{d\mu_{y}}{dt}
+\]
+
+confrontando parte reale e immaginaria si ottiene il sistema:
+
+\[
+\begin{cases} 
+\dfrac{d\mu_{x}}{dt} = \omega_{0}\mu_{y}, & \text{(Parte Reale)} \\[0.7em]
+\dfrac{d\mu_{y}}{dt} = - \omega_{0}\mu_{x}, & \text{(Parte Immaginaria)} \end{cases}
+\]
+
+che coincide esattamente con il sistema differenziale ottenuto dalla rappresentazione vettoriale classica. La notazione complessa permette dunque di \textbf{condensare la dinamica trasversa} in un'unica relazione.
+
+Integrando per variabili separabili:
+
+\[
+\dfrac{d\mu_{+}}{dt} = - j\omega_{0}\mu_{+} \Leftrightarrow \dfrac{1}{\mu_{+}}d\mu_{+} = - j\omega_{0} dt
+\]
+
+si ottiene:
+
+\[
+\mu_{+}\left(t\right) = \mu_{+}\left(0\right)\exp\left( - j\omega_{0}t \right)
+\]
+
+La fase del fasore è direttamente legata alla pulsazione di Larmor e descrive la posizione dello spin nel piano trasverso. Poiché la fase è essenziale per la ricostruzione del segnale RM, la notazione complessa permette di analizzarla in modo naturale.
+
+In generale, un numero complesso può essere espresso nella sua forma polare, distinguendo chiaramente tra \textbf{modulo} (che rappresenta l'ampiezza del segnale) e \textbf{fase} (che codifica l'informazione spaziale e chimica associata al sistema):
+
+\[
+\mu_{+}\left(t\right) = \left| \mu_{+}\left(t\right) \right|\exp\left( - j\varphi\left(t\right) \right)
+\]
+
+Il modulo del fasore è costante nel tempo, in accordo con il risultato:
+
+\[
+\vec{\mu} \cdot \dfrac{d\vec{\mu}}{dt} = 0
+\]
+
+La fase evolve invece linearmente nel tempo:
+
+\[
+\angle\mu_{+} = \varphi\left(t\right) + \angle\mu_{+}\left(0\right) = - \omega_{0}t + \varphi_{0}
+\]
+
+dove $\varphi_0 = \angle \mu_{+}(0)$ è la fase iniziale. L'evoluzione del fasore può dunque essere scritta come:
+
+\[
+\mu_{+}\left(t\right) = \left| \mu_{+}\left(0\right)\right| \exp\left( - j\left( \omega_{0}t - \varphi_{0} \right) \right)  
+\]
+
+Conoscendo la fase iniziale $\varphi_0$ e la pulsazione di Larmor $\omega_0 = \gamma B_0$, è possibile determinare completamente l'evoluzione dello spin nel piano trasverso. 
+
+In ambito RM, la fase è una coordinata essenziale: variazioni locali di fase indotte da gradienti di campo o da \textit{chemical shift} sono alla base della codifica spaziale e della spettroscopia. La rappresentazione complessa non è quindi solo una semplificazione formale, ma rispecchia fedelmente l'architettura dei ricevitori RM, che campionano il segnale in \textbf{quadratura} (canali reale e immaginario, o \textit{in-phase} e \textit{quadrature}) per ricostruire correttamente l'immagine nel dominio di Fourier. 
+
+\section[Sistema di riferimento rotante con velocità angolare omega]{Sistema di riferimento rotante con velocità angolare $\boldsymbol{\omega}$}
+\label{sistema-di-riferimento-rotante-con-velocita-angolare-omega}
+
+In un sistema di riferimento fisso (sistema del laboratorio), la magnetizzazione precessa rapidamente alla frequenza di Larmor (di circa $\SI{64}{\mega\hertz}$ a \SI{1.5}{\tesla}). Per analizzare l'effetto di campi magnetici oscillanti esterni ($\vec{B}_1$), risulta matematicamente e intuitivamente vantaggioso introdurre un \textbf{sistema di riferimento rotante} $(x', y', z')$, che ruota attorno all'asse $z$ con velocità angolare $\vec{\Omega}$.
+
+Applicando un campo magnetico statico lungo un asse del sistema di riferimento fisso (laboratorio), gli spin tendono ad allinearsi lungo tale asse, generalmente coincidente con $z$, e precessano con la frequenza di Larmor in condizioni di equilibrio termodinamico. Per ottenere un segnale misurabile è necessario perturbare tale equilibrio applicando un campo elettromagnetico esterno a frequenza opportuna.
+
+Per convenzione, la velocità angolare del sistema rotante è definita come: 
+ 
+\[ 
+\vec{\Omega} = -\omega \hat{\imath}_z 
+\] 
+ 
+dove il segno negativo indica una rotazione in senso orario (coerente con il moto di precessione dei protoni per $\gamma > 0$). La pulsazione $\omega$ è solitamente scelta in modo da coincidere con la frequenza portante dell'impulso a radiofrequenza applicato. 
+
+\subsection{Derivata di un vettore in sistemi rotanti}
+
+Si considerino un sistema di riferimento fisso (laboratorio) e un sistema di riferimento rotante con velocità angolare $\vec{\Omega}(t)$ rispetto al primo. Sia $\{\hat{\imath}_{x'},\hat{\imath}_{y'},\hat{\imath}_{z'}\}$ la terna rotante e $\{\hat{\imath}_{x},\hat{\imath}_{y},\hat{\imath}_{z}\}$ quella fissa. Si desidera determinare la relazione generale che lega la derivata temporale di un vettore nei due sistemi. 
+
+Sia $\vec{c}(t)$ un vettore arbitrario. Indipendentemente dal sistema di riferimento, il vettore è lo stesso oggetto geometrico, ma le sue componenti e i versori che lo rappresentano cambiano a seconda del sistema scelto. Si esprime il vettore $\vec{c}(t)$ in termini dei versori del sistema rotante:
+
+\[
+\vec{c}(t) = c_{x'}\!\left(t\right)\hat{\imath}_{x'}\!\left(t\right) + c_{y'}\!\left(t\right)\hat{\imath}_{y'}\!\left(t\right) + c_{z'}\!\left(t\right)\hat{\imath}_{z'}\!\left(t\right)
+\]
+
+I versori dipendono dal tempo perché la base ruota. Il tempo è considerato invariante nei due sistemi di riferimento, poiché le velocità considerate sono molto inferiori alla velocità della luce. 
+
+Nel sistema di laboratorio, il tempo è assoluto e vale la regola generale di derivazione di un vettore espresso come combinazione di vettori di base variabili nel tempo:
+
+\[
+\dfrac{d\vec{c}}{dt} =\dfrac{d}{dt}\!\left(c_{x'}\hat{\imath}_{x'} + c_{y'}\hat{\imath}_{y'} + c_{z'}\hat{\imath}_{z'}
+\right)
+\]
+
+Applicando la linearità della derivata e la regola del prodotto, si ottiene:
+
+\[
+\dfrac{d\vec{c}}{dt} =
+\dfrac{dc_{x'}}{dt}\hat{\imath}_{x'} + c_{x'}\dfrac{d\hat{\imath}_{x'}}{dt} + \dfrac{dc_{y'}}{dt}\hat{\imath}_{y'} + c_{y'}\dfrac{d\hat{\imath}_{y'}}{dt} + \dfrac{dc_{z'}}{dt}\hat{\imath}_{z'} + c_{z'}\dfrac{d\hat{\imath}_{z'}}{dt}
+\]
+
+Questa relazione è puramente formale e vale sempre quando una base è variabile nel tempo.
+
+La terna $\{\hat{\imath}_{x'},\hat{\imath}_{y'},\hat{\imath}_{z'}\}$ ruota rigidamente con velocità angolare $\vec{\Omega}$. La cinematica dei corpi rigidi implica la relazione fondamentale:
+
+\[
+\dfrac{d\hat{\imath}_{i'}}{dt} = \vec{\Omega} \times \hat{\imath}_{i'}, \quad i'=x',y',z'
+\]
+
+Questa equazione esprime il fatto che un versore che ruota rigidamente cambia nel tempo esattamente come farebbe un punto rigido appartenente a un corpo rotante. Sostituendo questa relazione nella derivata del vettore:
+
+\[
+\dfrac{d\vec{c}}{dt} = \dfrac{dc_{x'}}{dt}\hat{\imath}_{x'} + \dfrac{dc_{y'}}{dt}\hat{\imath}_{y'} + \dfrac{dc_{z'}}{dt}\hat{\imath}_{z'} + c_{x'}(\vec{\Omega}\times\hat{\imath}_{x'}) + c_{y'}(\vec{\Omega}\times\hat{\imath}_{y'}) + c_{z'}(\vec{\Omega}\times\hat{\imath}_{z'})
+\]
+
+Unendo i primi termini (derivate delle componenti) e gli altri (derivate dei versori) si ha:
+
+\[
+\dfrac{d\vec{c}}{dt} = \left(\dfrac{dc_{x'}}{dt}\hat{\imath}_{x'} + \dfrac{dc_{y'}}{dt}\hat{\imath}_{y'} + \dfrac{dc_{z'}}{dt}\hat{\imath}_{z'}\right) + \vec{\Omega}\times\left(c_{x'}\hat{\imath}_{x'} + c_{y'}\hat{\imath}_{y'} + c_{z'}\hat{\imath}_{z'}\right)
+\]
+
+Nella precedente relazione è possibile riconoscere il vettore \(\vec{c}\) espresso in termini dei versori del sistema rotante:
+
+\[
+\dfrac{d\vec{c}}{dt} = \left(\dfrac{dc_{x'}}{dt}\hat{\imath}_{x'} + \dfrac{dc_{y'}}{dt}\hat{\imath}_{y'} + \dfrac{dc_{z'}}{dt}\hat{\imath}_{z'} \right) + \vec{\Omega}\times\vec{c}
+\]
+
+Nel sistema rotante i versori $\hat{\imath}_{x'},\hat{\imath}_{y'},\hat{\imath}_{z'}$ sono \textbf{fissi} (non ruotano perché si osserva da un sistema che ruota con loro). Pertanto, nel sistema rotante:
+
+\[
+\left(\dfrac{d\hat{\imath}_{i'}}{dt}\right)' = 0, \quad i' = x', y', z'
+\]
+
+La derivata del vettore nel sistema rotante è quindi:
+
+\[
+\left( \dfrac{d\vec{c}}{dt} \right)'
+\equiv
+\dfrac{dc_{x'}}{dt}\hat{\imath}_{x'} + \dfrac{dc_{y'}}{dt}\hat{\imath}_{y'} + \dfrac{dc_{z'}}{dt}\hat{\imath}_{z'}
+\]
+
+Sostituendo nella precedente espressione si ottiene il \textbf{teorema del trasporto}:
+
+\[
+\dfrac{d\vec{c}}{dt} = \left(\dfrac{d\vec{c}}{dt} \right)' + \vec{\Omega}\times\vec{c}
+\]
+
+che lega la derivata di un vettore nel sistema fisso ($d\vec{c}/dt$) alla sua derivata nel sistema rotante $\left(d\vec{c}/dt\right)'$.
+
+Questa relazione è generale e vale per qualunque vettore. In particolare, nel contesto della risonanza magnetica (MRI), applicata alla magnetizzazione $\vec{M}$ permette di passare al frame rotante, eliminando il moto di precessione rapido alla frequenza di Larmor e mettendo in evidenza solo le variazioni lente dovute a RF e rilassamento.
+
+\subsection{Equazione del momento magnetico nello spazio rotante}
+
+Si consideri un momento magnetico $\vec{\mu}$ immerso in un campo magnetico statico $\vec{B} = B_0\hat{\imath}_z$. Per descriverne la dinamica dal punto di vista di un osservatore solidale con il sistema rotante, si applica il teorema del trasporto al momento magnetico:
+
+\[
+\dfrac{d\vec{\mu}}{dt} = \left( \dfrac{d\vec{\mu}}{dt} \right)' + \vec{\Omega} \times \vec{\mu}
+\]
+
+Sapendo che nel sistema del laboratorio la variazione di $\vec{\mu}$ è governata esclusivamente dalla coppia esercitata dal campo magnetico ($\dot{\vec{\mu}} = \gamma\vec{\mu} \times \vec{B}$), è possibile scrivere:
+
+\[
+\gamma\vec{\mu} \times \vec{B} = \left( \dfrac{d\vec{\mu}}{dt} \right)' + \vec{\Omega} \times \vec{\mu}
+\]
+
+Isolando il termine di variazione nel sistema rotante:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma\vec{\mu} \times \vec{B} - \vec{\Omega} \times \vec{\mu}
+\]
+
+e sfruttando l'anticommutatività del prodotto vettoriale ($-\vec{\Omega} \times \vec{\mu} = \vec{\mu} \times \vec{\Omega}$), si ottiene:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma\vec{\mu} \times \vec{B} + \vec{\mu} \times \vec{\Omega} = \gamma\vec{\mu} \times \left( \vec{B} + \dfrac{1}{\gamma}\vec{\Omega} \right)
+\]
+
+Questa espressione evidenzia come, nel sistema rotante, lo spin si comporti come se fosse immerso in un \textbf{campo magnetico efficace} (o effettivo) definito da:
+
+\[
+\vec{B}_{\mathrm{eff}} = \vec{B} + \dfrac{1}{\gamma}\vec{\Omega}
+\]
+
+L'equazione per il momento magnetico nel sistema rotante assume la forma:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma\vec{\mu} \times {\vec{B}_{\mathrm{eff}}}
+\]
+
+Si ottiene la stessa forma dell'equazione nel sistema fisso, a patto di sostituire al campo magnetico applicato \(\vec{B}_0\) il campo magnetico efficace \(\vec{B}_{\mathrm{eff}}\), che include un termine fittizio dovuto alla rotazione del sistema. Il campo efficace è quello che lo spin avverte nel sistema di riferimento rotante.
+
+Il termine $\vec{\Omega}/\gamma$ può essere interpretato come un \textbf{campo magnetico fittizio} che nasce dalla rotazione del sistema di riferimento, analogamente alle forze d'inerzia in meccanica classica.
+
+Si assuma ora che il sistema ruoti attorno all'asse $z$ con velocità angolare $\vec{\Omega} = -\omega\hat{\imath}_z$. Il campo efficace lungo l'asse longitudinale risulta:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\omega{\hat{\imath}}_{z}
+\]
+
+In \textbf{condizione di risonanza}, ovvero quando la frequenza del sistema rotante coincide esattamente con la frequenza di Larmor ($\omega = \omega_0 = \gamma B_0$), si annulla la componente longitudinale del campo efficace; il campo residuo è il campo RF trasverso $B_1$:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\omega_{0}{\hat{\imath}}_{z} = B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\gamma B_{0}{\hat{\imath}}_{z} = \vec{0}
+\]
+
+In questo scenario ideale, lo spin appare perfettamente immobile se osservato dal sistema rotante. Tale semplificazione è fondamentale in MRI: quando viene applicato un impulso a radiofrequenza $\vec{B}_1$, nel sistema rotante esso apparirà come un campo statico nel piano trasverso, permettendo di descrivere il ribaltamento della magnetizzazione come una semplice precessione attorno a $\vec{B}_1$. Sebbene nella pratica clinica lievi disomogeneità di campo o shift chimici impediscano un annullamento perfetto di $\vec{B}_{\mathrm{eff}}$ per tutti i voxel (condizione di \textit{off-resonance}), il modello del sistema rotante rimane il pilastro per la progettazione e l'analisi di ogni sequenza di impulsi.
+
+\subsection{Campo RF nel sistema rotante}\label{Campo-RF-nel-sistema-rotante}
+
+Si consideri un protone allineato al campo magnetico esterno diretto lungo l'asse $z$. Il protone precessa alla \textbf{frequenza di Larmor} nel piano trasverso. Per eccitare lo spin e poterne misurare la risposta, è necessario applicare un campo elettromagnetico oscillante alla frequenza $\omega_0$. Poiché tale campo magnetico è oscillante, esso possiede una specifica \textbf{polarizzazione}.
+
+\subsubsection{Campo RF con polarizzazione lineare}
+
+Si supponga inizialmente una polarizzazione lineare, ovvero che il campo sia diretto solamente lungo un asse, ad esempio \(x\). Il campo ha quindi un andamento del tipo:
+
+\[
+{\vec{B}}_{x}\left(t\right) = b_{x}\left(t\right)\cos\left( \omega_{0}t \right){\hat{\imath}}_{x}
+\]
+
+dove \(b_{x}\left(t\right)\) è l'inviluppo temporale (generalmente un pacchetto di sinusoidi), supposto lentamente variabile rispetto a $\omega_0$.
+
+Si introduce un sistema di riferimento rotante $\left(x',y',z'\right)$ che ruota rispetto al sistema di laboratorio $\left(x,y,z\right)$ attorno all’asse $z$ con velocità angolare costante:
+
+\[
+\vec{\Omega} = -\omega_{0}\hat{\imath}_{z}
+\]
+
+ossia con una rotazione oraria (\textit{clockwise}) vista da un osservatore posto lungo $+z$. I versori del sistema appena introdotto ruotano quindi nel piano $xy$ in direzione negativa dell’angolo azimutale.
+
+L'uso del \textbf{sistema rotante} semplifica notevolmente la descrizione del campo percepito dallo spin. I versori del sistema fisso ($\hat{\imath}_{x}, \hat{\imath}_{y}$) possono essere espressi in funzione di quelli del sistema rotante ($\hat{\imath}_{x'}, \hat{\imath}_{y'}$). 
+
+In particolare, il versore $\hat{\imath}_{x'}$, che coincide con $\hat{\imath}_x$ al tempo $t=0$, può essere espresso, nella base del laboratorio, come:
+
+\[
+\hat{\imath}_{x'} = \mathbf{R}_{z}\!\left( \omega_{0}t \right)\hat{\imath}_{x}
+\]
+
+dove:
+
+\[
+\mathbf{R}_z\!\left(\omega_0 t\right)=
+\begin{pmatrix}
+\cos(\omega_0 t) & \sin(\omega_0 t) & 0\\
+-\sin(\omega_0 t) & \cos(\omega_0 t) & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\]
+
+Il versore $\hat{\imath}_{x}$ può essere espresso come vettore colonna. Esplicitando la matrice di rotazione intorno all'asse $z$, si ricava:
+
+\[
+\hat{\imath}_{x'} = \mathbf{R}_{z}\left( \omega_{0}t \right)\hat{\imath}_{x} = \begin{pmatrix}
+\cos\left( \omega_{0}t \right) & \sin\left( \omega_{0}t \right) & 0 \\
+-\sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right) & 0 \\
+0 & 0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+    1 \\
+    0 \\
+    0
+\end{pmatrix}
+\]
+
+Svolgendo il prodotto matrice-vettore:
+
+\[
+\hat{\imath}_{x'} = 
+\begin{pmatrix}
+    \cos\!\left( \omega_{0}t \right) \\
+    -\sin\!\left( \omega_{0}t \right) \\
+    0
+\end{pmatrix}
+\]
+
+quindi, in forma estesa il versore $\hat{\imath}_{x'}$ è:
+
+\[
+\hat{\imath}_{x'} = \hat{\imath}_{x}\cos\left( \omega_{0}t \right) - \hat{\imath}_{y}\sin\left( \omega_{0}t \right)
+\]
+
+Analogamente, il versore $\hat{\imath}_{y'}$ può essere espresso, nella base del laboratorio, come:
+
+\[
+\hat{\imath}_{y'} = \mathbf{R}_{z}\!\left(\omega_{0}t \right)\hat{\imath}_{y}
+\]
+
+Esplicitando la matrice di rotazione e le componenti del versore $\hat{\imath}_y$:
+
+\[
+\hat{\imath}_{y'} = \mathbf{R}_{z}\left( \omega_{0}t \right) = \begin{pmatrix}
+\cos\left( \omega_{0}t \right) & \sin\left( \omega_{0}t \right) & 0 \\
+-\sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right) & 0 \\
+0 & 0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+    0 \\
+    1 \\
+    0
+\end{pmatrix} = \begin{pmatrix}
+    \sin\!\left( \omega_{0}t \right) \\
+    \cos\!\left( \omega_{0}t \right) \\
+    0
+\end{pmatrix}
+\]
+
+Per cui il versore $\hat{\imath}_{y'}$ è:
+
+\[
+\hat{\imath}_{y'} = \hat{\imath}_{x}\sin\!\left( \omega_{0}t \right) + \hat{\imath}_{y}\cos\!\left( \omega_{0}t \right)
+\]
+
+Poiché la rotazione avviene nel piano $xy$, le relazioni precedenti possono essere scritte in forma matriciale bidimensionale come:
+
+\[
+\begin{pmatrix} \hat{\imath}_{x'} \\ \hat{\imath}_{y'} \end{pmatrix} = \begin{pmatrix}
+\cos\!\left( \omega_{0}t \right) & -\sin\!\left( \omega_{0}t \right) \\
+\sin\!\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right)
+\end{pmatrix} \begin{pmatrix} \hat{\imath}_{x} \\ \hat{\imath}_{y} \end{pmatrix}
+\]
+
+Il determinante della matrice di rotazione è unitario:
+
+\[
+\det\!\left( \mathbf{R}_{z}\left( \omega_{0}t \right)  \right) = \begin{vmatrix}
+\cos\left( \omega_{0}t \right) & - \sin\left( \omega_{0}t \right) \\
+\sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right)
+\end{vmatrix} = \cos^{2}\left( \omega_{0}t \right) + \sin^{2}\left( \omega_{0}t \right) = 1
+\]
+
+La matrice \(\mathbf{R}_{z}\left( \omega_{0}t \right)\) è invertibile, con inversa:
+
+\[
+\mathbf{R}_{z}^{- 1}\left( \omega_{0}t \right) = \begin{pmatrix}
+\cos\left( \omega_{0}t \right) & \sin\left( \omega_{0}t \right) \\
+ - \sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right)
+\end{pmatrix}
+\]
+
+L'inversa della trasformazione di cambio di base coincide con una rotazione di angolo opposto:
+
+\[
+\mathbf{R}_{z}^{- 1}\left( \omega_{0}t \right) = \mathbf{R}_{z}\left( -\omega_{0}t \right)
+\]
+
+La relazione inversa tra i versori è quindi:
+
+\[
+\begin{pmatrix}
+{\hat{\imath}}_{x} \\
+{\hat{\imath}}_{y}
+\end{pmatrix} = \begin{pmatrix}
+\cos\left( \omega_{0}t \right) & \sin\left( \omega_{0}t \right) \\
+ - \sin\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right)
+\end{pmatrix}\begin{pmatrix}
+{\hat{\imath}}_{x'} \\
+{\hat{\imath}}_{y'}
+\end{pmatrix}
+\]
+
+Il versore relativo all'asse \(x\) del sistema fisso, in funzione dei versori del sistema rotante, è:
+
+\[{
+\hat{\imath}}_{x} = {\hat{\imath}}_{x'}\cos\left( \omega_{0}t \right) + {\hat{\imath}}_{y'}\sin\left( \omega_{0}t \right)
+\]
+
+Il campo magnetico polarizzato linearmente, nel sistema rotante, può essere espresso come:
+
+\[
+\begin{aligned}
+\vec{B}_{x}\!\left(t\right) &= b_{x}\!\left(t\right)\cos\!\left(\omega_{0}t\right)\,\hat{\imath}_{x} = b_{x}\!\left(t\right)\cos\!\left(\omega_{0}t\right)
+\left(\hat{\imath}_{x'}\cos\!\left(\omega_{0}t\right) + \hat{\imath}_{y'}\sin\!\left(\omega_{0}t\right)\right) = \\
+&= b_{x}\!\left(t\right)\cos^{2}\!\left(\omega_{0}t\right)\,\hat{\imath}_{x'} + b_{x}\!\left(t\right)\cos\!\left(\omega_{0}t\right)\sin\!\left(\omega_{0}t\right)\,\hat{\imath}_{y'}
+\end{aligned}
+\]
+
+Utilizzando le formule di duplicazione del seno e del coseno ($\cos^2 \alpha = \left(1 + \cos 2\alpha\right)/2$ e $\sin\alpha\cos\alpha = \left(\sin 2\alpha\right)/2$), il campo nel sistema rotante assume la forma:
+
+\[
+{\vec{B}}_{x}\left(t\right) = b_{x}\left(t\right)\left( \dfrac{1}{2}\cos\left( 2\omega_{0}t \right) + \dfrac{1}{2} \right){\hat{\imath}}_{x'} + \dfrac{1}{2}b_{x}\left(t\right)\sin\left( 2\omega_{0}t \right){\hat{\imath}}_{y'}
+\]
+
+Questa scomposizione mostra che un campo RF linearmente polarizzato nel sistema di laboratorio può essere decomposto nella sovrapposizione di due componenti circolarmente polarizzate, una co‑rotante e una contro‑rotante rispetto alla precessione degli spin:
+
+\[
+\vec{B}_x\!\left(t\right) = \dfrac{1}{2}b_x\!\left(t\right)\hat{\imath}_{x'}+\dfrac{1}{2}b_x\!\left(t\right)\left(\cos(2\omega_0 t)\hat{\imath}_{x'} + \sin(2\omega_0 t)\hat{\imath}_{y'}\right)
+\]
+
+Nel sistema rotante solidale con la precessione:
+
+\begin{itemize}[noitemsep]
+    \item La \textbf{componente statica}, ha ampiezza pari a metà del campo originale e rimane ferma rispetto alla magnetizzazione, esercitando una coppia costante che ne provoca il ribaltamento (effetto di risonanza);
+    \item La \textbf{componente controrotante} ruota a frequenza $2\omega_0$ rispetto agli spin. A causa della sua altissima velocità relativa, il suo effetto netto sulla magnetizzazione è trascurabile su tempi scala macroscopici.
+\end{itemize}
+
+Si calcola il valor medio del campo magnetico su un intervallo di tempo sufficientemente lungo, come un periodo dell'onda a radiofrequenza erogata dalla strumentazione, \(T = 2\pi/\omega_0\):
+
+\[
+\begin{aligned}
+\left\langle {\vec{B}}_{x}\left(t\right) \right\rangle &= \dfrac{1}{T}\int_{0}^{T}{{\vec{B}}_{x}\left(t\right)dt} = \dfrac{1}{2T}\int_{0}^{T}{ \left( b_{x}\left(t\right){\hat{\imath}}_{x'} + b_{x}\left(t\right)\left( \cos\left( 2\omega_{0}t \right){\hat{\imath}}_{x'} + \sin\left( 2\omega_{0}t \right){\hat{\imath}}_{y'} \right) \right) \,dt} = \\
+&= \dfrac{1}{2}\left\langle b_{x}\left(t\right) \right\rangle\hat{\imath}_{x'}
+\end{aligned}
+\]
+
+Gli altri termini sono nulli poiché termini sinusoidali integrati su un intervallo temporale un multiplo intero del periodo di oscillazione. 
+
+Questo risultato implica che, nell'uso di bobine a polarizzazione lineare, in condizione di risonanza e valida \textit{rotating wave approximation} \textbf{metà della potenza RF viene persa} poiché la componente controrotante non contribuisce all'eccitazione, ma viene comunque assorbita dai tessuti sotto forma di calore (contribuendo al SAR). Per ovviare a questo problema, le bobine moderne utilizzano spesso la \textbf{polarizzazione circolare} (o in quadratura), che genera direttamente una sola componente rotante sincrona con gli spin.
+
+\subsubsection{Campo RF con polarizzazione circolare}
+
+Per incrementare l'efficienza del sistema di trasmissione si utilizza preferenzialmente un campo RF a polarizzazione circolare (o in quadratura). Tale polarizzazione viene ottenuta sovrapponendo due campi magnetici lineari di uguale ampiezza, orientati ortogonalmente tra loro e alimentati con uno sfasamento elettrico di \SI{90}{\degree} (\autoref{fig:6_Polarizzazione}), generati da antenne poste in quadratura.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.591, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_Polarizzazione.tex}
+    \end{adjustbox}
+    \caption{Campo RF a polarizzazione circolare come sovrapposizione di due campi lineari in quadratura e ortogonali}
+    \label{fig:6_Polarizzazione}
+\end{figure}
+
+Il campo totale risultante, nel sistema di riferimento fisso, è espresso come:
+
+\[
+\vec{B}\!\left(t\right) = B_{1}\left( \cos\left( \omega_{0}t \right){\hat{\imath}}_{x} - \sin\left( \omega_{0}t \right){\hat{\imath}}_{y} \right)
+\]
+
+dove $B_1$ è l'ampiezza del campo RF. La scelta dello sfasamento di \SI{90}{\degree} tra i due campi lineari è cruciale per ottenere una polarizzazione circolare perfetta, in cui il campo risultante ruota con ampiezza costante nel piano trasverso.
+
+Per analizzare il comportamento di questo campo nel sistema rotante, si applicano le trasformazioni dei versori, governate dalla matrice di rotazione:
+
+\[
+\begin{pmatrix} \hat{\imath}_{x'} \\ \hat{\imath}_{y'} \end{pmatrix} = \begin{pmatrix}
+\cos\!\left( \omega_{0}t \right) & -\sin\!\left( \omega_{0}t \right) \\
+\sin\!\left( \omega_{0}t \right) & \cos\left( \omega_{0}t \right)
+\end{pmatrix} \begin{pmatrix} \hat{\imath}_{x} \\ \hat{\imath}_{y} \end{pmatrix}
+\Leftrightarrow \begin{cases}
+{\hat{\imath}}_{x'} = \cos\left( \omega_{0}t \right){\hat{\imath}}_{x} - \sin\left( \omega_{0}t \right){\hat{\imath}}_{y} \\
+{\hat{\imath}}_{y'} = \sin\left( \omega_{0}t \right){\hat{\imath}}_{x} + \cos\left( \omega_{0}t \right){\hat{\imath}}_{y}
+\end{cases} 
+\]
+
+Dalla prima equazione (per il versore di $x'$) si ricava:
+
+\[
+\vec{B}\!\left(t\right)=B_{1}\hat{\imath}_{x'}
+\]
+
+Per ogni istante temporale, il campo magnetico a polarizzazione circolare con frequenza uguale a quella del sistema rotante è orientato lungo l'asse \(x'\). A differenza del caso lineare, questa relazione è valida per ogni istante di tempo, poiché non è ottenuta mediante operazione di media. Dunque, nel sistema rotante, il campo magnetico a polarizzazione circolare risulta:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Costante}: in ogni istante di tempo (non vi sono componenti controrotanti a $2\omega_0$);
+    \item \textbf{Perfettamente allineato}: lungo l'asse $x'$ (o un altro asse trasversale a seconda della fase iniziale);
+    \item \textbf{Interamente efficace}: tutta la potenza RF erogata contribuisce alla rotazione della magnetizzazione.
+\end{itemize}
+
+L'adozione della polarizzazione circolare implica vantaggi clinici e tecnici fondamentali:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Riduzione del SAR}: a parità di angolo di ribaltamento (\textit{flip angle}), la potenza depositata nel paziente è dimezzata, a parità di effetti,  rispetto a una trasmissione lineare;
+    \item \textbf{Miglioramento dell'SNR}: in fase di ricezione, le bobine a quadratura permettono un incremento teorico del rapporto segnale-rumore pari a $\sqrt{2} \approx 41\%$;
+    \item \textbf{Omogeneità di campo}: la distribuzione del campo $B_1$ risulta più uniforme all'interno del volume d'esame.
+\end{enumerate}
+
+Per queste ragioni, la tecnologia a quadratura rappresenta lo standard industriale per le bobine \textit{body} integrate e per le bobine di testa ad alte prestazioni.
+
+\subsection{Condizione di risonanza}\label{condizione-di-risonanza}
+
+Si applica un campo a radiofrequenza (RF), con polarizzazione lineare o circolare; nel primo caso è necessario considerare quantità medie, mentre nel secondo si ottengono relazioni esatte dal punto di vista teorico. Nel sistema rotante, il campo magnetico percepito dallo spin è detto \textbf{campo effettivo}.
+
+Prima dell'applicazione dell'impulso RF, l'equazione che descrive il comportamento dello spin nel sistema rotante, dal punto di vista classico, è:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma\vec{\mu} \times {\vec{B}_{\mathrm{eff}}}
+\]
+
+dove:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\omega{\hat{\imath}}_{z}
+\]
+
+Il termine $B_0\hat{\imath}_z$ rappresenta il \textbf{cam\-po ma\-gne\-ti\-co sta\-ti\-co prin\-ci\-pa\-le}. La quantità $-\gamma^{-1}\omega\hat{\imath}_z$ è un termine fittizio dovuto alla rotazione del sistema di riferimento, che si oppone al campo statico.
+
+Si applica ora un campo RF. Se il sistema rotante ruota con la stessa pulsazione $\omega_0$ del campo magnetico applicato, al campo effettivo va aggiunto un termine costante diretto lungo l'asse $\hat{\imath}_{x'}$:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma\vec{\mu} \times \left( B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\omega{\hat{\imath}}_{z} + B_{1}{\hat{\imath}}_{x'} \right)
+\]
+
+Poiché i due sistemi condividono l'asse $z$, si ha $\hat{\imath}_z = \hat{\imath}_{z'}$. Il campo efficace è:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = \left( B_{0} - \dfrac{\omega}{\gamma} \right) \hat{\imath}_{z'} + B_{1}\hat{\imath}_{x'}
+\]
+
+dove il primo termine rappresenta la componente longitudinale residua (dovuta allo scostamento dalla risonanza) e $B_1$ è l'ampiezza della componente sincrona del campo RF.
+
+Si parla di \textbf{condizione di risonanza} quando la frequenza dell'impulso RF coincide esattamente con la frequenza di Larmor degli spin: $\omega = \omega_{0} = \gamma B_{0}$. In questo stato, il termine longitudinale fittizio annulla il campo statico ($B_0 - \omega/\gamma = 0$) e l'equazione del moto si riduce a:
+
+\[
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma B_{1}\vec{\mu} \times {\hat{\imath}}_{x'}
+\]
+
+In queste condizioni, il momento magnetico precessa esclusivamente attorno all'asse $x'$ del sistema rotante (\autoref{fig:6_PrecessioneRisonanza}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.441, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_PrecessioneRisonanza.tex}
+    \end{adjustbox}
+    \caption{Precessione nel sistema rotante in condizione di risonanza}
+    \label{fig:6_PrecessioneRisonanza}
+\end{figure}
+
+Il termine \textbf{risonanza} indica che il campo magnetico applicato è sintonizzato con la frequenza di precessione degli spin. Nel sistema rotante la dinamica diventa un moto semplice di precessione attorno a $x'$.
+
+L'introduzione del sistema rotante consente di descrivere in modo semplice il comportamento degli spin, mediante un moto di precessione intorno all'asse \(x'\). Nel sistema di riferimento fisso del laboratorio, invece, il contributo del campo a radiofrequenza si somma a quello statico e omogeneo, diretto lungo \(\hat{\imath}_{z}\). Si dimostra che la combinazione dei due campi produce una \textbf{traiettoria elicoidale}, che si allarga progressivamente verso il piano trasverso (\autoref{fig:eq_bloch_rilassamento}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.505, max width=\textwidth, keepaspectratio}
+\includegraphics[trim=0 0 0 4cm, clip]{media/6_IntroMRI/eq_bloch_rilassamento.eps}
+\end{adjustbox}
+\caption{Moto elicoidale nel sistema fisso}
+\label{fig:eq_bloch_rilassamento}
+\end{figure}
+
+Nel sistema rotante con pulsazione $\omega$, il campo efficace è:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = B_{0}{\hat{\imath}}_{z} - \dfrac{1}{\gamma}\omega{\hat{\imath}}_{z} + B_{1}{\hat{\imath}}_{x'}
+\]
+
+La pulsazione di precessione degli spin è:
+
+\[
+\omega_0 = \gamma B_{0} \Leftrightarrow B_{0} = \dfrac{1}{\gamma}\omega_{0}
+\]
+
+La pulsazione del campo a radiofrequenza applicato è:
+
+\[
+\omega_{1} = \gamma B_{1} \Leftrightarrow B_{1} = \dfrac{1}{\gamma}\omega_{1}
+\]
+
+Pertanto, il campo efficace può essere espresso come:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = \dfrac{1}{\gamma}\left[ \left( \omega_{0} - \omega \right){\hat{\imath}}_{z} + \omega_{1}{\hat{\imath}}_{x'} \right]
+\]
+
+Il campo $B_1$, sebbene di intensità molto ridotta rispetto a $B_0$ (nell'ordine dei \si{\micro\tesla}), agisce per un tempo sufficientemente lungo da provocare una rotazione macroscopica della magnetizzazione. L'angolo di rotazione o \textit{flip angle} $\alpha$  dipende dall'area dell'impulso RF:
+
+\[
+\alpha = \gamma \int_{0}^{\tau} B_{1}(t) \, dt
+\]
+
+Per un impulso rettangolare di durata $\tau$, si ha $\alpha = \gamma B_1 \tau$. Ad esempio, per ottenere un \textbf{impulso a \SI{90}{\degree}} ($\alpha = \pi/2$) con $\tau = \SI{1}{\milli\second}$:
+
+\[
+B_{1} = \dfrac{\alpha}{\gamma\tau} = \dfrac{\dfrac{\pi}{2}}{\SI{26.753e7}{\radian\per\second\per\tesla}\SI{1}{\milli\second}} \simeq \SI{5.9}{\micro\tesla}
+\]
+
+Il ribaltamento degli spin operato dal campo RF è detto \textit{flip}.
+
+In un sistema reale, la condizione di risonanza non è mai perfettamente omogenea in tutto il volume a causa di:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Disomogeneità di $B_0$}: imperfezioni del magnete principale;
+    \item \textbf{Chemical Shift}: schermatura elettronica diversa tra acqua e grasso;
+    \item \textbf{Gradienti}: variazioni spaziali introdotte intenzionalmente.
+\end{itemize}
+
+Se $\omega \neq \omega_0$, il campo efficace $\vec{B}_{\mathrm{eff}}$ non giace sul piano trasverso ma possiede una componente lungo $\hat{\imath}_{z'}$. Lo spin precesserà attorno a questo vettore inclinato, rendendo l'eccitazione meno efficiente: l'angolo di \textit{flip} risulterà ridotto e la magnetizzazione non verrà portata completamente nel piano trasverso. Questo sottolinea l'importanza critica della stabilità e dell'omogeneità del campo magnetico principale in MRI.
+
+Riassumendo, campi a radiofrequenza con frequenza di Larmor riescono a \textit{flippare} gli spin anche con intensità molto minore rispetto al campo principale. Tuttavia, quanto più la frequenza del campo a radiofrequenza si discosta dalla frequenza di Larmor, tanto più il campo efficace nel sistema rotante tende a quello statico, e minore è il numero di spin ruotati di \(\alpha\). Le frequenze degli impulsi devono inoltre essere compatibili con la \textbf{frequenza di Larmor} degli isocromati, affinché l'eccitazione sia efficace. Inoltre, le tempistiche di ripetizione ($T_R$) e la durata della sequenza a dover essere compatibili con i tempi di rilassamento ($T_1$ e $T_2$).
+
+\subsection{Calcolo del campo magnetico a radiofrequenza}\label{calcolo-del-campo-magnetico-a-radiofrequenza}
+
+L'uso del \textbf{sistema di riferimento rotante} semplifica la descrizione del comportamento della magnetizzazione sotto l'effetto di un campo RF. In condizione di risonanza ($\omega = \omega_0$) con campo polarizzato circolarmente, l'equazione del moto nel sistema rotante si riduce a una precessione attorno al campo applicato $\vec{B}_1$: 
+
+\[ 
+\left( \dfrac{d\vec{\mu}}{dt} \right)' = \gamma \vec{\mu} \times \vec{B}_1 
+\]
+
+Se l'impulso RF è diretto lungo l'asse $x'$ del sistema rotante ($\vec{B}_1 = B_1 \hat{\imath}_{x'}$), lo spin subirà una rotazione descritta dalla matrice $\mathbf{R}_{x'}$.
+
+Ad esempio, la rotazione di un vettore attorno all'asse $\hat{\imath}_z$ nel sistema fisso è descritta da:
+
+\[
+\vec{\mu}\left(t\right) = {\mathbf{R}}_{z}\left(\omega_0 t\right)\vec{\mu}\left(0\right)
+\]
+
+dove \(\mathbf{R}_z\) è la matrice di rotazione intorno all'asse \(\hat{\imath}_{z}\):
+
+\[
+\mathbf{R}_{z} = 
+\begin{pmatrix}
+\cos\!\left(\omega_0 t\right) & -\sin\!\left(\omega_0 t\right) & 0 \\
+\sin\!\left(\omega_0 t\right) & \cos\!\left(\omega_0 t\right) & 0 \\
+0 & 0 & 1
+\end{pmatrix}
+\]
+
+Analogamente, una rotazione attorno all'asse $\hat{\imath}_{y'}$ è descritta da:
+
+\[
+\vec{\mu}\left(t\right) = {\mathbf{R}}_{y'}\left(\omega_1 t\right)\vec{\mu}\left(0\right)
+\]
+
+con:
+
+\[
+{\mathbf{R}}_{y'} = \begin{pmatrix}
+\cos\left( \omega_1 t \right) & 0 &  \sin\left( \omega_1 t \right) \\
+0 & 1 & 0 \\
+- \sin\left( \omega_1 t \right) & 0 & \cos\left( \omega_1 t \right)
+\end{pmatrix}
+\]
+
+Una rotazione attorno all'asse $\hat{\imath}_{x'}$ è invece descritta da:
+
+\[
+\vec{\mu}\left(t\right) = {\mathbf{R}}_{x'}\left(\omega_1 t\right)\vec{\mu}\left(0\right)
+\]
+
+Con:
+
+\[
+{\mathbf{R}}_{x'} = \begin{pmatrix}
+1 & 0 & 0 \\
+0 & \cos\left( \omega_1 t \right) & - \sin\left( \omega_1 t \right) \\
+0 & \sin\left( \omega_1 t \right) & \cos\left( \omega_1 t \right)
+\end{pmatrix}
+\]
+
+L'angolo di rotazione $\alpha$ (\textit{flip angle}) è determinato dall'integrale temporale dell'ampiezza dell'impulso RF applicato per un intervallo $\tau$:
+
+\[ 
+\dfrac{d\alpha}{dt} = \omega_{1} \Leftrightarrow \alpha = \int_{0}^{\tau} \omega_{1}\!\left(t\right)\,dt = \gamma \int_{0}^{\tau} B_{1}\!\left(t\right)\,dt 
+\] 
+
+Questa formulazione consente di descrivere impulsi non rettangolari, come gli impulsi a modulazione $\mathrm{sinc}$, impiegati per ottenere profili di eccitazione della fetta più selettivi.
+
+Se il campo RF è costante nel tempo, l'angolo di rotazione è dato da:
+
+\[ 
+\alpha = \omega_1\tau = \gamma B_{1}\tau
+\] 
+
+Il vantaggio principale di questo formalismo è la possibilità di descrivere sequenze complesse come prodotto di matrici.
+
+Si applica un impulso RF \(B_1\) diretto lungo l'asse \( \hat{\imath}_{x'} \), tale da provocare una rotazione attorno a $x'$ di ampiezza $\vartheta = \omega_1 \tau_{x'}$. La magnetizzazione si inclina di $\vartheta$ rispetto all'asse $z$.
+
+\[
+\vec{\mu}' = \mathbf{R}_{x'}(\vartheta)\vec{\mu}(0).
+\]
+
+Successivamente, si applica un secondo impulso a radiofrequenza, diretto lungo \(\hat{\imath}_{y'}\), che ruota gli spin di un angolo \(\varphi = \omega_1\tau_{y'}\). La descrizione del vettore di magnetizzazione nel sistema rotante, dopo i due impulsi, è data dalla composizione delle due rotazioni:
+
+\[
+\vec{\mu}\left(t\right) = {\mathbf{R}}_{y'}\left(\varphi\right){\mathbf{R}}_{x'}\left(\vartheta\right)\vec{\mu}\left(0\right)
+\]
+
+Per riportare questa descrizione nel \textbf{sistema del laboratorio} e includere la precessione libera che avviene tra un impulso e l'altro (o dopo l'ultimo impulso), si applica la rotazione attorno all'asse $z$ alla frequenza di Larmor $\omega_0$:
+
+\[
+\vec{\mu}\left(t\right) = \mathbf{R}_{z}\left(\omega_0 t\right)\left({\mathbf{R}}_{y'}\left(\varphi\right){\mathbf{R}}_{x'}(\vartheta)\vec{\mu}\left(0\right)\right)
+\]
+
+Questa rappresentazione compatta è alla base dei simulatori numerici delle sequenze RM e consente di calcolare con precisione la fase e l'ampiezza del segnale ricevuto dalla bobina dopo una sequenza arbitraria di impulsi RF.
+
+\section{Vettore di magnetizzazione}\label{vettore-di-magnetizzazione}
+
+Per ottenere un'immagine RM, il corpo umano viene idealmente suddiviso in \textbf{voxel} o \textbf{volumetti elementari} (\autoref{fig:6_ElementalUniformField}). Ciascun voxel contiene un numero enorme di protoni (circa $\SIrange{1e22}{1e23}{\cubic\centi\meter}$), rendendo necessaria una descrizione statistica tramite il \textbf{vettore di magnetizzazione macroscopica} $\vec{M}$, definito come momento magnetico medio per unità di volume: 
+
+\[ 
+\vec{M} = \dfrac{1}{V}\sum_{i = 1}^{N}{\vec{\mu}}_{i} 
+\]
+
+All'equilibrio termico in un campo $B_0$ lungo $z$, sebbene i singoli spin precessino, le loro fasi sono distribuite casualmente nel piano trasverso. Di conseguenza, le componenti trasversali si annullano mediamente ($\sum \mu_{x,y} \approx 0$), mentre si osserva una magnetizzazione netta longitudinale $M_z = M_0$ dovuta al lieve eccesso di spin nello stato energetico fondamentale (allineati a $B_0$).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.676, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_ElementalUniform.tex}
+    \end{adjustbox}
+    \caption{Volumetto elementare di \(N\) di protoni in un campo magnetico diretto lungo \({\hat{\imath}}_{z}\)}
+    \label{fig:6_ElementalUniformField}
+\end{figure}
+
+Secondo la meccanica quantistica, gli spin possono occupare due livelli energetici: $\ket{-}$, di energia $+\hbar\omega_0/2$, e $\ket{+}$, di energia $-\hbar\omega_0/2$. Dal punto di vista macroscopico, ogni volumetto presenta un vettore di magnetizzazione definito come somma dei singoli momenti magnetici dei protoni, normalizzata per il volume:
+
+\[
+\vec{M} = \dfrac{1}{V}\sum_{i = 1}^{N}{\vec{\mu}}_{i}
+\]
+
+Si trascurano le interazioni con l'ambiente e tra i protoni, assumendo che ogni spin si comporti come un momento magnetico indipendente. In questo caso, la dinamica di ciascun momento magnetico è descritta dall'equazione di precessione classica:
+
+\[
+\dfrac{d{\vec{\mu}}_{i}}{dt} = \gamma{\vec{\mu}}_{i} \times {\vec{B}}_{0}
+\]
+
+Sommando i contributi di tutti gli spin e dividendo per il volume si ottiene:
+
+\[
+\dfrac{1}{V}\sum_{i = 1}^{N}\dfrac{d{\vec{\mu}}_{i}}{dt} = \dfrac{1}{V}\sum_{i = 1}^{N}{\gamma{\vec{\mu}}_{i} \times {\vec{B}}_{0}}
+\]
+
+Per la linearità degli operatori somma e derivata:
+
+\[
+\sum_{i = 1}^{N}{\dfrac{d}{dt}\left( \dfrac{1}{V}{\vec{\mu}}_{i} \right)} = \sum_{i = 1}^{N}{\gamma\dfrac{1}{V}{\vec{\mu}}_{i} \times {\vec{B}}_{0}} \Leftrightarrow \dfrac{d}{dt}\left( \sum_{i = 1}^{N}{\dfrac{1}{V}{\vec{\mu}}_{i}} \right) = \gamma\left( \sum_{i = 1}^{N}{\dfrac{1}{V}{\vec{\mu}}_{i}} \right) \times {\vec{B}}_{0}
+\]
+
+Dalla definizione di magnetizzazione si ottiene:
+
+\[
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times {\vec{B}}_{0}
+\]
+
+ 
+Un insieme di spin che precessano esattamente alla stessa frequenza viene definito \textbf{isocromato} (\textit{isochromat}). In un sistema ideale, l'intero voxel è un isocromato; nella realtà, piccole disomogeneità di campo suddividono il voxel in molteplici isocromati che tendono a perdere coerenza di fase nel tempo.
+
+Si scompone $\vec{M}$ in una componente lungo il campo statico e una componente trasversa, che in coordinate cartesiane con un campo magnetico esterno diretto lungo \({\hat{\imath}}_{z}\), sono:
+
+\[
+\vec{M} = {\vec{M}}_{\parallel} + {\vec{M}}_{\perp}, \quad \vec{M}_{\parallel} = M_z \hat{\imath}_{z}, \quad \vec{M}_{\perp} = M_x \hat{\imath}_{x} + M_y \hat{\imath}_{y}
+\]
+
+L'equazione del moto diventa:
+
+\[
+\dfrac{d}{dt}\left( {\vec{M}}_{\parallel} + {\vec{M}}_{\perp} \right) = \gamma\left( {\vec{M}}_{\parallel} + {\vec{M}}_{\perp} \right) \times B_{0}{\hat{\imath}}_{z}
+\]
+
+Per linearità:
+
+\[
+\dfrac{d{\vec{M}}_{\parallel}}{dt} + \dfrac{d{\vec{M}}_{\perp}}{dt} = \gamma B_{0}{\vec{M}}_{\parallel} \times {\hat{\imath}}_{z} + \gamma B_{0}{\vec{M}}_{\perp} \times {\hat{\imath}}_{z}
+\]
+
+Per definizione di componente parallela del vettore di magnetizzazione, il termine \({\vec{M}}_{\parallel} \times {\hat{\imath}}_{z}\) si annulla:
+
+\[
+{\vec{M}}_{\parallel} \times {\hat{\imath}}_{z} = M_{z}{\hat{\imath}}_{z} \times {\hat{\imath}}_{z} = \vec{0}
+\]
+
+Per cui:
+
+\[
+\dfrac{d{\vec{M}}_{\parallel}}{dt} + \dfrac{d{\vec{M}}_{\perp}}{dt} = \gamma B_{0}{\vec{M}}_{\perp} \times {\hat{\imath}}_{z}
+\]
+
+Scrivendo le due equazioni per le proiezioni si ha:
+
+\[
+\begin{cases}
+\dfrac{dM_{\parallel}}{dt} = 0 \\[0.7em]
+\dfrac{d{\vec{M}}_{\perp}}{dt} = \gamma B_{0}{\vec{M}}_{\perp} \times {\hat{\imath}}_{z}
+\end{cases}
+\]
+
+Le equazioni ottenute suggeriscono che $M_z$ resti costante nel tempo e $M_{\perp}$ precessi all'infinito. Questa modellazione, infatti, non considera le interazioni tra spin e ambiente (reticolo) o tra spin stessi. La termodinamica impone il ritorno all'equilibrio tramite scambi energetici:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Rilassamento longitudinale ($T_1$)}: recupero della magnetizzazione lungo $z$ tramite scambio di energia con il reticolo molecolare (\textit{spin-lattice});
+    \item \textbf{Rilassamento trasversale ($T_2$)}: decadimento della magnetizzazione nel piano $xy$ dovuto alla perdita di coerenza tra gli spin (\textit{spin-spin}).
+\end{itemize}
+
+Come risultato delle due evoluzioni, il modulo del vettore magnetizzazione non è costante nel tempo.
+
+Per chiarire questo concetto, si consideri un volumetto in un campo magnetico lungo \(\hat{\imath}_{z}\). All'equilibrio termodinamico, il vettore di magnetizzazione ha modulo \(M_0\) ed è diretto lungo il campo. Se si applica un impulso elettromagnetico che ruota \(\vec{M}\), durante il ritorno all'equilibrio la componente longitudinale \(M_z\) cresce lentamente verso \(M_0\), mentre la componente trasversale \(M_{\perp}\) decade rapidamente verso zero.
+
+Questo comportamento è descritto dalle \textbf{equazioni di Bloch}, basate su una descrizione classica della materia. La complessità del moto di \(\vec{M}\) deriva dal fatto che esso rappresenta la somma di circa \(10^{23}\) momenti magnetici, ciascuno con un'evoluzione influenzata dall'ambiente.
+
+L'ampiezza della magnetizzazione all'equilibrio $M_0$ è proporzionale all'intensità del campo $B_0$ e alla densità protonica $\rho$. Utilizzando l'approssimazione per alte temperature ($k_B T \gg \hbar\omega_0$), la magnetizzazione è data dalla \textbf{legge di Curie}, per una popolazione di spin-1/2:
+
+\[
+M_{0} \simeq \dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}B_{0}\dfrac{N}{V}
+\]
+
+Il rapporto tra il numero di spin (pari a \(N\) per volumetto) e il volume del corpo è detto \textbf{densità protonica} \(\rho\):
+
+\[
+\rho = \dfrac{N}{V}
+\]
+
+Per cui:
+
+\[
+M_{0} \simeq \dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}B_{0}\rho
+\]
+
+Le interazioni degli spin con l'ambiente dipendono dalla biochimica e dallo stato fisiologico del tessuto. Conoscendo le tempistiche con cui $\vec{M}$ ritorna all'equilibrio (tramite $T_1$ e $T_2$), è possibile ricostruire il contrasto dell'immagine RM.
+
+\subsection{Interazione spin-reticolo}\label{interazione-spin-reticolo}
+
+In condizioni reali, gli spin non sono indipendenti, ma interagiscono continuamente sia con il materiale in cui sono immersi, sia con gli altri spin del reticolo. Per questo motivo, l'equazione semplificata per la componente longitudinale:
+
+\[
+\dfrac{dM_{\parallel}}{dt} = 0
+\]
+
+risulta non valida, poiché trascura tali interazioni. Infatti, anche se i momenti magnetici dei protoni tendono ad allinearsi con il campo esterno, le interazioni con l'ambiente impediscono al vettore $\vec{M}$ di rimanere perfettamente allineato lungo $\hat{\imath}_z$.
+
+Ogni spin può essere inclinato rispetto all'asse verticale di un angolo $\vartheta$ e interagisce costantemente con gli spin vicini. L'angolo $\vartheta$ rappresenta l'inclinazione del vettore che congiunge lo spin con il centro del sistema di riferimento rispetto al campo magnetico principale (\autoref{fig:6_spinDiffAngle}). Nell'analisi della componente longitudinale, si possono trascurare le repulsioni coulombiane tra protoni, assumendo che la distanza internucleare sia molto maggiore del raggio d'azione delle forze elettriche.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.731, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_spinDiffAngle.tex}
+    \end{adjustbox}
+    \caption{Spin con diverse inclinazioni}
+    \label{fig:6_spinDiffAngle}
+\end{figure}
+
+Ogni spin può essere trattato come un \textbf{dipolo magnetico elementare}, il cui potenziale vettore è:
+
+\[
+\vec{A} = \dfrac{\mu_0}{4\pi} \dfrac{\vec{\mu} \times \vec{r}}{r^3}
+\]
+
+dove $\vec{r}$ è la distanza tra due spin (\autoref{fig:6_SpinDistance}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.731, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_SpinDistance.tex}
+    \end{adjustbox}
+    \caption{Vettore distanza tra due spin}
+    \label{fig:6_SpinDistance}
+\end{figure}
+
+Il campo prodotto dal dipolo (\autoref{fig:6_spinMangField}), dal punto di vista classico, è:
+
+\[
+\vec{B} = \vec{\nabla} \times \vec{A} = \vec{\nabla} \times \left( \dfrac{\mu_0}{4\pi} \dfrac{\vec{\mu} \times \vec{r}}{r^3} \right)
+\]
+
+Si dimostra che la soluzione di tale equazione è data da:
+
+\[
+\begin{cases}
+B_x = \dfrac{\mu_0}{4\pi} \dfrac{3\mu}{r^3}
+\sin\vartheta\cos\vartheta\cos\varphi \\[0.7em]
+
+B_y = \dfrac{\mu_0}{4\pi}\dfrac{3\mu}{r^3}\sin\vartheta\cos\vartheta\sin\varphi \\[0.7em]
+
+B_z = \dfrac{\mu_0}{4\pi}\dfrac{\mu}{r^3}
+\left(3\cos^2\vartheta - 1\right)
+\end{cases}
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.436, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_spinMangField.tex}
+    \end{adjustbox}
+    \caption{Simmetria cilindrica del campo prodotto da uno spin}
+    \label{fig:6_spinMangField}
+\end{figure}
+
+Per il \textbf{principio di sovrapposizione}, ogni spin influenza gli spin vicini ed è influenzato da essi. La componente lungo $\hat{\imath}_z$ è legata allo scambio energetico. L'energia potenziale di un dipolo immerso in un campo magnetico \({\vec{B}}_{0}\), secondo la meccanica classica, è:
+
+\[
+U = - \vec{\mu} \cdot {\vec{B}}_{0}
+\]
+
+Con $\vec{B}_0 = B_0\hat{\imath}_z$:
+
+\[
+U = - \mu_{z}B_{0}
+\]
+
+da cui segue che le transizioni energetiche tra spin coinvolgono la componente verticale.
+
+L'interpretazione delle componenti lungo \({\hat{\imath}}_{x}\) e \({\hat{\imath}}_{y}\) del campo prodotto da uno spin, \(B_{x}, B_{y}\), è più complessa, poiché bisogna considerare che i dipoli non sono fermi nello spazio, ma precessano attorno all'asse individuato dal campo esterno, influenzando tale componente. In particolare, a causa dell'agitazione termica, i dipoli sono in moto casuale. L'agitazione termica è molto intensa nei liquidi, come quelli che compongono prevalentemente il corpo umano, e nei gas.
+
+A causa di tale agitazione, i dipoli si muovono reciprocamente in modo continuo. Le interazioni reciproche tra i campi magnetici degli spin sono molto complesse da descrivere; infatti, la teoria del rilassamento è altamente sofisticata e può essere affrontata solo mediante la meccanica quantistica. In letteratura esistono trattazioni relative esclusivamente a sostanze pure. Attualmente, non esistono modelli quantistici esatti in grado di descrivere il rilassamento nel corpo umano, a causa dell'elevato numero di molecole coinvolte, come acqua, sali disciolti, proteine, lipidi, ecc. Nell'analisi della risonanza magnetica, si adottano leggi che descrivono in modo approssimativo, ma sufficientemente fedele, i meccanismi di rilassamento nei tessuti umani.
+
+Per le interazioni tra i vari spin, un protone non è soggetto a un campo magnetico identico a quello statico applicato, ma a uno prossimo. Ogni spin, influenzato dagli altri, ruota attorno all'asse individuato dal campo magnetico principale con una propria frequenza di Larmor. Quando viene applicato un campo magnetico a frequenza \(\omega_{0} = \gamma B_{0}\), possono avvenire transizioni degli spin dallo stato \(\ket{+}\) allo stato \(\ket{-}\) e viceversa. Un dipolo magnetico, soggetto a una radiazione elettromagnetica a frequenza \(\omega_{0}\), prossima a quella di precessione, può essere indotto a una transizione verso l'alto o verso il basso:
+
+\begin{itemize}[noitemsep]
+\item
+  Nella transizione dal livello energetico  $\ket{+}$ a $\ket{-}$, il protone assorbe un fotone di energia \(\hbar\gamma B_{0} = \hbar\omega_{0}\);
+\item
+  Nella transizione dal livello energetico $\ket{-}$ a $\ket{+}$, il protone emette un fotone di energia \(\hbar\omega_{0}\). Questo fenomeno è noto come \textit{processi di rilassamento mediati dal reticolo}, poiché il protone emette un fotone che può stimolare un altro protone vicino a transitare da \(\ket{-}\) a \(\ket{+}\).
+\end{itemize}
+
+Il passaggio dallo stato \(\ket{+}\) a \(\ket{-}\) produce l'emissione di un fotone che può stimolare un altro spin vicino, inducendolo a sua volta a transitare da \(\ket{-}\) a \(\ket{+}\). Le interazioni energetiche a livello microscopico sono quindi molto complesse, a causa dell'elevato numero di spin contenuti in un volumetto elementare.
+
+Per analizzare il comportamento di un singolo spin rispetto alla massa circostante, è possibile ricorrere alla statistica di Boltzmann, considerando lo spin a contatto con il reticolo, o \textit{lattice}, come un piccolo sistema in interazione con un altro contenente un numero di spin molto maggiore.
+
+Sia \(N^{+}\) il numero di protoni nel livello energetico \(E^{+} = - \hbar\gamma B_{0}/2\) e \(N^{-}\) il numero di protoni nel livello energetico \(E^{-} = \hbar\gamma B_{0}/2\). Sia \(W_{+ \to -}\) il tasso di transizione dallo stato \(\ket{+}\) a \(\ket{-}\), e \(W_{- \to +}\) il tasso opposto (\autoref{fig:6_TransizionePopolEnergia}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.455, max width=\textwidth, keepaspectratio}
+    \input{Image/6_IntroMRI/6_TransizionePopolEnergia.tex}
+    \end{adjustbox}
+    \caption{Probabilità di transizioni}
+    \label{fig:6_TransizionePopolEnergia}
+\end{figure}
+
+In meccanica quantistica, le due probabilità per unità di tempo esprimono come:
+
+\[
+\begin{cases}
+W_{+ \rightarrow -} = \bra{+}\hat{\mu}\ket{-} \\
+W_{- \rightarrow +} = \bra{-}\hat{\mu}\ket{+}
+\end{cases}
+\]
+
+Queste quantità possono essere stimate conoscendo l'hamiltoniano \(\hat{H}\) del sistema. Tuttavia, data la complessità dovuta al gran numero di particelle nel volumetto elementare, si preferisce ricorrere alla statistica di Boltzmann.
+
+All'equilibrio termodinamico, il numero delle transizioni dallo stato \(\ket{+}\) allo stato \(\ket{-}\) deve essere uguale al numero delle transizioni da \(\ket{-}\) a \(\ket{+}\), in quanto l'energia del sistema si conserva. Si instaura così un equilibrio dinamico, per tale motivo è possibile scrivere l'uguaglianza:
+
+\[
+N^{+}W_{+ \to -} = N^{-}W_{- \to +}
+\]
+
+dove \(N^{+}W_{+ \to -}\) è il numero dei protoni che dallo stato \(\ket{+}\) transitano allo stato \(\ket{-}\) e \(N^{-}W_{- \to +}\) è il numero dei protoni che eseguono la transizione opposta. Le transizioni devono essere tali da mantenere la popolazione degli spin costante. Si scrive l'equazione all'equilibrio termodinamico come:
+
+\[
+N^{+}W_{+ \to -} = N^{-}W_{- \to +} \Leftrightarrow \dfrac{W_{+ \to -}}{W_{- \to +}} = \dfrac{N^{-}}{N^{+}}
+\]
+
+Per la statistica di Boltzmann, il rapporto tra i due tassi di transizione è dato dal rapporto degli esponenziali:
+
+\[
+\dfrac{W_{+ \to -}}{W_{- \to +}} = \dfrac{\exp\left( -\dfrac{E^{+}}{k_{B}T} \right)}{\exp\left( -\dfrac{E^{-}}{k_{B}T} \right)} = \exp\left( - \dfrac{E^{+} - E^{-}}{k_{B}T} \right)
+\]
+
+Sebbene non sia possibile valutare numericamente i due tassi di transizione, è possibile valutarne il rapporto mediante la meccanica statistica.
+
+Si scrive l'equazione differenziale che collega l'evoluzione temporale del numero di protoni che si trovano nello stato \(\ket{+}\). La variazione nel tempo del numero di spin nello stato energetico \(\ket{+}\) dipende dal numero di protoni che dallo stato \(\ket{-}\) passano allo stato \(\ket{+}\), a cui va sottratto il numero di protoni che transitano dallo stato \(\ket{+}\) a quello \(\ket{-}\) nell'intervallo temporale infinitesimo \(dt\):
+
+\[
+\dfrac{dN^{+}}{dt} = N^{-}W_{- \to +} - N^{+}W_{+ \to -}
+\]
+
+Da questa espressione si evince che le quantità \(W_{- \to +}\) e \(W_{+ \to -}\) sono dimensionalmente omogenee con l'inverso di un tempo:
+
+\[
+\left[ W_{- \rightarrow +} \right] = \left[\si{\per\second} \right]
+\]
+
+In altre parole, \(W_{- \to +}\) e \(W_{+ \to -}\) sono delle probabilità per unità di tempo.
+
+Analogamente per la popolazione di spin nello stato \(\ket{-}\): la variazione del numero di spin nell'unità di tempo è data dalla popolazione di spin nello stato \(\ket{+}\) che transita nello stato \(\ket{-}\) a cui va sottratto il numero di spin che esegue la transizione opposta:
+
+\[
+\dfrac{dN^{-}}{dt} = N^{+}W_{+ \to -} - N^{-}W_{- \to +}
+\]
+
+Si scrivono le equazioni in termini di differenza di popolazioni \(\Delta N\):
+
+\[
+\Delta N = N^{+} - N^{-}
+\]
+
+Il parametro \(\Delta N\) è fondamentale poiché la magnetizzazione macroscopica del volumetto elementare \(\vec{M}\) è proporzionale alla differenza di popolazione di spin nello stato \textit{up} (o \(\ket{+}\)) rispetto a quelle nello stato \textit{down} (o \(\ket{-}\)):
+
+\[
+\left| \vec{M} \right| \propto \Delta N = N^{+} - N^{-}
+\]
+
+La magnetizzazione è, in ultima analisi, legata all'eccesso di spin paralleli al campo magnetico principale, rispetto a quelli antiparalleli. Per tale motivo è conveniente ragionare in termini di evoluzione della differenza di popolazione, piuttosto che mediante la variazione delle singole popolazioni.
+
+Dalle equazioni differenziali, che descrivono l'evoluzione temporale di una popolazione:
+
+\[
+\begin{cases}
+\dfrac{dN^{+}}{dt} = N^{-}W_{- \to +} - N^{+}W_{+ \to -} \\[0.7em]
+\dfrac{dN^{-}}{dt} = N^{+}W_{+ \to -} - N^{-}W_{- \to +}
+\end{cases} 
+\]
+
+sottraendo membro a membro si ha:
+
+\[
+\dfrac{d}{dt}\left( N^{+} - N^{-} \right) = N^{-}W_{- \to +} - N^{+}W_{+ \to -} - N^{+}W_{+ \to -} + N^{-}W_{- \to +}
+\]
+
+Da cui:
+
+\[
+\dfrac{d\Delta N}{dt} = 2N^{-}W_{- \to +} - 2N^{+}W_{+ \to -}
+\]
+
+Sia \(N\) il numero totale degli spin contenuto nel volumetto elementare. Siccome il volume non scambia materia con l'esterno, il numero degli spin è costante:
+
+\[
+N = N^{+} + N^{-} = \mathrm{const}
+\]
+
+Per definizione:
+
+\[
+\Delta N = N^{+} - N^{-}
+\]
+
+Sommando membro a membro sia ha:
+
+\[
+N + \Delta N = 2N^{+} \to N^{+} = \dfrac{1}{2}(N + \Delta N)
+\]
+
+Invece, sottraendo membro a membro, si ha:
+
+\[
+N - \Delta N = 2N^{-} \Leftrightarrow N^{-} = \dfrac{1}{2}\left(N - \Delta N\right)
+\]
+
+L'equazione differenziale:
+
+\[
+\dfrac{d}{dt}\left( N^{+} - N^{-} \right) = 2N^{-}W_{- \to +} - 2N^{+}W_{+ \rightarrow -}
+\]
+
+Può essere scritta come:
+
+\[
+\dfrac{d\Delta N}{dt} = 2\dfrac{1}{2}\left(N - \Delta N\right)W_{- \to +} - 2\dfrac{1}{2}\left(N + \Delta N\right)W_{+ \to -} = \left(N - \Delta N\right)W_{- \to +} - \left(N + \Delta N\right)W_{+ \to -}
+\]
+
+Raccogliendo \(N\) e \(\Delta N\) al secondo membro si ha:
+
+\[
+\dfrac{d\Delta N}{dt} = N\left( W_{- \to +} - W_{+ \to -} \right) - \Delta N\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+Queste equazioni devono essere sempre valide poiché non sono state proposte ipotesi particolari semplificative. Se le equazioni sono sempre valide, lo sono anche all'equilibrio termodinamico, condizione in cui non vi è nessuna variazione di \(\Delta N\) dato che le due popolazioni presentano lo stesso numero di spin, nonostante la variazione della configurazione del sistema. Dal punto di vista matematico, all'equilibrio termodinamico si ha:
+
+\[
+\dfrac{d\Delta N}{dt} = 0
+\]
+
+Dunque, \(\Delta N = \Delta N_{0} = \mathrm{const}\). 
+
+Siano \(N_{0}^{+}\) e \(N_{0}^{-}\) rispettivamente il numero di spin nello stato \(\ket{+}\) e nello stato \(\ket{-}\) all'equilibrio termodinamico. Allora:
+
+\[
+\Delta N_{0} = N_{0}^{+} - N_{0}^{-}
+\]
+
+La quantità \(\Delta N_{0}\) è la differenza di spin nello stato \(\ket{+}\) rispetto a quelli nello stato \(\ket{-}\) all'equilibrio termodinamico; ciò produce la magnetizzazione macroscopica \(\vec{M}\).
+
+All'equilibrio, l'equazione differenziale:
+
+\[
+\dfrac{d\Delta N}{dt} = N\left( W_{- \to +} - W_{+ \to -} \right) - \Delta N\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+Diventa:
+
+\[
+N\left( W_{- \to +} - W_{+ \to -} \right) - \Delta N_{0}\left( W_{- \to +} + W_{+ \to -} \right) = 0
+\]
+
+Si ricava \(\Delta N_{0}\):
+
+\[
+\Delta N_{0} = N\dfrac{W_{- \to +} - W_{+ \to -}}{W_{- \to +} + W_{+ \to -}}
+\]
+
+Sapendo che il valore all'equilibrio termodinamico dell'eccesso di spin è \(\Delta N_{0}\), è possibile ricavare l'andamento temporale di \(\Delta N\). Poiché \(\Delta N_{0}\) è costante, è possibile sottrarre la sua derivata al primo membro dell'equazione:
+
+\[
+\dfrac{d\Delta N}{dt} = N\left( W_{- \to +} - W_{+ \to -} \right) - \Delta N\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+Ottenendo:
+
+\[
+\dfrac{d}{dt}\left( \Delta N - \Delta N_{0} \right) = N\left( W_{- \to +} - W_{+ \to -} \right) - \Delta N\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+Al secondo membro si raccoglie il termine \(\left( W_{- \to +} + W_{+ \to -} \right)\), ottenendo:
+
+\[
+\dfrac{d}{dt}\left( \Delta N - \Delta N_{0} \right) = \left( N\dfrac{W_{- \to +} - W_{+ \to -}}{W_{- \to +} + W_{+ \to -}} - \Delta N \right)\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+All'equilibrio termodinamico, si ha:
+
+\[
+\Delta N_{0} = N\dfrac{W_{- \to +} - W_{+ \to -}}{W_{- \to +} + W_{+ \to -}}
+\]
+
+Per cui, l'equazione differenziale può essere scritta come:
+
+\[
+\dfrac{d}{dt}\left( \Delta N - \Delta N_{0} \right) = \left( \Delta N_{0} - \Delta N \right)\left( W_{- \to +} + W_{+ \to -} \right)
+\]
+
+Poiché \(W_{- \to +}\) e \(W_{+ \to -}\) sono probabilità per unità di tempo, si definisce:
+
+\[
+\dfrac{1}{T_{1}} = W_{- \to +} + W_{+ \to -}
+\]
+
+Con questa posizione, l'equazione differenziale si può scrivere:
+
+\[
+\dfrac{d}{dt}\left( \Delta N - \Delta N_{0} \right) = \dfrac{1}{T_{1}}\left( \Delta N_{0} - \Delta N \right)
+\]
+
+Al fine di avere la stessa quantità, si raccoglie un segno meno al secondo membro:
+
+\[
+\dfrac{d}{dt}\left( \Delta N - \Delta N_{0} \right) = - \dfrac{1}{T_{1}}\left( \Delta N - \Delta N_{0} \right)
+\]
+
+L'evoluzione temporale di \(\Delta N\) è quindi governata dalla costante di tempo \(T_{1}\), detta tempo di rilassamento longitudinale o \textbf{spin-reticolo} (\textit{spin-lattice}).
+
+La relazione individuata è molto approssimata, poiché i tassi di transizione non sono note a priori, ma permette di descrivere l'evoluzione temporale dell'eccesso degli spin \textit{up} nel tempo. La soluzione dell'equazione è di tipo esponenziale crescente verso il valore di regime \(\Delta N_{0}\), con costante di tempo \(T_{1}\).
+
+Generalizzando, in un sistema di spin immerso in un campo magnetico, la componente longitudinale del vettore di magnetizzazione tende a raggiungere il valore di equilibrio, dato dalla legge di Curie, con costante di tempo \(\tau = T_{1}\) (\autoref{fig:6_MagnLotForz}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.914, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_MagnLotForz.tex}
+    \end{adjustbox}
+    \caption{Evoluzione temporale del vettore di magnetizzazione netta per effetto del campo principale}
+    \label{fig:6_MagnLotForz}
+\end{figure}
+
+Se il campo magnetico principale viene disattivato dopo il raggiungimento dell'equilibrio termodinamico, la componente longitudinale del vettore di magnetizzazione si annulla. Il decadimento è esponenziale con costante di tempo \(T_{1}\) (\autoref{fig:6_MagnLotRelax}).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.675, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_MagnLotRelax.tex}
+    \end{adjustbox}
+    \caption{Evoluzione del vettore di magnetizzazione alla rimozione del campo principale}
+    \label{fig:6_MagnLotRelax}
+\end{figure}
+
+Il tempo \(T_{1}\) riguarda gli scambi energetici tra gli spin e il reticolo, ed è associato alla componente lungo \({\hat{\imath}}_{z}\). L'equazione di Bloch \(dM_{z}/dt = 0\) viene corretta introducendo l'andamento temporale, dettato dalla costante di tempo \(T_{1}\):
+
+\[
+\dfrac{dM_{z}}{dt} = \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right)
+\]
+
+Questa è detta \textbf{prima equazione di Bloch}. Il tempo \(T_{1}\), o tempo di rilassamento longitudinale, riflette le interazioni tra uno spin e il reticolo, considerato come un serbatoio termico. In generale, \(T_{1}\) è maggiore nei liquidi rispetto ai solidi.
+
+La soluzione della prima equazione di Bloch è del tipo:
+
+\[
+M_{z}\left(t\right) = M_{z}\left(0\right)\exp\left( - \dfrac{t}{T_{1}} \right) + M_{0}\left( 1 - \exp\left( - \dfrac{t}{T_{1}} \right) \right)
+\]
+
+Questa equazione è fondamentale per descrivere come il vettore di magnetizzazione ritorni all'equilibrio dopo una perturbazione.
+
+Il parametro \(T_{1}\) è essenziale per la caratterizzazione dei tessuti, e quindi per l'\textit{imaging} in risonanza magnetica. Tessuti diversi presentano valori specifici di tempo di rilassamento longitudinale. Ad esempio, per:
+
+\begin{itemize}[noitemsep]
+    \item I \textbf{liquidi puri} (come il liquor) hanno $T_1$ molto lunghi (secondi), poiché le fluttuazioni termiche sono troppo rapide rispetto a $\omega_0$.
+    \item I \textbf{tessuti grassi} hanno $T_1$ molto brevi, poiché le frequenze di rotazione delle molecole lipidiche sono vicine alla frequenza di risonanza.
+\end{itemize}
+
+Questa differenza di tempi di rilassamento è la base del \textbf{contrasto pesato in $T_1$}, fondamentale per la visualizzazione dell'anatomia.
+
+\subsection{Interazioni spin-spin}\label{interazioni-spin-spin}
+
+Un importante meccanismo responsabile del decadimento delle componenti trasversali della magnetizzazione è l'interazione \textbf{spin-spin}. Ciascuno spin genera infatti un \textbf{campo magnetico locale} che si sovrappone al campo principale $B_0\hat{\imath}_z$, alterando la frequenza di precessione degli spin vicini.
+
+Si consideri un singolo spin: il campo da esso prodotto è indicato con $\vec{B}_\mathrm{loc}$. Gli altri spin generano campi locali differenti. Poiché gli spin si muovono per agitazione termica e interagiscono tra loro, tali campi non sono prevedibili né costanti. 
+
+Per descrivere il campo locale percepito da uno spin si usa il valore quadratico medio:
+
+\[
+B_{\mathrm{RMS}} = \sqrt{\left\langle \left| {\vec{B}}_{loc} \right|^{2} \right\rangle}
+\]
+
+Esiste quindi una componente magnetica media lungo \({\hat{\imath}}_{z}\), che si sovrappone al campo magnetico principale \(B_{0}{\hat{\imath}}_{z}\), determinando una variazione della frequenza di precessione degli spin attorno all'asse \({\hat{\imath}}_{z}\):
+
+\[
+\omega_\mathrm{loc}\left(t\right) = \gamma \left( B_0 + B_\mathrm{loc}\!\left(t\right)\right)
+\]
+
+A causa dell'agitazione termica, gli spin sono in moto relativo, quindi la loro posizione è dinamica. Ne consegue che il campo locale prodotto da uno spin varia nel tempo, e il valor quadratico medio diventa funzione del tempo:
+
+\[
+B_{RMS}\left(t\right)  = \sqrt{\left\langle \left| {\vec{B}}_{loc}\left(t\right)  \right|^{2} \right\rangle}
+\]
+
+Sia \(t_{1}\) un primo istante di osservazione: il campo locale prodotto da uno spin vale \({\vec{B}}_\mathrm{loc}(t_{1})\). In un istante successivo \(t_{2}\), il campo, a causa dei moti termici, sarà diverso:
+
+\[
+{\vec{B}}_\mathrm{loc}\left( t_{1} \right) \neq {\vec{B}}_\mathrm{loc}\left( t_{2} \right)
+\]
+
+Questo risultato è dovuto alla diversa configurazione degli spin tra gli istanti \(t_{1}\) e \(t_{2}\).
+
+La frequenza di precessione intorno all'asse \({\hat{\imath}}_{z}\) di ciascuno spin risulta una funzione aleatoria del tempo:
+
+\[
+\Delta \omega\!\left(t\right) = \omega_\mathrm{loc}\!\left(t\right) - \omega_0 = \gamma B_\mathrm{loc}\!\left(t\right)
+\]
+
+La differenza tra le frequenze di precessione è, dunque, una funzione del tempo. Dati due istanti temporali, risulta:
+
+\[
+\Delta \omega\left( t_{1} \right) = \gamma{\vec{B}}_\mathrm{loc}\left( t_{1} \right) \neq \Delta \omega\left( t_{2} \right) = \gamma B_\mathrm{loc}\left( t_{2} \right)
+\]
+
+Ovviamente \(\Delta \omega\left( t_{1} \right) \neq \Delta \omega\left( t_{2} \right)\) poiché i campi locali nei due istanti temporali sono diversi.
+
+Si vuole studiare il fenomeno del campo locale nel sistema di riferimento rotante. Trascurando la frequenza principale \(\omega_{0}\), restano solamente le variazioni \(\Delta \omega\) dovute alle interazioni tra uno spin e i protoni locali. Queste variazioni, nel sistema rotante danno luogo a delle variazioni di fase:
+
+\[
+\vartheta = \int_{t_{0}}^{t_{1}}{\Delta \omega\!\left( t' \right)dt'}
+\]
+
+Può capitare che in un istante la fase cresca più rapidamente, altre volte meno rapidamente (\autoref{fig:6_VarPhaseLocB}). In ogni caso la rotazione degli spin con rapporto giromagnetico positivo $\gamma > 0$ avviene sempre, complessivamente, in senso orario. Nel sistema rotante, in particolare, le variazioni di fase possono essere sia positive che negative; di conseguenza, la proiezione dello spin sul piano \(x'y'\) non è fissa ma varia nel tempo, secondo la sua variazione di fase legate al campo locale.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.800, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_VarPhaseLocB.tex}
+    \end{adjustbox}
+    \caption{Variazione della fase a causa del campo locale}
+    \label{fig:6_VarPhaseLocB}
+\end{figure}
+
+La proiezione di tutti gli spin nel piano \(x'y'\) è casuale, poiché  il campo locale che ogni spin percepisce è  aleatorio. È possibile, quindi, concludere che le proiezioni degli spin sono tutte distribuite uniformemente nel piano \(x'y'\). Di conseguenza, l'effetto medio, percepito a livello macroscopico nel volumetto contenente un numero di Avogadro di particelle, è l'annullamento delle componenti trasverse del vettore di magnetizzazione. Infatti, le componenti trasversali dei singoli spin, essendo casuali, si elidono a vicenda; ovvero, la risultante media della componente trasversa del vettore di magnetizzazione è nulla, dato l'elevato numero di spin considerato (\autoref{fig:6_DeletingTraCoord}):
+
+\[
+\vec{M}_{+} \rightarrow 0
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.991, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_DeletingTraCoord.tex}
+    \end{adjustbox}
+    \caption{Eliminazione delle componenti trasverse degli spin causa distribuzione uniforme}
+    \label{fig:6_DeletingTraCoord}
+\end{figure}
+
+Le componenti longitudinali dei campi prodotti dagli spin inducono oscillazioni di fase diverse per ciascuno spin, producendo sfasamento e defasamento. La somma di tali effetti porta all'annullamento macroscopico della magnetizzazione trasversale.
+
+Il tempo con cui la componente trasversale media va a zero può essere stimato, studiando le interazioni tra due spin. Si suppone che a un certo istante di tempo le fasi dei due spin siano le stesse. In generale, la differenza di fase è data da:
+
+\[
+\Delta \phi = \phi_{1} - \phi_{2} = \left( \phi_{0}^{1} - \Delta \omega_{\mathrm{loc}_{1}}t \right) - \left( \phi_{0}^{2} - \Delta \omega_{\mathrm{loc}_{2}}t \right)
+\]
+
+dove \(\Delta \omega_{\mathrm{loc}_{1}}\) e \(\Delta \omega_{\mathrm{loc}_{2}}\) sono le frequenze di precessione relative dei campi magnetici locali rispetto al campo magnetico principale. Se le fasi iniziali dei due spin sono le stesse, ovvero \(\phi_{0}^{1} = \phi_{0}^{2}\), la differenza di fase si scrive come:
+
+\[
+\Delta \phi = - \left( \Delta \omega_{\mathrm{loc}_{1}} - \Delta \omega_{\mathrm{loc}_{2}} \right) t
+\]
+
+Le frequenze di precessione relative rispetto a quelle del campo magnetico principale possono essere scritte in funzione del campo locale:
+
+\[
+\Delta \omega_{\mathrm{loc}_{i}} = \gamma B_{\mathrm{loc}_{i}},\quad i = 1,2
+\]
+
+Per cui la differenza di fase può essere scritta come:
+
+\[
+\Delta \phi = - \left( \gamma B_{\mathrm{loc}_{1}} - \gamma B_{\mathrm{loc}_{2}} \right)t
+\]
+
+Si indica la differenza di campi locali come:
+
+\[
+\Delta B_\mathrm{loc} = B_{\mathrm{loc}_{1}} - B_{\mathrm{loc}_{2}}
+\]
+
+Si ottiene:
+
+\[
+\Delta \phi = - \gamma\Delta B_\mathrm{loc}t
+\]
+
+Per avere una risultante netta nulla nel piano trasverso, le due proiezioni sul piano \(x' y'\) devono essere uguali in modulo ma opposte in verso (ovvero la differenza di fase deve essere $\Delta\phi = \pi$). È, ora, possibile ottenere il tempo con cui due spin annullano le proprie componenti trasversali. Si indica tale tempo con \(\tau\):
+
+\[
+\Delta \phi = \pi = - \gamma\Delta B_\mathrm{loc}\tau
+\]
+
+Da cui:
+
+\[
+\tau =  \dfrac{\pi}{\gamma\left|\Delta B_\mathrm{loc}\right|}
+\]
+
+Le differenze dei campi indotti hanno un'intensità proporzionale al fattore \(3\mu/r^{3}\):
+
+\[
+B_\mathrm{loc} \propto \dfrac{3\mu}{r^{3}}
+\]
+
+Il tempo di defasamento, al limite (ignorando le costanti), è dato da:
+
+\[
+\tau\sim\dfrac{\pi}{\gamma\dfrac{\mu}{r^{3}}} = \dfrac{\pi r^{3}}{\mu\gamma}
+\]
+
+Questa stima, sebbene basata su meccanica classica, è coerente con i dati sperimentali. Da questa relazione, noti i valori medi del momento magnetico e della distanza interatomica, è possibile ottenere una stima del tempo di defasamento più o meno concorde ai dati sperimentali. 
+
+Il tempo di defasamento \(\tau\) è indicato con \(T_{2}\) ed è detto tempo di \textbf{rilassamento trasversale}. Questo tempo rappresenta la costante di tempo con cui la componente trasversale del vettore di magnetizzazione, \({\vec{M}}_{+}\), tende a zero:
+
+\[
+M_{x} \to 0,\quad M_{y} \to 0
+\]
+
+Generalmente, il tempo \(T_{2}\) è minore del tempo \(T_{1}\), poiché le interazioni spin-spin sono più rapide degli scambi energetici tra spin e reticolo. In particolare:
+
+\begin{itemize}[noitemsep]
+    \item $T_2$ è \textbf{minore nei solidi}, a causa delle interazioni più forti e dell'immobilità molecolare che amplifica gli effetti del campo locale;
+    \item $T_2$ è \textbf{maggiore nei liquidi}, grazie al moto termico che media i campi locali.
+\end{itemize}
+
+Il parametro $T_2$ è fondamentale in MRI, poiché determina la perdita di coerenza di fase tra gli spin e quindi il decadimento del segnale trasversale.
+
+\section{Equazioni di Bloch}\label{equazioni-di-bloch}
+
+L'equazione che descrive la magnetizzazione macroscopica di un volumetto elementare è:
+
+\[
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times {\vec{B}}_{0}
+\]
+
+che rappresenta la precessione del vettore di magnetizzazione attorno al campo magnetico principale. 
+
+Per descrivere il comportamento reale della magnetizzazione è necessario introdurre due ulteriori fenomeni:
+
+\begin{itemize}[noitemsep]
+    \item Lo \textbf{scambio energetico spin–reticolo} (rilassamento longitudinale, tempo $T_1$);
+    \item Le \textbf{interazioni spin–spin} (rilassamento trasversale, tempo $T_2$).
+\end{itemize}
+
+L'equazione completa diventa:
+
+\begin{equation}\label{eq:6_Bloch}
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times {\vec{B}}_{0} + \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right){\hat{\imath}}_{z} - \dfrac{1}{T_{2}}{\vec{M}}_{\perp}
+\end{equation}
+
+La \autoref{eq:6_Bloch} è detta \textbf{equazione di Bloch}. Il termine $- \vec{M}_\perp/T_2$ indica il decadimento esponenziale della magnetizzazione trasversale verso lo zero, mentre $+(M_0 - M_z)/T_1$ descrive il recupero esponenziale della componente longitudinale verso il valore di equilibrio $M_0$.
+
+Le equazioni di Bloch costituiscono una descrizione \textbf{fenomenologica} del comportamento del vettore di magnetizzazione poiché non derivano dalla meccanica quantistica, ma sono pienamente coerenti con i dati sperimentali e con i modelli macroscopici dei processi di rilassamento.
+
+È utile introdurre le \textbf{rilassività} (o \textit{relaxivity}) longitudinale e trasversale per semplificare la notazione:
+
+\[
+R_{1} = \dfrac{1}{T_{1}}, \quad R_{2} = \dfrac{1}{T_{2}}
+\]
+
+per cui l'equazione assume la forma equivalente:
+
+\[
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times {\vec{B}}_{0} + R_{1}\left( M_{0} - M_{z} \right){\hat{\imath}}_{z} - R_{2}{\vec{M}}_{\perp}
+\]
+
+I parametri $T_1$ e $T_2$ sono estremamente importanti in risonanza magnetica, poiché determinano:
+
+\begin{itemize}[noitemsep]
+    \item La \textbf{dinamica del segnale};
+    \item Il \textbf{contrasto} delle immagini;
+    \item La possibilità di distinguere tra diversi tessuti biologici e il relativo stato di salute mediante  diverse intensità di segnale (gradi di grigio) nelle immagini.
+\end{itemize}
+
+Nei tessuti molli i valori dei tempi di rilassamento variano significativamente a causa delle differenze nella composizione molecolare, nella viscosità e nelle interazioni con l'acqua.
+
+Le differenze nei valori di $T_1$ e $T_2$ non possono essere previste analiticamente con la sola meccanica quantistica, a causa dell'enorme complessità biochimica dei tessuti biologici. Tuttavia, poiché la composizione dei tessuti è simile tra individui, i tempi di rilassamento misurati in un paziente risultano generalmente confrontabili con valori medi tabulati (\autoref{tab:tempi-rilassamento-tessuti}). 
+
+Attraverso specifiche sequenze di acquisizione, è possibile stimare i tempi di rilassamento e quindi caratterizzare i tessuti in modo non invasivo.
+
+\begin{table}[H]
+\centering
+\caption{Tempi di rilassamento di vari tessuti molli con campo principale di \(\SI{1.5}{\tesla}\) e temperatura di \(\SI{37}{\celsius}\)}
+\label{tab:tempi-rilassamento-tessuti}
+\begin{adjustbox}{scale=0.888, max width=\textwidth, keepaspectratio}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.33\linewidth}
+                >{\centering\arraybackslash}p{0.33\linewidth}
+                >{\centering\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+\textbf{Tessuto} &
+\textbf{Tempo di rilassamento longitudinale \(T_{1}\)} &
+\textbf{Tempo di rilassamento trasversale \(T_{2}\)} \\
+\midrule
+Materia grigia & \(\sim \SI{950}{\milli\second}\) & \(\sim \SI{100}{\milli\second}\) \\
+Tessuto muscolare & \(\sim \SI{900}{\milli\second}\) & \(\sim \SI{50}{\milli\second}\) \\
+Grasso & \(\sim \SI{250}{\milli\second}\) & \(\sim \SI{60}{\milli\second}\) \\
+Sangue & \(\sim \SI{1200}{\milli\second}\) & \(\sim \SI{100}{\milli\second}\) \\
+Materia bianca & \(\sim \SI{600}{\milli\second}\) & \(\sim \SI{80}{\milli\second}\) \\
+Fluido cerebrospinale (CSF) & \(\sim \SI{4500}{\milli\second}\) & \(\sim \SI{2200}{\milli\second}\) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Generalmente, il tempo di rilassamento longitudinale è maggiore di quello trasversale, ovvero \(T_{1} > T_{2}\). Di conseguenza, l'evoluzione longitudinale è più lenta rispetto a quella trasversale. Analogamente, per le rilassività si ha \(R_{2} > R_{1}\). Questa differenza è alla base della varietà dei \textbf{contrasti T\(_1\)-weighted} e \textbf{T\(_2\)-weighted} nelle immagini RM.
+
+\subsection{Risoluzione dell'equazione di Bloch}\label{risoluzione-dellequazione-di-bloch}
+
+L'equazione vettoriale di Bloch, comprensiva dei termini di rilassamento longitudinale e trasversale, è:
+
+\[
+\dfrac{d\vec{M}}{dt} = \gamma\vec{M} \times {\vec{B}}_{0} + \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right){\hat{\imath}}_{z} - \dfrac{1}{T_{2}}{\vec{M}}_{\perp}
+\]
+
+dove:
+
+\begin{itemize}[noitemsep]
+\item $\vec{M}$ è il vettore di magnetizzazione;
+\item $\vec{B}_0$ è il campo magnetico principale;
+\item $T_1$ e $T_2$ sono i tempi di rilassamento longitudinale e trasversale.
+\end{itemize}
+
+Questa equazione descrive, in modo \textbf{classico e fenomenologico}, l'evoluzione temporale del vettore $\vec{M}$.
+
+Si suppone di forzare il sistema di spin mediante un campo magnetico principale \(B_{0}\) diretto lungo \({\hat{\imath}}_{z}\). Si scrive il prodotto vettoriale tra il vettore di magnetizzazione e il campo esterno applicato:
+
+\[
+\vec{M} \times \vec{B}_0 =
+\begin{vmatrix}
+\hat{\imath}_x & \hat{\imath}_y & \hat{\imath}_z \\
+M_x & M_y & M_z \\
+0 & 0 & B_0
+\end{vmatrix}
+= B_0 (M_y \hat{\imath}_x - M_x \hat{\imath}_y)
+\]
+
+Esplicitando le componenti, l'equazione di Bloch diventa:
+
+\[
+\dfrac{d}{dt}\left( M_{x}{\hat{\imath}}_{x} + M_{y}{\hat{\imath}}_{y} + M_{z}{\hat{\imath}}_{z} \right) = \gamma B_{0}\left( M_{y}{\hat{\imath}}_{x} - M_{x}{\hat{\imath}}_{y} \right) + \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right){\hat{\imath}}_{z} - \dfrac{1}{T_{2}}\left( M_{x}{\hat{\imath}}_{x} + M_{y}{\hat{\imath}}_{y} \right)
+\]
+
+Per effetto del campo magnetico principale, il vettore di magnetizzazione si sposta da una configurazione iniziale \(\vec{M}\left( t_{0} \right)\) a quella finale, descritta dall'equazione di Bloch. 
+
+Si proietta l'ultima lungo gli assi:
+
+\[
+\begin{cases}
+\dfrac{dM_{x}}{dt} = \gamma B_{0}M_{y} - \dfrac{1}{T_{2}}M_{x} \\[0.7em]
+\dfrac{dM_{y}}{dt} = - \gamma B_{0}M_{x} - \dfrac{1}{T_{2}}M_{y} \\[0.7em]
+\dfrac{dM_{z}}{dt} = \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right)
+\end{cases} 
+\]
+
+Si osserva che la \textbf{componente longitudinale} $M_z\left(t\right)$ evolve indipendentemente dalle componenti trasverse $M_x, M_y$; queste ultime sono invece accoppiate tra loro.
+
+Si risolve l'equazione relativa alla componente longitudinale del vettore \(\vec{M}\):
+
+\[
+\dfrac{dM_{z}}{dt} = \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right)
+\]
+
+Si passa all'equazione \textbf{omogenea associata}, che si ottiene ponendo il termine di forzamento \(M_{0}\) uguale a zero:
+
+\[
+\dfrac{dM_{z}}{dt} = - \dfrac{1}{T_{1}}M_{z}
+\]
+
+La soluzione di questa equazione è del tipo:
+
+\[
+M_{z}\left(t\right) = k\exp\left( - \dfrac{t}{T_{1}} \right)
+\]
+
+Dove \(k\) è una costante dipendente dalle condizioni iniziali del sistema.
+
+Alla soluzione dell'omogenea, va associata una \textbf{soluzione particolare}. Siccome il forzamento è costante una possibile soluzione particolare è del tipo:
+
+\[
+M_{z}\left(t\right) = c = \mathrm{const}
+\]
+
+Si sostituisce tale soluzione nell'equazione differenziale:
+
+\[
+\left. \dfrac{dM_{z}}{dt} \right|_{M_{z} = c} = \dfrac{1}{T_{1}}\left. \left( M_{0} - M_{z} \right) \right|_{M_{z} = c} \Leftrightarrow \dfrac{dc}{dt} = \dfrac{1}{T_{1}}\left( M_{0} - c \right)
+\]
+
+La derivata di una costante è nulla, per cui:
+
+\[
+\dfrac{1}{T_{1}}\left( M_{0} - c \right) = 0 \Leftrightarrow c = M_{0}
+\]
+
+L'integrale generale dell'equazione differenziale per la componente longitudinale è:
+
+\[
+M_{z}\left(t\right) = k\exp\left( - \dfrac{t}{T_{1}} \right) + M_{0}
+\]
+
+Si suppone che il vettore di magnetizzazione sia noto all'istante \(t = t_{0}\). Applicando la condizione iniziale è possibile determinare il valore di \(k\):
+
+\[
+M_{z}\left( t_{0} \right) = k\exp\left( - \dfrac{t_{0}}{T_{1}} \right) + M_{0} \Leftrightarrow k = \left( M_{z}\left( t_{0} \right) - M_{0} \right)\exp\left( \dfrac{t_{0}}{T_{1}} \right)
+\]
+
+La soluzione è, dunque:
+
+\[
+M_{z}\left(t\right) = \left( M_{z}\left( t_{0} \right) - M_{0} \right)\exp\left( \dfrac{t_{0}}{T_{1}} \right)\exp\left( - \dfrac{t}{T_{1}} \right) + M_{0}
+\]
+
+Esplicitando la componente transitoria e quella di regime, si ha:
+
+\[
+M_{z}\left(t\right) = M_{0}\left( 1 - \exp\left( \dfrac{t_{0} - t}{T_{1}} \right) \right) + M_{z}\left( t_{0} \right)\exp\left( \dfrac{t_{0} - t}{T_{1}} \right)
+\]
+
+Per $t \gg T_1$ si ha $M_z(t)\to M_0$ (tipicamente dopo $4\div 5\,T_1$). Infatti, per \(t \to \infty\) si ha:
+
+\[
+M_{z}\left( t_{0} \right)\exp\left( \dfrac{t_{0} - t}{T_{1}} \right) \rightarrow 0, \quad t \rightarrow \infty
+\]
+
+Se \(t_{0} = 0\), risulta:
+
+\[
+M_{z}\left(t\right) = M_{0}\left[ 1 - \exp\left( - \dfrac{t}{T_{1}} \right) \right] + M_{z}\left(0\right)\exp\left( - \dfrac{t}{T_{1}} \right)
+\]
+
+Supponendo che il valore iniziale della magnetizzazione sia nullo, la soluzione diventa:
+
+\[
+M_{z}\left(t\right) = M_{0}\left( 1 - \exp\left( - \dfrac{t}{T_{1}} \right) \right)
+\]
+
+Applicando il campo magnetico principale, da una condizione di equilibrio termodinamico, la componente longitudinale tende al valore di regime \(M_0\) con andamento esponenziale e costante di tempo \(T_{1}\) (\autoref{fig:6_SolLongBloch}). Il valore di regime è dato dall'equazione di Curie:
+
+\[
+M_{0} \simeq \dfrac{N}{V}\dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}B_{0}
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.684, max width=\textwidth, keepaspectratio}
+        \input{Image/6_IntroMRI/6_SolLongBloch.tex}
+    \end{adjustbox}
+    \caption{Andamento della soluzione longitudinale dell'equazione di Bloch}
+    \label{fig:6_SolLongBloch}
+\end{figure}
+
+È possibile ritenere che la componente longitudinale raggiunga il regime dopo un tempo uguale a \(4 \div 5\) volte la costante di tempo \(T_{1}\). Generalmente il tempo di rilassamento longitudinale è dell'ordine del secondo, per cui si ritiene che il transitorio abbia una durata di circa \(\SI{5}{\second}\).
+
+In pratica, una volta posizionato il paziente nel gantry della risonanza magnetica, è necessario attendere affinché gli spin raggiungano l'equilibrio termodinamico. L'\textit{imaging} non può iniziare istantaneamente: in caso contrario, si otterrebbero immagini falsate. Generalmente, si attende un tempo \(\SIrange{5}{10}{\second}\) prima di iniziare l'esame.
+
+Per quanto riguarda le componenti trasversali, le equazioni che descrivono la loro evoluzione sono:
+
+\[
+\begin{cases}
+\dfrac{dM_{x}}{dt} = \gamma B_{0}M_{y} - \dfrac{1}{T_{2}}M_{x} \\[0.7em]
+\dfrac{dM_{y}}{dt} = - \gamma B_{0}M_{x} - \dfrac{1}{T_{2}}M_{y}
+\end{cases}
+\]
+
+Dove \(\omega_{0} = \gamma B_{0}\). Il sistema può essere scritto come:
+
+\[
+\begin{cases}
+\dfrac{dM_{x}}{dt} = \omega_{0}M_{y} - \dfrac{1}{T_{2}}M_{x} \\[0.7em]
+\dfrac{dM_{y}}{dt} = - \omega_{0}M_{x} - \dfrac{1}{T_{2}}M_{y}
+\end{cases}
+\]
+
+Si pone il sistema in forma matriciale:
+
+\[
+\dfrac{d}{dt}
+\begin{pmatrix}
+M_x \\
+M_y
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\dfrac{1}{T_2} & \omega_0 \\
+-\omega_0 & -\dfrac{1}{T_2}
+\end{pmatrix}
+\begin{pmatrix}
+M_x \\
+M_y
+\end{pmatrix}
+\]
+
+Posto:
+
+\[
+\mathbf{A} = \begin{pmatrix}
+-\dfrac{1}{T_2} & \omega_0 \\
+-\omega_0 & -\dfrac{1}{T_2}
+\end{pmatrix}
+\]
+
+Si ottiene il sistema lineare:
+
+\[
+\dfrac{d\vec{M}_\perp}{dt} = \mathbf{A}\vec{M}_\perp, \quad \mathbf{A}=\mathbf{cost}
+\]
+
+la cui soluzione generale è data da
+
+\[
+\vec{M}_\perp = \exp\!\left(\mathbf{A} t\right) \vec{M}_\perp\!\left(t_0\right)
+\]
+
+dove l’esponenziale di matrice è definito tramite la serie di Taylor
+
+\[
+\exp\!\left(\mathbf{A} t\right) \equiv \sum_{n=0}^{\infty}{\dfrac{(\mathbf{A} t)^n}{n!}}
+\]
+
+Se la matrice \textbf{A} è diagonalizzabile, esiste una matrice invertibile \(\mathbf P\) tale che:
+
+\[
+\mathbf{A} = \mathbf{P} \mathbf{D} \mathbf{P}^{-1},
+\quad \mathbf{D} =
+\begin{pmatrix}
+\lambda_1 & 0\\
+0 & \lambda_2
+\end{pmatrix}
+\]
+
+Usando la serie di Taylor e la proprietà di similarità, si ha
+
+\[
+\exp\!\left(\mathbf{A} t\right) = \exp\!\left(\mathbf{P}\mathbf{D}\mathbf{P}^{-1}t\right)
+=
+\mathbf P\exp\!\left(\mathbf{D} t\right)\mathbf{P}^{-1}
+\]
+
+
+Essendo \(\mathbf{D}\) diagonale:
+
+\[
+\exp\!\left(\mathbf{D} t \right) =
+\begin{pmatrix}
+\exp\!\left(\lambda_1 t\right) & 0\\
+0 & \exp\!\left(\lambda_2 t\right)
+\end{pmatrix}
+\]
+
+Pertanto
+
+\[
+\exp\!\left(\mathbf{A} t\right) = \mathbf{P} \begin{pmatrix}
+\exp\!\left(\lambda_1 t\right) & 0\\
+0 & \exp\!\left(\lambda_2 t\right)
+\end{pmatrix} \mathbf{P}^{-1}
+\]
+
+Applicando l’operatore di evoluzione allo stato iniziale:
+
+\[
+\vec{M}_\perp\!\left(t\right) = \mathbf{P} \begin{pmatrix}
+\exp\!\left(\lambda_1 t\right) & 0\\
+0 & \exp\!\left(\lambda_2 t\right)
+\end{pmatrix} \mathbf{P}^{-1} \vec{M}_\perp\!\left(t_0\right)
+\]
+
+Equivalentemente, espandendo $\vec{M}_\perp\!\left(t_0\right)$ nella base degli autovettori
+\(\vec{k}_1, \vec{k}_2\) di \(\mathbf{A}\):
+
+\[
+\vec{M}_\perp\!\left(t_0\right) = C_1 \vec{k}_1 + C_2 \vec{k}_2
+\]
+
+si ottiene
+
+\[
+\vec{M}_\perp\!\left(t\right) = C_1\vec{k}_1 \exp\!\left(\lambda_1 t\right) + C_2\vec{k}_2 \exp\!\left(\lambda_2 t\right)
+\]
+
+Per determinare la soluzione $\vec{M}_\perp\!\left(t\right)$, Si cerca una soluzione di tipo esponenziale:
+
+\[
+{\vec{M}}_{\perp} = \vec{k}\exp\!\left( \lambda t \right)
+\]
+
+dove:
+
+\begin{itemize}[noitemsep]
+    \item $\lambda$ è uno scalare da determinare;
+    \item $\vec{k}\neq\vec{0}$ è un vettore costante.
+\end{itemize}
+
+Sostituendo tale equazione nell'equazione differenziale si ha:
+
+\[
+\dfrac{d}{dt}\left( \vec{k}\exp\!\left( \lambda t \right) \right) = \mathbf{A}\vec{k}\exp\left( \lambda t \right) \Leftrightarrow \lambda\vec{k}\exp\left( \lambda t \right) = \mathbf{A}\vec{k}\exp\left( \lambda t \right)
+\]
+
+Poiché il termine esponenziale è non nullo, può essere semplificato, ricavando:
+
+\[
+\lambda\vec{k} = \mathbf{A}\vec{k}
+\]
+
+Questa relazione coincide con la definizione di autovalore e autovettore. Portando tutti i termini al primo membro si ottiene:
+
+\[
+\left(\lambda\mathbf{I}-\mathbf{A}\right)\vec{k} = \vec{0}
+\]
+
+Se il determinante della matrice $\lambda\mathbf{I}-\mathbf{A}$ è diverso da zero, il sistema ammette soluzione banale $\vec{k}=\vec{0}$. Si pone il determinante della matrice a zero al fine di determinare gli autovalori. Una volta noti gli autovalori, si determinano gli autovettori risolvendo il sistema omogeneo. Conoscendo gli autovalori è possibile individuare anche il tipo di moto a cui sono soggette le componenti trasverse:
+
+\[
+\det\begin{pmatrix}
+ \lambda + \dfrac{1}{T_{2}} & -\omega_{0} \\
+  \omega_{0} & \lambda + \dfrac{1}{T_{2}} 
+\end{pmatrix} = 0 \Leftrightarrow \left( \dfrac{1}{T_{2}} + \lambda \right)\left( \dfrac{1}{T_{2}} + \lambda \right) + \omega_{0}^{2} = 0 \Leftrightarrow \left( \dfrac{1}{T_{2}} + \lambda \right)^{2} + \omega_{0}^{2} = 0
+\]
+
+Svolgendo i prodotti si ottiene il \textbf{polinomio caratteristico} di $\mathbf{A}$:
+
+\[
+\dfrac{1}{T_{2}^{2}} + \dfrac{2\lambda}{T_{2}} + \lambda^{2} + \omega_{0}^{2} = 0 \Leftrightarrow \lambda^{2} + \dfrac{2\lambda}{T_{2}} + \omega_{0}^{2} + \dfrac{1}{T_{2}^{2}} = 0
+\]
+
+Si valuta il delta dell'equazione:
+
+\[
+\dfrac{\Delta}{4} = \dfrac{1}{T_{2}^{2}} - \left( \omega_{0}^{2} + \dfrac{1}{T_{2}^{2}} \right) = \dfrac{1}{T_{2}^{2}} - \omega_{0}^{2} - \dfrac{1}{T_{2}^{2}} = - \omega_{0}^{2}
+\]
+
+Il discriminante dell’equazione caratteristica è negativo, per cui gli autovalori sono complessi coniugati. Ne consegue che l'evoluzione delle componenti trasverse è di tipo oscillante smorzata.
+
+Gli autovalori della matrice dei coefficienti sono:
+
+\[
+\lambda_{1,2} = - \dfrac{1}{T_{2}} \pm j\omega_{0} \Leftrightarrow \lambda_{1} = - \dfrac{1}{T_{2}} - j\omega_{0},\quad \lambda_{2} = - \dfrac{1}{T_{2}} + j\omega_{0}
+\]
+
+Gli autovalori trovati ($\lambda = -1/T_2 \pm j\omega_0$) descrivono correttamente il moto di precessione nel piano trasverso: la parte reale ($-1/T_2$) rappresenta il \textbf{decadimento del segnale}, mentre la parte immaginaria ($\pm j\omega_0$) rappresenta la \textbf{rotazione (precessione)} alla frequenza di Larmor.
+
+Individuati gli autovalori, si procede con gli autovettori. Per $\lambda_1$, si può scrivere:
+
+\[
+\begin{pmatrix}
+ \lambda_1 + \dfrac{1}{T_{2}} & -\omega_{0} \\
+ \omega_{0} & \lambda_1 + \dfrac{1}{T_{2}} 
+\end{pmatrix} \vec{k}_1 = \vec{0} \Leftrightarrow \begin{pmatrix}
+ - \dfrac{1}{T_{2}} - j\omega_{0}+ \dfrac{1}{T_{2}} & - \omega_{0} \\
+ \omega_{0} & - \dfrac{1}{T_{2}} - j\omega_{0} + \dfrac{1}{T_{2}} 
+\end{pmatrix} \vec{k}_1 = \vec{0}
+\]
+
+Svolgendo le somme si ottiene:
+
+\[
+\begin{pmatrix}
+ - j\omega_{0} & - \omega_{0} \\
+  \omega_{0} &  - j\omega_{0}
+\end{pmatrix} \vec{k}_1 = \vec{0}
+\]
+
+Scrivendo il sistema in forma esplicita:
+
+\[
+\begin{cases}
+    - j\omega_{0}k_{1,x} - \omega_{0} k_{1,y} = 0 \\
+    \omega_{0} k_{1,x} - j\omega_{0 }k_{1,y} = 0
+\end{cases}
+\]
+
+Da cui, ad esempio, scegliendo senza perdita di generalità $k_{1,x} = 1$, segue:
+
+\[
+\begin{cases}
+    - j\omega_{0}- \omega_{0} k_{1,y} = 0 \\
+    \omega_{0} - j\omega_{0 }k_{1,y} = 0
+\end{cases}
+\]
+
+Usando la prima equazione, si ricava:
+
+\[
+- j\omega_{0}- \omega_{0} k_{1,y} = 0 \Leftrightarrow k_{1,y} = -j
+\]
+
+Il primo autovettore è:
+
+\[
+\vec{k}_1 = \begin{pmatrix}
+    1 \\
+    -j
+\end{pmatrix}
+\]
+
+Per $\lambda_2$, si può scrivere:
+
+\[
+\begin{pmatrix}
+ \lambda_2 + \dfrac{1}{T_{2}} & -\omega_{0} \\
+ \omega_{0} & \lambda_2 + \dfrac{1}{T_{2}} 
+\end{pmatrix} \vec{k}_2 = \vec{0} \Leftrightarrow \begin{pmatrix}
+ - \dfrac{1}{T_{2}} + j\omega_{0} + \dfrac{1}{T_{2}} & - \omega_{0} \\
+ \omega_{0} & - \dfrac{1}{T_{2}} + j\omega_{0} + \dfrac{1}{T_{2}} 
+\end{pmatrix} \vec{k}_2 = \vec{0} 
+\]
+
+Svolgendo le somme si ottiene:
+
+\[
+\begin{pmatrix}
+ j\omega_{0} & - \omega_{0} \\
+  \omega_{0} &  j\omega_{0}
+\end{pmatrix} \vec{k}_2 = \vec{0}
+\]
+
+Scrivendo il sistema in forma esplicita:
+
+\[
+\begin{cases}
+     j\omega_{0}k_{2,x} - \omega_{0} k_{2,y} = 0 \\
+    \omega_{0} k_{2,x} + j\omega_{0 }k_{2,y} = 0
+\end{cases}
+\]
+
+Da cui, ad esempio, scegliendo senza perdere di generalità $k_{2,x} = 1$, segue:
+
+\[
+\begin{cases}
+    j\omega_{0} - \omega_{0} k_{2,y} = 0 \\
+    \omega_{0} + j\omega_{0 }k_{2,y} = 0
+\end{cases}
+\]
+
+Usando la prima equazione, si ricava:
+
+\[
+j\omega_{0} - \omega_{0} k_{2,y} = 0 \Leftrightarrow k_{2,y} = j
+\]
+
+Il secondo autovettore è:
+
+\[
+\vec{k}_2 = \begin{pmatrix}
+    1 \\
+    j
+\end{pmatrix}
+\]
+
+Le due soluzioni indipendenti del sistema sono dunque:
+
+\[
+\vec M_1\!\left(t\right) = \begin{pmatrix}
+1 \\
+- j
+\end{pmatrix}\exp\!{\left(\left(-\dfrac{1}{T_2} - j\omega_0\right)t\right)},
+\qquad \vec M_2\!\left(t\right) = \begin{pmatrix}
+1 \\
+j
+\end{pmatrix}\exp\!{\left(\left(-\dfrac{1}{T_2} + j\omega_0\right)t\right)}
+\]
+
+La soluzione generale è combinazione lineare:
+
+\[
+\vec{M}_{\perp}\!\left(t\right) = C_1 \vec{M}_1\!\left(t\right) + C_2 \vec{M}_2\!\left(t\right)
+\]
+
+dove $C_1$ e $C_2$ sono costanti complesse da determinare imponendo le condizioni iniziali. A tale scopo si scrive in forma estesa:
+
+\[
+\vec{M}_{\perp}\!\left(t\right) = C_1 \vec{M}_1\!\left(t\right) + C_2 \vec{M}_2\!\left(t\right) = C_1 \begin{pmatrix}
+1 \\
+- j
+\end{pmatrix}\exp\!{\left(\left(-\dfrac{1}{T_2} - j\omega_0\right)t\right)} + C_2 \begin{pmatrix}
+1 \\
+j
+\end{pmatrix}\exp\!{\left(\left(-\dfrac{1}{T_2} + j\omega_0\right)t\right)}
+\]
+
+Per le proprietà degli esponenziali, è possibile scrivere:
+
+\[
+\vec{M}_{\perp}\!\left(t\right)  = C_1 \begin{pmatrix}
+1 \\
+- j
+\end{pmatrix}\exp\!{\left(-\dfrac{t}{T_2}\right)} \exp\!{\left(- j\omega_0 t\right)} + C_2 \begin{pmatrix}
+1 \\
+j
+\end{pmatrix}\exp\!{\left(-\dfrac{t}{T_2}\right)} \exp\!{\left(j\omega_0 t\right)}
+\]
+
+Raccogliendo il termine esponenziale dipendente da $T_2$:
+
+\[
+\vec{M}_{\perp}\!\left(t\right) = \exp\!{\left(-\dfrac{t}{T_2}\right)} \left( C_1 \begin{pmatrix}
+1 \\
+- j
+\end{pmatrix} \exp\!{\left(- j\omega_0 t\right)} + C_2 \begin{pmatrix}
+1 \\
+j
+\end{pmatrix} \exp\!{\left(j\omega_0 t\right)} \right)
+\]
+
+Le soluzioni delle componenti trasverse sono del tipo:
+
+\[
+\begin{cases}
+M_{x}\left(t\right) = \left( C_1 \exp\left( - j\omega_{0}t \right) + C_2 \exp\left( j\omega_{0}t \right) \right)\exp\left( - \dfrac{t}{T_{2}} \right) \\[0.7em]
+M_{y}\left(t\right) = \left( -jC_1 \exp\left( - j\omega_{0}t \right) + jC_2 \exp\left( j\omega_{0}t \right) \right)\exp\left( - \dfrac{t}{T_{2}} \right)
+\end{cases}
+\]
+
+Per individuare le costanti di integrazione si suppone di conoscere le condizioni iniziali, ovvero \(M_{x}\left( t_{0} \right)\) e \(M_{y}\left( t_{0} \right)\). Sostituendo tali condizioni nelle soluzioni delle componenti trasversali, è possibile ricavare i valori di \(C_1\) e \(C_2\):
+
+\[
+\begin{cases}
+M_{x}\left(t_0\right) = \left( C_1 \exp\left( - j\omega_{0}t_0 \right) + C_2 \exp\left( j\omega_{0}t_0 \right) \right)\exp\left( - \dfrac{t_0}{T_{2}} \right) \\[0.7em]
+M_{y}\left(t_0\right) = \left( -jC_1 \exp\left( - j\omega_{0}t_0 \right) + jC_2 \exp\left( j\omega_{0}t_0 \right) \right)\exp\left( - \dfrac{t_0}{T_{2}} \right) 
+\end{cases} 
+\]
+
+Per semplicità di notazione si definisce:
+
+\[
+C_1' = C_1 \exp\!\left( - j\omega_{0}t_0 \right) \exp\!\left( - \dfrac{t_0}{T_{2}} \right), \quad C_2' = C_2 \exp\!\left( j\omega_{0}t_0 \right) \exp\!\left( - \dfrac{t_0}{T_{2}} \right)
+\]
+
+Ricavando:
+
+\[
+\begin{cases}
+M_{x}\left(t_0\right) = \left( C_1' + C_2' \right) \\[0.7em]
+M_{y}\left(t_0\right) = \left( -jC_1' + jC_2' \right)
+\end{cases} 
+\]
+
+Dalla seconda equazione, dividendo per $j$ (che equivale a moltiplicare per $-j$), si ricava:
+
+\[
+-C_1' + C_2' = -j M_{y}\!\left(t_0\right) \Leftrightarrow C_1' - C_2' = j M_{y}\!\left(t_0\right)
+\]
+
+Ne discende un sistema lineare in $C_1'$ e $C_2'$:
+
+\[
+\begin{cases}
+ C_1'  + C_2'= M_{x}\!\left(t_0\right) \\[0.7em]
+ C_1' - C_2' = j M_{y}\!\left(t_0\right)
+\end{cases}
+\]
+
+Sommando le due equazioni:
+
+\[
+2C_1' = M_{x}\!\left(t_0\right) + j M_{y}\!\left(t_0\right) \Leftrightarrow C_1' = \dfrac{M_{x}\!\left(t_0\right) + j M_{y}\!\left(t_0\right)}{2}
+\]
+
+Sottraendo la seconda dalla prima:
+
+\[
+2C_2' = M_{x}\!\left(t_0\right) - j M_{y}\!\left(t_0\right) \Leftrightarrow C_2' = \dfrac{M_{x}\!\left(t_0\right) - j M_{y}\!\left(t_0\right)}{2}
+\]
+
+Il fatto che $C_1'$ e $C_2'$ siano complessi coniugati è un risultato atteso per due ragioni fondamentali:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Realtà fisica}: la magnetizzazione $M_x$ e $M_y$ rappresenta quantità fisiche misurabili, dunque reali per ogni istante temporale. Poiché la soluzione matematica coinvolge esponenziali complessi, le costanti $C_1$ e $C_2$ siano grandezze complesse e coniugate tra loro;
+    \item \textbf{Simmetria della matrice}: la matrice dei coefficienti $\mathbf{A}$ contiene solo numeri reali. In algebra lineare, se una matrice reale ha autovalori complessi, questi compaiono sempre in coppie coniugate; di conseguenza, anche le costanti della combinazione lineare devono essere coniugate per mantenere il sistema nel dominio dei numeri reali.
+\end{itemize}
+
+Ricavando $C_1$ e $C_2$ da $C_1'$ e $C_2'$:
+
+\[
+C_1 = \dfrac{C_1'}{\exp\!\left( - j\omega_{0}t_0 \right) \exp\!\left( - \dfrac{t_0}{T_{2}} \right)}, \quad C_2 = \dfrac{C_2'}{\exp\!\left( j\omega_{0}t_0 \right) \exp\!\left( - \dfrac{t_0}{T_{2}} \right)}
+\]
+
+da cui:
+
+\[
+C_1 = \dfrac{M_{x}\!\left(t_0\right) + j M_{y}\!\left(t_0\right)}{2} \exp\!\left(  j\omega_{0}t_0 \right) \exp\!\left(  \dfrac{t_0}{T_{2}} \right), \quad C_2 = \dfrac{M_{x}\!\left(t_0\right) - j M_{y}\!\left(t_0\right)}{2} \exp\!\left( - j\omega_{0}t_0 \right) \exp\!\left( \dfrac{t_0}{T_{2}} \right)
+\]
+
+Una volta determinate le costanti di integrazione, è possibile scrivere la soluzione completa delle componenti trasversali:
+
+\[
+\begin{cases}
+\begin{aligned}
+M_x\!\left(t\right) =& \Bigg( \dfrac{M_x\!\left(t_0\right) + j M_y\!\left(t_0\right)}{2}
+\exp\!\left(j\omega_0 t_0\right)\exp\!\left(\dfrac{t_0}{T_2}\right)\exp\!\left(-j\omega_0 t\right) + \\
+&+ \dfrac{M_x\!\left(t_0\right) - j M_y\!\left(t_0\right)}{2} \exp\!\left(-j\omega_0 t_0\right)\exp\!\left(\dfrac{t_0}{T_2}\right)\exp\!\left(j\omega_0 t\right)\Bigg)\exp\!\left(-\dfrac{t}{T_2}\right)
+\end{aligned} \\[0.7em]
+\begin{aligned}
+M_y\!\left(t\right) =& \Bigg( -j \dfrac{M_x\!\left(t_0\right) + j M_y\!\left(t_0\right)}{2}
+\exp\!\left(j\omega_0 t_0\right)\exp\!\left(\dfrac{t_0}{T_2}\right)\exp\!\left(-j\omega_0 t\right) + \\
+&+ j \dfrac{M_x\!\left(t_0\right) - j M_y\!\left(t_0\right)}{2} \exp\!\left(-j\omega_0 t_0\right)\exp\!\left(\dfrac{t_0}{T_2}\right)\exp\!\left(j\omega_0 t\right)\Bigg)\exp\!\left(-\dfrac{t}{T_2}\right)
+\end{aligned}
+\end{cases}
+\]
+
+Per le proprietà degli esponenziali, è possibile scrivere:
+
+\[
+\begin{cases}
+\begin{aligned}
+M_x\!\left(t\right) =& \Bigg( \dfrac{M_x\!\left(t_0\right) + j M_y\!\left(t_0\right)}{2}
+\exp\!\left(  -j\omega_{0}\left(t-t_0\right) \right) + \\
+&+ \dfrac{M_x\!\left(t_0\right) - j M_y\!\left(t_0\right)}{2} \exp\!\left( j\omega_{0}\left(t-t_0\right) \right)\Bigg)\exp\!\left(-\dfrac{t-t_0}{T_2}\right)
+\end{aligned} \\[0.7em]
+\begin{aligned}
+M_y\!\left(t\right) =& \Bigg( -j \dfrac{M_x\!\left(t_0\right) + j M_y\!\left(t_0\right)}{2}
+\exp\!\left(  -j\omega_{0}\left(t-t_0\right) \right) + \\
+&+ j \dfrac{M_x\!\left(t_0\right) - j M_y\!\left(t_0\right)}{2} \exp\!\left( j\omega_{0}\left(t-t_0\right) \right)\Bigg)\exp\!\left(-\dfrac{t-t_0}{T_2}\right)
+\end{aligned}
+\end{cases}
+\]
+
+Per applicare le formule di Eulero:
+
+\[
+\begin{cases}
+    \cos\!\left(\theta\right) = \dfrac{\exp\!\left(j\theta\right) + \exp\!\left(-j\theta\right)}{2} \\[0.7em]
+    \sin\!\left(\theta\right) = \dfrac{\exp\!\left(j\theta\right) - \exp\!\left(-j\theta\right)}{2j}
+\end{cases} \Leftrightarrow \begin{cases}
+    \cos\!\left(\theta\right) = \dfrac{\exp\!\left(j\theta\right) + \exp\!\left(-j\theta\right)}{2} \\[0.7em]
+     j\sin\!\left(\theta\right) = \dfrac{\exp\!\left(j\theta\right) - \exp\!\left(-j\theta\right)}{2}
+\end{cases} 
+\]
+
+si raccolgono i termini in \(M_{x}\!\left(t_0\right)\) e \(M_{y}\!\left(t_0\right)\). Dalla prima equazione:
+
+\[
+\begin{aligned}
+M_{x}\!\left(t\right) =& \exp\!\left( - \dfrac{t-t_0}{T_{2}} \right) \Big( \dfrac{M_{x}\!\left(t_0\right)}{2} \left(\exp\!\left( -j\omega_0\left(t-t_0\right) \right) + \exp\!\left( j\omega_0\left(t-t_0\right) \right)\right) + \\[0.7em]
+&+ \dfrac{jM_{y}\!\left(t_0\right)}{2} \left(\exp\!\left( -j\omega_0\left(t-t_0\right) \right) - \exp\!\left( j\omega_0\left(t-t_0\right) \right)\right) \Big)
+\end{aligned}
+\]
+
+dove:
+
+\[
+\dfrac{\exp\!\left( -j\omega_0\left(t-t_0\right) \right) + \exp\!\left( j\omega_0\left(t-t_0\right) \right)}{2} = \cos\!\left( -\omega_0\left(t-t_0\right) \right)
+\]
+
+\[
+\begin{aligned}
+j\dfrac{\exp\!\left( -j\omega_0\left(t-t_0\right) \right) - \exp\!\left( j\omega_0\left(t-t_0\right) \right)}{2} &= -j\dfrac{\exp\!\left( j\omega_0\left(t-t_0\right) \right) - \exp\!\left(- j\omega_0\left(t-t_0\right) \right)}{2} = \\
+&=-j \, j \sin\!\left(\omega_0\left(t-t_0\right) \right) = \sin\!\left(\omega_0\left(t-t_0\right) \right)
+\end{aligned}
+\]
+
+Il primo termine è esattamente $M_{x}\!\left(t_0\right) \cos\!\left(\omega_0\left(t-t_0\right)\right)$, poiché il coseno è una funzione pari ($\cos\!\left(-\theta\right) = \cos\!\left(\theta\right)$). Il secondo termine è esattamente $M_{y}\!\left(t_0\right) \sin\!\left(\omega_0\left(t-t_0\right)\right)$.
+
+Dalla seconda equazione:
+
+\[
+\begin{aligned}
+M_{y}\!\left(t\right) =& \exp\!\left(-\dfrac{t-t_0}{T_2}\right) \Bigg( M_{x}\!\left(t_0\right) \left( j\dfrac{\exp\!\left(j\omega_0\left(t-t_0\right)\right) - \exp\!\left(-j\omega_0\left(t-t_0\right)\right)}{2} \right) + \\
+&+ M_{y}\!\left(t_0\right) \left( \dfrac{\exp\!\left(j\omega_0\left(t-t_0\right)\right) + \exp\!\left(-j\omega_0\left(t-t_0\right)\right)}{2} \right) \Bigg)
+\end{aligned}
+\]
+
+dove:
+
+\[
+\begin{aligned}
+    j\dfrac{\exp\!\left(j\omega_0\left(t-t_0\right)\right) - \exp\!\left(-j\omega_0\left(t-t_0\right)\right)}{2}  &= -\dfrac{\exp\!\left(j\omega_0\left(t-t_0\right)\right) - \exp\!\left(-j\omega_0\left(t-t_0\right)\right)}{2j} = \\
+     &= -\sin\!\left(\omega_0\left(t-t_0\right)\right)
+\end{aligned}
+\]
+
+\[
+\dfrac{\exp\!\left(j\omega_0\left(t-t_0\right)\right) + \exp\!\left(-j\omega_0\left(t-t_0\right)\right)}{2} = \cos\!\left(\omega_0\left(t-t_0\right)\right)
+\]
+
+In definitiva, le componenti trasverse evolvono secondo le seguenti equazioni:
+
+\[
+\begin{cases}
+M_{x}\left(t\right) = \left( M_{x}\left( t_{0} \right)\cos\left( \omega_{0}\left( t - t_{0} \right) \right) + M_{y}\left( t_{0} \right)\sin\left( \omega_{0}\left( t - t_{0} \right) \right) \right)\exp\left( - \dfrac{t - t_{0}}{T_{2}} \right) \\[0.7em]
+M_{y}\left(t\right) = \left( - M_{x}\left( t_{0} \right)\sin\left( \omega_{0}\left( t - t_{0} \right) \right) + M_{y}\left( t_{0} \right)\cos\left( \omega_{0}\left( t - t_{0} \right) \right) \right)\exp\left( - \dfrac{t - t_{0}}{T_{2}} \right)
+\end{cases}
+\]
+
+Queste equazioni esprimono un moto di \textbf{precessione smorzata} attorno all'asse \(z\), con frequenza angolare \(\omega_0\) e tempo di decadimento \(T_2\), a partire dalle condizioni iniziali \(M_x\left(t_0\right)\) e \(M_y\left(t_0\right)\).
+
+Se l'istante iniziale coincide con l'origine dei tempi, \(t_{0} = 0\), risulta:
+
+\[
+\begin{cases}
+M_{x}\left(t\right) = \left( M_{x}\left(0\right)\cos\left( \omega_{0}t \right) + M_{y}\left(0\right)\sin\left( \omega_{0}t \right) \right)\exp\left( - \dfrac{t}{T_{2}} \right) \\[0.7em]
+M_{y}\left(t\right) = \left( - M_{x}\left(0\right)\sin\left( \omega_{0}t \right) + M_{y}\left(0\right)\cos\left( \omega_{0}t \right) \right)\exp\left( - \dfrac{t}{T_{2}} \right)
+\end{cases}
+\]
+
+Per un tempo sufficientemente lungo, circa \(4 \div 5\) volte \(T_{2}\) è possibile ritenere la risposta transitoria esaurita, per cui le componenti trasversali sono nulle:
+
+\[
+\begin{cases}
+    M_{x}\left(t\right) \rightarrow 0, & t \rightarrow \infty \\
+    M_{y}\left(t\right) \rightarrow 0, & t \rightarrow \infty
+\end{cases}
+\]
+
+Siccome il tempo di rilassamento trasversale è dell'ordine di \(\SI{100}{\milli\second}\), il tempo necessario affinché le componenti trasversali del vettore di magnetizzazione si annullino è dell'ordine di \(\SI{500}{\milli\second}\), ovvero un ordine di grandezza inferiore rispetto al tempo che la componente longitudinale impiega per raggiungere il regime.
+
+È possibile scrivere la soluzione delle componenti trasversali in forma complessa, introducendo il fasore \(M_{+}\), definito come:
+
+\[
+\begin{aligned}
+M_{+}\!\left(t\right) &= M_{x}(t) + jM_{y}(t) =\\
+&= \left(
+M_{x}(0)\cos(\omega_{0}t) + M_{y}(0)\sin(\omega_{0}t)
+- jM_{x}(0)\sin(\omega_{0}t) + jM_{y}(0)\cos(\omega_{0}t)
+\right) \exp\left( -\dfrac{t}{T_{2}} \right)
+\end{aligned}
+\]
+
+Raccogliendo si ottiene:
+
+\[
+\begin{aligned}
+M_{+}\!\left(t\right) &= \left(
+M_{x}(0)\left( \cos(\omega_{0}t) - j\sin(\omega_{0}t) \right)
++ jM_{y}(0)\left( \cos(\omega_{0}t) - j\sin(\omega_{0}t) \right)
+\right) \exp\left( -\dfrac{t}{T_{2}} \right) =\\
+&= \left(
+\left( \cos(\omega_{0}t) - j\sin(\omega_{0}t) \right)
+\left( M_{x}(0) + jM_{y}(0) \right)
+\right) \exp\left( -\dfrac{t}{T_{2}} \right)
+\end{aligned}
+\]
+
+Dove:
+
+\[
+M_{+}\left(0\right) = M_{x}\left(0\right) + jM_{y}\left(0\right)
+\]
+
+Inoltre, per l'identità di Eulero e le proprietà delle funzioni trigonometriche:
+
+\[
+\cos\left( \omega_{0}t \right) - j\sin\left( \omega_{0}t \right) = j\sin\left( - \omega_{0}t \right) + \cos\left( - \omega_{0}t \right) = \exp\left( - j\omega_{0}t \right)
+\]
+
+Per cui il fasore si scrive come:
+
+\[
+M_{+}\left(t\right) = M_{+}\left(0\right)\exp\left( - j\omega_{0}t \right)\exp\left( - \dfrac{t}{T_{2}} \right) = M_{+}\left(0\right)\exp\left( - \left( j\omega_{0}t + \dfrac{t}{T_{2}} \right) \right)
+\]
+
+Tale relazione fornisce l'evoluzione temporale del vettore di magnetizzazione nel piano complesso. Il moto nel piano trasverso avviene con pulsazione \(\omega_{0}\) e con ampiezza che decade esponenzialmente con costante di tempo \(T_{2}\). In circa \(\SI{500}{\milli\second}\) la componente trasversa del vettore di magnetizzazione si annulla (\autoref{fig:6_ComplexMagRelax}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.5871, max width=\textwidth, keepaspectratio}
+\includegraphics{media/6_IntroMRI/6_ComplexMagRelax.eps}
+\end{adjustbox}
+\caption{Andamento del vettore di magnetizzazione nel piano trasverso in forma complessa}
+\label{fig:6_ComplexMagRelax}
+\end{figure}
+
+Il vettore di magnetizzazione \(\vec{M}\), in definitiva, evolve secondo un movimento rotatorio decrescente nel piano trasverso con costante di tempo \(T_{2}\) e con andamento esponenziale con costante di tempo \(T_{1}\), lungo la direzione longitudinale (\autoref{fig:6_RelaxAfterImpulse}). Le componenti del vettore di magnetizzazione sono:
+
+\[
+ \begin{cases}
+M_{x}\left(t\right) = \left[ M_{x}\left(0\right)\cos\left( \omega_{0}t \right) + M_{y}\left(0\right)\sin\left( \omega_{0}t \right) \right]\exp\left( - \dfrac{t}{T_{2}} \right) \\[0.7em]
+M_{y}\left(t\right) = \left[ - M_{x}\left(0\right)\sin\left( \omega_{0}t \right) + M_{y}\left(0\right)\cos\left( \omega_{0}t \right) \right]\exp\left( - \dfrac{t}{T_{2}} \right) \\[0.7em]
+M_{z}\left(t\right) = M_{0}\left[ 1 - \exp\left( - \dfrac{t}{T_{1}} \right) \right]
+\end{cases} 
+\]
+
+La composizione dei due moti determina che il vettore di magnetizzazione ha un modulo variabile nel tempo.
+
+Si considera come condizione iniziale il vettore di magnetizzazione a valle di un ribaltamento nel piano trasverso a opera di un impulso a radiofrequenza. Al tempo \(t = \SI{0}{\second}\), il vettore di magnetizzazione è:
+
+\[
+\vec{M}\left(0\right) = M_{x}\left(0\right){\hat{\imath}}_{x} + M_{y}\left(0\right){\hat{\imath}}_{y}
+\]
+
+Con valori tipici per tessuti biologici a campi clinici, la componente lungo \({\hat{\imath}}_{z}\) parte dal valore nullo e si porta al valore di regime in un tempo \(\SIrange{5}{10}{\second}\), mentre quelle trasversali vanno a zero in un tempo \(\SIrange{0.5}{1}{\second}\). 
+
+La curva descritta dal vettore di magnetizzazione tende a raggiungere il valore di regime \(M_{0}\) sull'asse delle \({\hat{\imath}}_{z}\) mediante un andamento a spirale, convergente sull'asse del campo principale. Il moto elicoidale a raggio variabile lo si ritrova dopo una perturbazione ed è il moto in cui il vettore \(\vec{M}\) torna all'equilibrio termodinamico per effetto del campo principale \(B_{0}\). I tempi di rilassamento, quindi, interessano il ritorno all'equilibrio (\autoref{fig:6_RelaxAfterImpulse}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.724, max width=\textwidth, keepaspectratio}
+\input{Image/6_IntroMRI/6_RelaxAfterImpulse.tex}
+\end{adjustbox}
+\caption{Evoluzione temporale del vettore di magnetizzazione a valle di un ribaltamento sul piano trasverso}
+\label{fig:6_RelaxAfterImpulse}
+\end{figure}
+
+\subsection{Vettore magnetizzazione durante una perturbazione}\label{vettore-magnetizzazione-durante-una-perturbazione}
+
+Si analizza l'evoluzione temporale del vettore di magnetizzazione durante l'applicazione di un impulso a radiofrequenza (RF), che perturba l'equilibrio del sistema. La trattazione è condotta nel \textbf{sistema di riferimento rotante} per semplificarne l'interpretazione.
+
+Il campo magnetico efficace visto da uno spin nel frame rotante, con impulso RF diretto lungo l'asse $\hat{\imath}_{x'}$, è:
+
+\[
+{\vec{B}_{\mathrm{eff}}} = \left( B_{0} - \dfrac{\omega}{\gamma} \right){\hat{\imath}}_{z} + B_{1}{\hat{\imath}}_{x'}
+\]
+
+dove \(\omega\) è la velocità angolare del sistema rotante.
+
+L'equazione di Bloch nel sistema rotante è formalmente analoga a quella nel sistema del laboratorio:
+
+\[
+\left( \dfrac{d\vec{M}}{dt} \right)' = \gamma\vec{M} \times {\vec{B}_{\mathrm{eff}}} + \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right){\hat{\imath}}_{z} - \dfrac{1}{T_{2}}{\vec{M}}_{\perp}
+\]
+
+Questa equazione è stata ottenuta senza applicare nessuna ipotesi sul sistema di riferimento, quindi, è valida sia in sistemi inerziali che non inerziali. In particolare, la componente longitudinale del vettore di magnetizzazione evolve in maniera indipendente da quelle trasversali, quindi, il moto lungo l'asse \({\hat{\imath}}_{z}\) si conserva.
+
+In presenza dell'impulso RF ($B_1\neq 0$) la componente longitudinale $M_z$ non evolve indipendentemente da $M_{x'},M_{y'}$ (è accoppiata da un termine proporzionale a $B_1$); l'indipendenza vale solo in assenza di eccitazione RF.
+
+Si proietta l'equazione vettoriale di Bloch lungo gli assi, svolgendo il prodotto vettoriale:
+
+\[
+\vec{M} \times {\vec{B}_{\mathrm{eff}}} =  \begin{vmatrix}
+{\hat{\imath}}_{x'} & {\hat{\imath}}_{y'} & {\hat{\imath}}_{z}\\
+M_{x'} & M_{y'} & M_{z} \\
+B_{1} & 0 & B_{0} - \dfrac{\omega}{\gamma}
+\end{vmatrix}  = M_{y'}\left( B_{0} - \dfrac{\omega}{\gamma} \right){\hat{\imath}}_{x'} + M_{z}B_{1}{\hat{\imath}}_{y'} - M_{y'}B_{1}{\hat{\imath}}_{z} - M_{x'}\left( B_{0} - \dfrac{\omega}{\gamma} \right){\hat{\imath}}_{y'}
+\]
+
+Raccogliendo i termini, si ottiene:
+
+\[
+\begin{aligned}
+\vec{M} \times \vec{B}_{\mathrm{eff}} &= 
+M_{y'}\left( B_{0} - \dfrac{\omega}{\gamma} \right)\hat{\imath}_{x'} 
++ M_{z}B_{1}\hat{\imath}_{y'} 
+- M_{y'}B_{1}\hat{\imath}_{z} 
+- M_{x'}\left( B_{0} - \dfrac{\omega}{\gamma} \right)\hat{\imath}_{y'} = \\
+&= M_{y'}\left( B_{0} - \dfrac{\omega}{\gamma} \right)\hat{\imath}_{x'} 
+- \left[ M_{x'}\left( B_{0} - \dfrac{\omega}{\gamma} \right) - M_{z}B_{1} \right]\hat{\imath}_{y'} 
+- M_{y'}B_{1}\hat{\imath}_{z}
+\end{aligned}
+\]
+
+L'equazione vettoriale di Bloch si scrive:
+
+\[
+\begin{aligned}
+\left( \dfrac{d\vec{M}}{dt} \right)' &= 
+\gamma \vec{M} \times \vec{B}_{\mathrm{eff}} 
++ \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right)\hat{\imath}_{z} 
+- \dfrac{1}{T_{2}} \vec{M}_{\perp} = \\
+&= \gamma \left(
+M_{y'}\left( B_{0} - \dfrac{\omega}{\gamma} \right)\hat{\imath}_{x'} 
+- \left[ M_{x'}\left( B_{0} - \dfrac{\omega}{\gamma} \right) - M_{z}B_{1} \right]\hat{\imath}_{y'} 
+- M_{y'}B_{1}\hat{\imath}_{z}
+\right)+ \\
+&\quad + \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right)\hat{\imath}_{z} 
+- \dfrac{1}{T_{2}}\left( M_{x'}\hat{\imath}_{x'} + M_{y'}\hat{\imath}_{y'} \right)
+\end{aligned}
+\]
+
+Scomponendo lungo gli assi del sistema rotante si ottiene:
+
+\[
+\begin{cases}
+\left( \dfrac{dM_{x'}}{dt} \right)' = \gamma M_{y'}\left( B_{0} - \dfrac{\omega}{\gamma} \right) - \dfrac{1}{T_{2}}M_{x'} \\[0.7em]
+\left( \dfrac{dM_{y'}}{dt} \right)' = \gamma M_{z}B_{1} - \gamma M_{x'}\left( B_{0} - \dfrac{\omega}{\gamma} \right) - \dfrac{1}{T_{2}}M_{y'} \\[0.7em]
+\left( \dfrac{dM_{z}}{dt} \right)' = \dfrac{1}{T_{1}}\left( M_{0} - M_{z}\right) - \gamma M_{y'}B_{1}
+\end{cases} 
+\]
+
+Definendo \(\omega_0 = \gamma B_0\), \(\omega_1 = \gamma B_1\), e \(\Delta \omega = \omega_0 - \omega\), si ha:
+
+\[
+\begin{cases}
+\left( \dfrac{dM_{x'}}{dt} \right)' = \left( \omega_{0} - \omega \right)M_{y'} - \dfrac{1}{T_{2}}M_{x'} \\[0.7em]
+\left( \dfrac{dM_{y'}}{dt} \right)' = \omega_{1}M_{z} - \left( \omega_{0} - \omega \right)M_{x'} - \dfrac{1}{T_{2}}M_{y'} \\[0.7em]
+\left( \dfrac{dM_{z}}{dt} \right)' = \dfrac{1}{T_{1}}\left( M_{0} - M_{z} \right) - \omega_{1}M_{y'}
+\end{cases}
+\]
+
+Nelle equazioni \(\omega_{0}\) è la frequenza di Larmor, \(\omega_{1}\) è la pulsazione di nutazione, ovvero velocità di rotazione della magnetizzazione attorno a $B_1$ nel frame rotante, mentre \(\omega\) è la frequenza con cui ruota il sistema di riferimento.
+
+Si definisce \(\Delta \omega = \omega_{0} - \omega\) la deviazione dalla condizione ideale di risonanza in cui \(\omega_{0} = \omega\). Questa deviazione è legata alle disomogeneità del campo o alle variazioni delle frequenze dell'impulso utilizzato. Affinché il vettore di magnetizzazione ruoti dell'angolo desiderato, è necessario che l'impulso a radiofrequenza abbia una durata di qualche \(\si{\milli\second}\). Nel dettaglio, il periodo di applicazione del campo a radiofrequenza, che genera la precessione intorno a \({\hat{\imath}}_{x'}\), è di qualche millisecondo ed è legato alla pulsazione \(\omega_{1}\) dalla relazione:
+
+\[
+\omega_{1} = \dfrac{2\pi}{T}
+\]
+
+Dato che il tempo di rilassamento longitudinale \(T_{1}\) è dell'ordine dei secondi, risulta che:
+
+\[
+T \ll T_{1} \Leftrightarrow \dfrac{1}{T} \gg \dfrac{1}{T_{1}}
+\]
+
+A meno di un fattore \(2\pi\), risulta:
+
+\[
+\dfrac{2\pi}{T} = \omega_{1} \gg \dfrac{1}{T_{1}}
+\]
+
+Analogo discorso vale per il tempo di rilassamento trasversale \(T_{2}\), dell'ordine dei \(\SI{500}{\milli\second}\). 
+
+Rispetto alla pulsazione \(\omega_{1}\), i termini che evolvono con costanti di tempo \(T_{1}\) e \(T_{2}\) possono essere trascurati, in quanto molto più lenti. L'evoluzione del vettore di magnetizzazione, in ultima analisi, non dipende dai tempi di rilassamento:
+
+\[
+\begin{cases}
+\left( \dfrac{dM_{x'}}{dt} \right)' = \left( \omega_{0} - \omega \right)M_{y'} \\[0.7em]
+\left( \dfrac{dM_{y'}}{dt} \right)' = \omega_{1}M_{z} - \left( \omega_{0} - \omega \right)M_{x'} \\[0.7em]
+\left( \dfrac{dM_{z}}{dt} \right)' = - \omega_{1}M_{y'}
+\end{cases}
+\]
+
+Se il sistema ruota con una pulsazione angolare molto prossima a quella di Larmor, ovvero in condizione di risonanza, risulta:
+
+\[
+\omega_{0} \simeq \omega \Leftrightarrow \Delta \omega = \omega_{0} - \omega \simeq 0
+\]
+
+È possibile, quindi, trascurare i termini contenenti \(\Delta \omega\), semplificando il sistema:
+
+\[
+\begin{cases}
+\left( \dfrac{dM_{x'}}{dt} \right)' = 0 \\[0.7em]
+\left( \dfrac{dM_{y'}}{dt} \right)' = \omega_{1}M_{z} \\[0.7em]
+\left( \dfrac{dM_{z}}{dt} \right)' = - \omega_{1}M_{y'}
+\end{cases}
+\]
+
+In questa approssimazione la dinamica della magnetizzazione è governata unicamente dal termine $\omega_1$, associato al campo $B_1$ ed è nota come \textbf{approssimazione del campo rotante} (\textit{Rotating Wave Approximation}, RWA). 
+
+Il moto descritto è una rotazione uniforme di $\vec{M}$ attorno a \(\vec{B}_{\mathrm{eff}}\) con \textbf{pulsazione efficace}:
+
+\[
+\Omega_{\mathrm{eff}} = \sqrt{\Delta\omega^2 + \omega_1^2},
+\]
+
+e \textbf{angolo di tilt} di \(\vec{B}_{\mathrm{eff}}\) rispetto a $\hat{\imath}_z$:
+
+\[
+\tan\theta = \dfrac{\omega_1}{\Delta\omega}.
+\]
+
+Trascurando il rilassamento durante l'impulso, la soluzione è una rotazione di angolo \(\alpha = \Omega_{\mathrm{eff}}\tau\) attorno all'asse \(\hat{u}_{\mathrm{eff}}=\vec{B}_{\mathrm{eff}}/\left|\vec{B}_{\mathrm{eff}}\right|\) (rotazione di Rodrigues). In componenti, la proiezione di $\vec{M}$ su \(\hat{u}_{\mathrm{eff}}\) si \textbf{conserva} durante l'impulso, mentre la componente ortogonale ruota di \(\alpha\). 
+
+Riassumendo:
+
+\begin{itemize}[noitemsep]
+    \item In risonanza (\(\Delta\omega\simeq 0\)) un impulso RF di durata $\tau$ produce un \textbf{flip} di ampiezza \(\alpha=\omega_1\tau\) attorno a $x'$;
+    \item Fuori risonanza (\(\Delta\omega\neq 0\)) il flip effettivo è \(\alpha=\Omega_{\mathrm{eff}}\tau\) attorno a \(\vec{B}_{\mathrm{eff}}\), e l'efficienza di rotazione sul piano trasverso diminuisce.
+\end{itemize}
+
+Per le sequenze applicate normalmente nella pratica, in definitiva, si ritiene che la rotazione del vettore di magnetizzazione avvenga senza l'influenza dei tempi di rilassamento, poiché l'evoluzione temporale legata all'impulso a radiofrequenza è molto più veloce di quella relativa ai fenomeni di rilassamento. Si approssima, inoltre, la frequenza di risonanza con quella del campo a radiofrequenza. Anche in presenza di tali approssimazioni, i risultati ottenuti sono attendibili, ovvero concordi ai dati sperimentali. Il ritorno all'equilibrio è, invece, caratterizzato dai tempi di rilassamento del tessuto.
+
+L'evoluzione del vettore di magnetizzazione, legato all'applicazione dell'impulso a radiofrequenza, si compone di due fasi:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Ribaltamento}: Il vettore di magnetizzazione, inizialmente all'equilibrio lungo \(\hat{\imath}_z\), viene ruotato nel piano trasverso (\(x'y'\)) tramite un impulso a radiofrequenza a polarizzazione lineare o circolare. Questo processo è molto rapido rispetto ai tempi di rilassamento, per cui si trascurano \(T_1\) e \(T_2\) (\autoref{fig:6_RotazioneAfterFR}).
+
+    \item \textbf{Recupero}: Dopo la perturbazione, il vettore di magnetizzazione torna all'equilibrio termodinamico. La componente longitudinale \(M_z\) cresce esponenzialmente con costante di tempo \(T_1\), mentre le componenti trasversali \(M_{x'}, M_{y'}\) decadono con costante \(T_2\) (\autoref{fig:6_MagRibaltataRF}).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+      \input{Image/6_IntroMRI/6_RotazioneAfterFR.tex}
+    \end{adjustbox}
+    \caption{Fase di ribaltamento}
+    \label{fig:6_RotazioneAfterFR}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+      \input{Image/6_IntroMRI/6_MagRibaltataRF.tex}
+    \end{adjustbox}
+    \caption{Fase di ritorno all'equilibrio}
+    \label{fig:6_MagRibaltataRF}
+  \end{subfigure}
+  \caption{L'applicazione dell'impulso RF porta a una precessione intorno all'asse \(y'\).}
+  \label{fig:6_MagRibaltataRFFull}
+\end{figure}
+
+\section{Sequenza FID}\label{sequenza-fid}
+
+Per ottenere una misura del vettore di magnetizzazione è necessario perturbare l'equilibrio raggiunto dagli spin nei tessuti del paziente. Dal segnale registrato è possibile ricavare informazioni sui tempi di rilassamento \textit{spin–lattice} ($T_1$) e \textit{spin–spin} ($T_2$), fondamentali per la caratterizzazione tissutale \cite{BrownMRI}.
+
+La sequenza più semplice per perturbare il sistema è la \textbf{FID} (\textit{Free Induction Decay}). In essa si applica un impulso di radiofrequenza, modellato nei diagrammi come un impulso rettangolare $\mathrm{rect}\!\left(t\right)$ o come un pacchetto sinusoidale, con frequenza $\omega \simeq \omega_0$.
+
+Terminato l'impulso, le antenne di ricezione misurano il segnale $s\!\left(t\right)$ generato dal ritorno all'equilibrio del vettore di magnetizzazione. Il segnale acquisito è proporzionale alla \textbf{componente trasversa} della magnetizzazione (una sinusoide a frequenza \(\omega_0\), smorzata esponenzialmente con costante di tempo \(T_2\)), che nel dominio complesso è espressa dal fasore $M_{+}\!\left(t\right)$:
+
+\[
+M_{+}\!\left(t\right) = M_{+}\left(0\right)\exp\left( - \dfrac{t}{T_{2}} \right)\exp\left( - j\omega_{0}t \right)
+\]
+
+dove $M_{+}(0)$ è proporzionale alla magnetizzazione iniziale $M_0$, a sua volta legata alla densità protonica $\rho$ del volumetto.
+
+
+Poiché non è applicato alcun gradiente di campo, in condizioni ideali tutti gli spin precessano alla stessa frequenza di Larmor $\omega_0$. L'impulso RF eccita simultaneamente tutti i protoni nel volume del paziente, che viene trattato come un unico insieme di spin non suddiviso in volumetti elementari.
+
+La sequenza FID \textbf{da sola non permette di eseguire imaging} e non fornisce informazioni spaziali né risoluzione tissutale locale. Tuttavia, consente di stimare l'effetto combinato delle interazioni spin–spin e delle disomogeneità del campo magnetico, diventando utile per la calibrazione e la verifica dell'omogeneità del campo principale.
+
+\section{Disomogeneità del campo magnetico}
+
+Il tempo di rilassamento trasversale $T_2$ è determinato dalle interazioni spin–spin, che alterano localmente il campo magnetico percepito da ciascuno spin. Se il campo principale è disomogeneo, anche la posizione spaziale introduce variazioni nella frequenza di precessione, contribuendo ulteriormente allo sfasamento.
+
+In generale, i sistemi di risonanza magnetica garantiscono un'omogeneità dell'ordine di una parte per milione (ppm) all'interno di una sfera di raggio di circa $\SI{20}{\centi\meter}$ nell'isocentro del magnete (\autoref{fig:6_OmogeneusFieldFull}).
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{adjustbox}{scale=0.575, max width=\textwidth, keepaspectratio}
+      \input{Image/6_IntroMRI/6_MagnetModel.tex}
+    \end{adjustbox}
+    \caption{Regione di spazio in cui il campo è omogeneo entro \(\SI{1}{ppm}\)}
+    \label{fig:6_MagnetModel-a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{adjustbox}{scale=0.575, max width=\textwidth, keepaspectratio}
+      \input{Image/6_IntroMRI/6_OmogeneusField.tex}
+    \end{adjustbox}
+    \caption{Andamento del campo magnetico nello spazio}
+    \label{fig:6_OmogeneusField}
+  \end{subfigure}
+  \caption{Regione di spazio del gantry in cui il campo è omogeneo entro \(\SI{1}{ppm}\)}
+  \label{fig:6_OmogeneusFieldFull}
+\end{figure}
+
+Con un campo nominale di $\SI{1.5}{\tesla}$, una disomogeneità di $\SI{1}{ppm}$ corrisponde a una variazione massima di circa $\SI{1.5}{\micro\tesla}$. Tali variazioni si sommano ai campi locali generati dagli spin, producendo un ulteriore meccanismo di sfasamento, dunque una riduzione del tempo con cui la componente trasversale della magnetizzazione decade.
+
+Per descrivere l'effetto combinato delle disomogeneità di $B_0$ e delle interazioni spin–spin si introduce il tempo $T_2^*$, dato da:
+
+\[
+\dfrac{1}{T_{2}^{*}} = \dfrac{1}{T_{2}} + \dfrac{1}{T_{2}'}
+\]
+
+dove \(T_2\) è il tempo di rilassamento trasversale legato alle interazioni spin–spin, mentre \(T_2'\) è il tempo associato alle disomogeneità del campo principale. Il tempo \(T_2^*\) è sempre minore o uguale a \(T_2\), poiché le disomogeneità del campo contribuiscono ad accelerare lo sfasamento e, quindi, la perdita di coerenza tra gli spin. Un FID misura naturalmente il tempo $T_2^*$, poiché contiene entrambe le contribuzioni allo sfasamento \cite{hahn1950spin,BrownMRI}.
+
+Le misure FID sono utilizzate per:
+\begin{itemize}[noitemsep]
+\item Stimare la qualità dell'omogeneità del campo $B_0$;
+\item Correggere le immagini tramite algoritmi di \textit{shimming} e compensazione delle disomogeneità;
+\item Migliorare la stima dei tempi $T_1$ e $T_2$ nelle sequenze di imaging.
+\end{itemize}

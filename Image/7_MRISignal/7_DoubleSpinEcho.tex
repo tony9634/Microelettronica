@@ -1,0 +1,81 @@
+\begin{tikzpicture}[>=stealth, line width=1pt]
+
+    % --- PARAMETRI ---
+    \def\Ttwo{5.0}      % Decadimento trasversale (T2)
+    \def\TtwoStar{0.4}  % Decadimento rapido (T2*)
+    \def\freq{45}       % Frequenza oscillazioni
+    \def\xmax{18}       % Estensione asse tempo
+    \def\TEone{6.2}
+    \def\TEtwo{13.2}
+    
+
+    % ==========================================================
+    % 1. CANALE RF (Due set di impulsi pi/2 e pi)
+    % ==========================================================
+    \begin{scope}[shift={(0,5)}]
+        \draw[->, thick] (-0.5,0) -- (\xmax,0) node[right] {$t$};
+        \node[left] at (-0.5, 0) {RF};
+
+        % PRIMO SET
+        \draw[fill=white] (0,0) rectangle (0.8, 1.2) node[above, xshift=-7pt] {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+        \node[below] at (0.4, 0) {$0$};
+        \node[below] at (\TEtwo, -0.1) {$T_{E,2}$};
+        \node[below] at (\TEone, -0.1) {$T_{E,1}$};
+        \draw[fill=white] (3, 0) rectangle (3.6, 2.0) node[above, xshift=-7pt] {$\left(\pi\right)_{x'}$};
+        
+        % SECONDO SET (Ripetizione della sequenza)
+        \draw[fill=white] (8, 0) rectangle (8.8, 1.2) node[above, xshift=-7pt] {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+        \draw[fill=white] (11, 0) rectangle (11.6, 2.0) node[above, xshift=-7pt] {$\left(\pi\right)_{x'}$};
+
+        % Indicazione intervalli tau (opzionale per chiarezza)
+        \draw[<->, thin, gray] (0.8, 2.8) -- node[above] {$\tau_1$} (3, 2.8);
+        \draw[<->, thin, gray] (8.8, 2.8) -- node[above] {$\tau_2$} (11, 2.8);
+    \end{scope}
+
+    % ==========================================================
+    % 2. CANALE SIGNAL (FID ed Echi corrispondenti)
+    % ==========================================================
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, blue!70!black, line width=1.5pt] (-0.5,0) -- (\xmax,0) node[right, black] {$t$};
+        \node[left] at (-0.5, 0) {Signal};
+
+        % --- PRIMO BLOCCO DI SEGNALE ---
+        % Inviluppo T2 e T2* per il primo impulso
+        \draw[dashed, gray] plot[domain=0.8:7, samples=100] (\x, {3.5*exp(-(\x-0.8)/\Ttwo)});
+        \node[gray] at (5, 2.5) {$\exp\!\left(-t/T_2\right)$};
+        
+        % FID 1
+        \draw[red!80!black, dashed] plot[domain=0.8:2.5, samples=50] (\x, {3.5*exp(-(\x-0.8)/\TtwoStar)});
+        \draw[blue!60!black, thin] plot[domain=0.8:2.5, samples=150] 
+            (\x, {3.5*exp(-(\x-0.8)/\TtwoStar) * cos(\freq*(\x-0.8) r)});
+        \node[red!80!black] at (2.5, 1) {$\exp\!\left(-t/T_2^*\right)$};
+        % ECHO 1 (Centrato a TE1 = 6)
+        \draw[red!80!black, dashed] plot[domain=4.5:7.5, samples=100] 
+            (\x, {3.5*exp(-(\TEone-0.8)/\Ttwo) * exp(-abs(\x-\TEone)/\TtwoStar)});
+        \draw[blue!60!black, thin] plot[domain=4.5:7.5, samples=300] 
+            (\x, {3.5*exp(-(\TEone-0.8)/\Ttwo) * exp(-abs(\x-\TEone)/\TtwoStar) * cos(\freq*(\x-\TEone) r)});
+
+        % --- SECONDO BLOCCO DI SEGNALE ---
+        % Inviluppo T2 per il secondo impulso
+        \draw[dashed, gray] plot[domain=8.8:16.5, samples=100] (\x, {3.5*exp(-(\x-8.8)/\Ttwo)});
+        
+        % FID 2
+        \draw[red!80!black, dashed] plot[domain=8.8:15.5, samples=50] (\x, {3.5*exp(-(\x-8.8)/\TtwoStar)});
+        \draw[blue!60!black, thin] plot[domain=8.8:15, samples=150] 
+            (\x, {3.5*exp(-(\x-8.8)/\TtwoStar) * cos(\freq*(\x-8.8) r)});
+
+        % ECHO 2 (Centrato a TE2)
+        \draw[red!80!black, dashed] plot[domain=11.5:16, samples=100] 
+            (\x, {3.5*exp(-(\TEtwo-8.8)/\Ttwo) * exp(-abs(\x-\TEtwo)/\TtwoStar)});
+        \draw[blue!60!black, thin] plot[domain=11.5:16, samples=300] 
+            (\x, {3.5*exp(-(\TEtwo-8.8)/\Ttwo) * exp(-abs(\x-\TEtwo)/\TtwoStar) * cos(\freq*(\x-\TEtwo) r)});
+    \end{scope}
+
+    % Proiezioni temporali tra RF e Segnale
+    \foreach \t in { 3.3, 8.4, 11.3}
+        \draw[dotted, gray!50] (\t, 4.9) -- (\t, 0.2);
+    \draw[dotted, gray!50] (0.4, 4.55) -- (0.5, 0.2);
+    \draw[dotted, gray!50] (6.2, 4.4) -- (6.2, 0.2);
+    \draw[dotted, gray!50] (13.2, 4.4) -- (13.2, 0.2);
+
+\end{tikzpicture}

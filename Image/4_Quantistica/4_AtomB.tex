@@ -1,0 +1,55 @@
+\begin{tikzpicture}[scale=1.5, >=Stealth]
+
+    % --- Definizioni di Stili ---
+    \tikzset{
+        asse/.style={very thick},
+        freccia/.style={->, very thick},
+        freccia_vettore/.style={-Latex, very thick}
+    }
+
+    % --- Coordinate ---
+    \coordinate (Centro) at (0,0);
+    \def\R{1.5} % Raggio dell'orbita
+    \def\distanzaEtichetta{2.0} % Distanza per le etichette dei vettori
+    
+    % --- Orbita e Elettrone ---
+
+    % 1. Orbita (parte nascosta posteriore)
+    \draw[blue, thick, dashed] (0,0) ellipse (\R cm and 0.5*\R cm);
+
+    % 2. Asse centrale (sotto)
+    \draw[red, asse] (0, -1.8) -- (0, 0); 
+    
+    % 3. Elettrone (Sfera blu)
+    % Posizione a 180 gradi sull'ellisse
+    \node[circle, fill=blue, minimum size=5pt, inner sep=0pt] (Elettrone) at (\R, 0) {}; 
+    
+    % 4. Orbita (parte visibile anteriore)
+    % Usiamo la rotazione per posizionare l'elettrone visibilmente a sinistra (180 gradi)
+    \draw[blue, thick, rotate=180] (0,0) ellipse (\R cm and 0.5*\R cm);
+
+    % 5. Asse centrale (sopra)
+    \draw[black, asse] (0, 0) -- (0, 1.8);
+
+    % --- Vettori (Momento Magnetico e Angolare) ---
+
+    % 1. Momento Magnetico (Mu, in alto)
+    \draw[black, freccia_vettore] (0, 0) -- (0, \distanzaEtichetta) node[right,  yshift=-1cm, xshift=1mm] { $\vec{\mu}$};
+    \node[above] at (0, \distanzaEtichetta) {Momento magnetico};
+    
+    % 2. Momento Angolare (L, in basso)
+    \draw[red, freccia_vettore] (0, 0) -- (0, -\distanzaEtichetta) node[right, yshift=1cm, xshift=1mm]  {$\vec{L}$};
+    \node[below] at (0, -\distanzaEtichetta) {Momento angolare};
+
+    % --- Indicazioni di Movimento ---
+    
+    % Moto Elettrone (antiorario rispetto a L) - Curva sulla sinistra
+    \draw[red!80!black, ->, thin] (1.5,0.5) arc (10:70:\R*1.1cm and 0.5*\R cm);
+    \node[below left, text width=2cm, align=center] at (\R*1.6, \R*1.1) {Moto elettrone};
+    
+    % Verso Corrente (orario, opposto al moto e- ) - Curva sulla destra
+    \draw[red!80!black, ->, thin] (1.5,-0.45) arc (-10:-70:\R*1.1cm and 0.5*\R cm);
+
+    \node[below right, text width=2cm, align=center] at (\R*0.6, -\R*0.45) {Verso corrente};
+    
+\end{tikzpicture}

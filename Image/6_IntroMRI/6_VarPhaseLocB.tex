@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=stealth, thick]
+
+% Assi x' e y'
+\draw[->, very thick] (0,0) -- ++(-70:3) node[below left] {$x'$};
+\draw[->, very thick] (0,0) -- ++(0:7) node[right] {$y'$};
+
+% Punto di origine degli archi (punto su x')
+\coordinate (P1) at ($(0,0) + (-70:2)$);
+\coordinate (P2) at ($(0,0) + (-70:1.5)$);
+% Arco t1 verso sinistra
+% Arco t1 (più corto)
+\draw[->, very thick]
+  (P1) .. controls +(-180:0.8) and +(0:0.1)
+  .. ($(P1)+(-1.2,0.15)$)
+  node[left, black] {$t_1$};
+
+% Arco t2 (più corto)
+\draw[->, very thick]
+  (P2) .. controls +(2:0.8) and +(180:0.1)
+  .. ($(P2)+(1.2,0.15)$)
+  node[right, black] {$t_2$};
+
+
+\end{tikzpicture}

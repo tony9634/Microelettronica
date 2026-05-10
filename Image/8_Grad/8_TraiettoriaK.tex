@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.5cm, y=1cm, line width=1pt, >=stealth]
+
+  % --- ASSE ORIZZONTALE ---
+  \draw[->] (-3,0) -- (4,0) node[right] {$k_z$};
+
+  % --- PUNTI NOTEVOLI ---
+  \draw[dashed, blue!70!black, thin] (0,0) -- (0,2);
+  \node[below, yshift=-2pt] at (0,0) {0};
+
+  \draw[dashed, blue!70!black, thin] (-1.5,0) -- (-1.5,3.5);
+  \node[below, yshift=-2pt] at (-1.5,0) {$-k_{min}$};
+
+  \draw[dashed, blue!70!black, thin] (2.5,0) -- (2.5,3.5);
+  \node[below, yshift=-2pt] at (2.5,0) {$k_{max}$};
+
+  % --- TRAIETTORIE (FRECCE BLU) ---
+  
+  % Percorso da 0 a -k_min (livello inferiore)
+  \draw[->, blue!80!black, very thick] (0, 2) -- (-1.5, 2);
+  
+  % Percorso da -k_min a k_max (livello superiore)
+  \draw[->, blue!80!black, very thick] (-1.5, 3.5) -- (2.5, 3.5);
+
+\end{tikzpicture}

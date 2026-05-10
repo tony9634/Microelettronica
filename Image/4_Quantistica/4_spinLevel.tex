@@ -1,0 +1,125 @@
+\begin{tikzpicture}[scale=2.8, line cap=round, line join=round]
+  % Stili e colori (simili al reference)
+  \tikzset{
+    >={Stealth[length=2.6mm,width=2.2mm]},
+    axis/.style={black,very thick,-Stealth},
+    coneLine/.style={green!60!black,thick},          % wireframe del cono
+    spinvec/.style={green!60!black,thick,-Stealth},  % vettore di spin
+    projaxis/.style={green!60!black,thick,-Stealth}, % proiezioni sugli assi
+    tick/.style={green!60!black,thick},
+    lab/.style={black},
+    ringfront/.style={black!60,thick},
+    ringback/.style={black!60,thick,densely dashed,opacity=0.28},
+    rotarrow/.style={black!70,thick,-Stealth},       % freccia di precessione
+    rotlabel/.style={black!75,scale=0.9},
+    projlabel/.style={black,fill=white,inner sep=1pt,font=\scriptsize},
+  }
+
+  % Parametri geometrici dei coni (wireframe)
+  \def\ry{0.78}  % quota ellissi
+  \def\rx{1.10}  % raggio orizzontale ellissi
+  \def\ey{0.20}  % raggio verticale ellissi
+  \def\dx{3.4}   % distanza tra i pannelli (ravvicinati)
+
+  \node at (2,2) {\Large \bfseries Spin angular momentum (spin-1/2 particles)};
+  
+  % ==================== PANNELLO SINISTRO — spin-up ====================
+  \begin{scope}[shift={(0,0)}]
+    % Assi neri
+    \draw[axis] (0,-\ry) -- (0,1.35) node[above=2pt] {$s_z$};
+    \draw[axis] (-\rx,0) -- (1.30,0) node[right=2pt] {$s_x$};
+    \draw[axis] (-0.72,-0.72) -- (0.92,0.92) node[above right=0pt] {$s_y$};
+
+    % Doppio cono wireframe
+    \draw[coneLine] (0,0) -- (\rx,\ry);
+    \draw[coneLine] (0,0) -- (-\rx,\ry);
+    \draw[coneLine] (0,0) -- (\rx,-\ry);
+    \draw[coneLine] (0,0) -- (-\rx,-\ry);
+    \draw[coneLine] (0,\ry) ellipse ({\rx} and {\ey});
+    \draw[coneLine] (0,-\ry) ellipse ({\rx} and {\ey});
+
+    % Tacche e label ±(1/2)\hbar
+    \node[lab,anchor=west] at (0.06,\ry)  {\small $+\dfrac{\hbar}{2}$};
+    \node[lab,anchor=west] at (0.06,-\ry) {\small $-\dfrac{\hbar}{2}$};
+
+    % >>> Proiezioni lungo gli assi (come nel reference) <<<
+    % Sx: freccia verde verso sinistra
+    \draw[projaxis] (0,0) -- (-0.60,0);
+    % Sy: freccia verde lungo y=x verso basso-sinistra
+    \draw[projaxis] (0,0) -- (-0.42,-0.42);
+    % Sz: freccia verde lungo s_z verso l'alto (mancante -> aggiunta)
+    \draw[projaxis] (0,0) -- (0,0.85);
+
+    % Vettore di spin (alto-sinistra)
+    \draw[spinvec] (0,0) -- (-0.7,0.93);
+
+    % Sfera (shade leggero) + anello orbitale
+    \coordinate (BallL) at (-0.40,0.58);
+    \fill[green!50,opacity=0.30] (BallL) circle (0.20);
+    \shade[ball color=green!45,opacity=0.85] (BallL) circle (0.18);
+    \begin{scope}[shift={(BallL)},rotate=28]
+      \def\a{0.22} \def\b{0.085}
+      \draw[ringback] (0,0) ellipse ({\a} and {\b});            % parte dietro (tratteggiata)
+      \draw[->, ringfront,domain=0:150,samples=160]                  % parte davanti
+        plot ({\a*cos(\x)}, {\b*sin(\x)});
+      \draw[white,opacity=0.35,line width=0.9pt,domain=150:210,samples=80] % highlight
+        plot ({0.12*cos(\x) - 0.10}, {0.047*sin(\x) + 0.074});
+    \end{scope}
+    
+    % Didascalie
+    \node at (0,-1.55) {\large $\left| \uparrow \right\rangle \equiv\ \left|+\tfrac{1}{2}\right\rangle$};
+    \node at (0,-1.32) {\large \itshape spin-up};
+  \end{scope}
+
+% ==================== PANNELLO DESTRO — spin-down (coerente col primo) ====================
+  \begin{scope}[shift={(\dx,0)}]
+    % Assi neri (stessa impostazione del primo pannello)
+    \draw[axis] (0,-\ry) -- (0,1.35) node[above=2pt] {$s_z$};
+    \draw[axis] (-\rx,0) -- (1.30,0) node[right=2pt] {$s_x$};
+    \draw[axis] (-0.72,-0.72) -- (0.92,0.92) node[above right=0pt] {$s_y$};
+
+    % Doppio cono wireframe (identico al primo)
+    \draw[coneLine] (0,0) -- (\rx,\ry);
+    \draw[coneLine] (0,0) -- (-\rx,\ry);
+    \draw[coneLine] (0,0) -- (\rx,-\ry);
+    \draw[coneLine] (0,0) -- (-\rx,-\ry);
+    \draw[coneLine] (0,\ry) ellipse ({\rx} and {\ey});
+    \draw[coneLine] (0,-\ry) ellipse ({\rx} and {\ey});
+
+    % Tacche e label ±(1/2)\hbar (stesso posizionamento)
+    \node[lab,anchor=west] at (0.06,\ry)  {\small $+\dfrac{\hbar}{2}$};
+    \node[lab,anchor=west] at (0.06,-\ry) {\small $-\dfrac{\hbar}{2}$};
+
+    % >>> Proiezioni lungo gli assi (come nel reference) <<<
+    % Sx: freccia verde verso destra
+    \draw[projaxis] (0,0) -- (0.70,0);
+    % Sy: freccia verde lungo y=x verso alto-destra
+    \draw[projaxis] (0,0) -- (0.50,0.50);
+    % Sz: freccia verde lungo s_z verso il basso (spin-down)
+    \draw[projaxis] (0,0) -- (0,-0.70);
+
+    % Vettore di spin (basso-destra)
+    \draw[spinvec] (0,0) -- (0.82,-0.9);
+
+    % Sfera (shade leggero) + anello orbitale (coerenti col primo)
+    \coordinate (BallR) at (0.36,-0.36);
+    \fill[green!50,opacity=0.30] (BallR) circle (0.20);
+    \shade[ball color=green!45,opacity=0.85] (BallR) circle (0.18);
+    \begin{scope}[shift={(BallR)},rotate=0]
+      \def\a{0.22} \def\b{0.085}
+      % Parte dietro tratteggiata
+      \draw[ringback] (0,0) ellipse ({\a} and {\b});
+      % Parte davanti con freccia (come nel primo pannello)
+      \draw[->, ringfront,domain=0:150,samples=160]
+        plot ({\a*cos(\x)}, {\b*sin(\x)});
+      % Highlight discreto
+      \draw[white,opacity=0.35,line width=0.9pt,domain=150:210,samples=80]
+        plot ({0.12*cos(\x) - 0.10}, {0.047*sin(\x) + 0.074});
+    \end{scope}
+
+    % Didascalie (coerenti col primo pannello)
+    \node at (0,-1.55) {\large $\left| \downarrow \right\rangle \equiv\ \left|-\tfrac{1}{2}\right\rangle$};
+    \node at (0,-1.32) {\large \itshape spin-down};
+  \end{scope}
+  
+\end{tikzpicture}

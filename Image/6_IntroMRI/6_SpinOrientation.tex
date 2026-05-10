@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1]
+
+% ---------- Parte sinistra: spin disordinati ----------
+\foreach \x/\y/\ang in {0/0/30, 1/0/120, 0.5/1/200, 1.5/1/340, 2/0.5/80, 0.2/1.5/150, 1.8/1.8/270, 0.8/2/100, 1.2/1.5/220, 2.5/1/300, 2.3/-0.4/90, 2.6/0.2/60} {
+    % cerchio
+    \draw (\x,\y) circle (0.15);
+    % freccia con direzione casuale (usiamo le graffe per pgfmath)
+    \draw[->, thick] (\x,\y) -- ++({0.40*cos(\ang)},{0.40*sin(\ang)});
+}
+
+% ---------- Campo magnetico ----------
+% Freccia grande del campo B
+\draw[->, ultra thick, cyan] (3.6,-0.8) -- (3.6,2.8)
+    node[midway,right] {$\mathbf{B}$};
+
+% ---------- Parte destra: spin ordinati ----------
+% Colonne di spin allineati verso l'alto (blu) e verso il basso (rosso)
+\foreach \x/\y in {4.5/0, 4.5/1, 4.5/2, 5.5/0.5, 5.5/1.5, 6.5/0, 6.5/1, 6.5/2} {
+    \draw (\x,\y) circle (0.15);
+    \draw[->, thick, blue] (\x,\y) -- ++(0,0.60);
+}
+\foreach \x/\y in {5.0/0.25, 5.0/1.25, 6.0/0.25, 6.0/1.25} {
+    \draw (\x,\y) circle (0.15);
+    \draw[->, thick, red] (\x,\y) -- ++(0,-0.60);
+}
+
+\end{tikzpicture}

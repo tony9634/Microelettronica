@@ -1,0 +1,65 @@
+\begin{tikzpicture}[x=1.2cm, y=1cm, >=Stealth]
+
+% --- COORDINATE E PARAMETRI ---
+\def\tzero{1}
+\def\tone{2.5}
+\def\ttwo{3.5}
+\def\tthree{5}
+\def\techo{6.5}
+\def\tfour{8}
+\def\tmax{9.5}
+
+% --- ASSE DEL TEMPO ---
+\draw[->, blue!70!black, thick] (-0.5,-4.5) -- (\tmax,-4.5) node[right, black] {$t$};
+\draw[thick, blue!70!black] (2.5,-4.4) -- (2.5,-4.6) node[below, black] {$0$};
+\draw[thick, blue!70!black] (\techo,-4.4) -- (\techo,-4.6) node[below, black] {$T_E$};
+
+% --- LINEA RF ---
+\node[left] at (-0.2, 1.5) {$RF$};
+\draw[thick] (-0.2, 1.5) -- (\tzero-0.5, 1.5) -- (\tzero-0.5, 2.5) -- (\tzero+0.5, 2.5) -- (\tzero+0.5, 1.5) -- (\tmax, 1.5);
+\node[above] at (\tzero, 2.5) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+\draw[dotted] (\tzero, 2.5) -- (\tzero, -0.2) node[below] {$t_0$};
+
+% --- LINEA GRADIENTE Gz(t) ---
+\node[left] at (-0.2, 0) {$G_z\!\left(t\right)$};
+\draw[thick] (-0.2, 0) -- (\tone, 0) -- (\tone, -0.8) -- (\ttwo, -0.8) -- (\ttwo, 0) -- (\tthree, 0) -- (\tthree, 1.2) -- (\tfour, 1.2) -- (\tfour, 0) -- (\tmax, 0);
+
+% Etichette Gradiente
+\node[left] at (\tone, -0.8) {$-G_z$};
+\node[left] at (\tthree, 1.2) {$G_z$};
+\node[above left] at (\tone, 0) {$t_1$};
+\node[above left] at (\ttwo+0.4, 0) {$t_2$};
+\node[below left] at (\tthree, 0) {$t_3$};
+\node[below right] at (\tfour, 0) {$t_4$};
+\node[blue!70!black] at (\techo, 0.5) {$T_E$};
+
+% --- SEGNALE (FID ed ECO) ---
+% Linea di base segnale
+\draw[gray!50] (2.5, -3) -- (\tmax, -3);
+
+% Inviluppo T2* (decadimento)
+\draw[dashed, gray] (2.5, -1.2) coordinate (start) 
+    .. controls (4, -2.5) and (6, -2.8) .. (\tmax, -3);
+\node[right, scale=0.8] at (4.5, -2.1) {$\exp\left(-\dfrac{t}{T_2}\right)$};
+
+% Inviluppo Eco (T2*)
+\draw[dashed, red!70!black, thick] plot[domain=2.5:3.8, samples=50] 
+    (\x, {-3 + 1.8*exp(-2.5*(\x-2.5))});
+\node[red!70!black, scale=0.7] at (3.6, -2.4) {$\exp\left(-\dfrac{t}{T_2^*}\right)$};
+
+% Simulazione oscillazione FID
+\draw[thick, red!50!black] plot[domain=2.5:4.2, samples=100, smooth] 
+    (\x, {-3 + 1.8*exp(-3*(\x-2.5))*cos(1500*(\x-2.5))});
+
+% Simulazione oscillazione ECO
+\draw[thick, red!50!black] plot[domain=5.5:7.5, samples=150, smooth] 
+    (\x, {-3 + 0.3*exp(-4*abs(\x-\techo))*cos(1500*(\x-\techo))});
+
+% --- LINEE VERTICALI DI RIFERIMENTO ---
+\draw[dotted] (2.5, -0.8) -- (2.5, -4.5);
+\draw[dotted] (\ttwo, 0) -- (\ttwo, -3);
+\draw[dotted] (\tthree, 1.2) -- (\tthree, -3);
+\draw[dotted] (\techo, 1.2) -- (\techo, -4.5);
+\draw[dotted] (\tfour, 0) -- (\tfour, -1);
+
+\end{tikzpicture}

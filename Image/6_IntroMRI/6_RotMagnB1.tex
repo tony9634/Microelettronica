@@ -1,0 +1,56 @@
+\begin{tikzpicture}[scale=1]
+
+\tikzset{
+  axis/.style   ={->,line cap=round,line join=round,thick},
+  bfield/.style ={-{Latex[length=3mm,width=2mm]},ultra thick},
+  muvec/.style  ={-{Latex[length=3mm,width=2mm]},ultra thick,red},
+  labelfont/.style={font=\footnotesize}
+}
+
+
+% ---------- Pannello sinistro ----------
+% Assi (proiezione obliqua: x verso basso-sinistra, y verso destra, z verso l'alto)
+\begin{scope}
+  % Assi
+  \draw[axis] (0,0) -- (-2.0,-1.2) node[below left,labelfont] {$x$};
+  \draw[axis] (0,0) -- ( 3.2, 0.0) node[right,labelfont] {$y$};
+  \draw[axis] (0,0) -- ( 0.0, 3.0) node[above,labelfont] {$z$};
+
+  % Vettore di magnetizzazione iniziale lungo z
+  \draw[muvec] (0.3,0) -- (0.3,2.2) node[right,labelfont] {$\mu_0$};
+
+  % Campo statico B0 (freccia nera spessa a sinistra)
+  \draw[bfield] (-2.8,-1.2) -- (-2.8,2.2);
+  \node[left,labelfont] at (-2.8,0.5) {$B_0$};
+\end{scope}
+
+% ---------- Pannello destro ----------
+\begin{scope}[xshift=8.2cm]
+  % Assi
+  \draw[axis] (0,0) -- (-2.0,-1.2) node[below left,labelfont] {$x$};
+  \draw[axis] (0,0) -- ( 3.2, 0.0) node[right,labelfont] {$y$};
+  \draw[axis] (0,0) -- ( 0.0, 3.0) node[above,labelfont] {$z$};
+
+  % Campo statico B0 anche qui (freccia nera spessa vicino agli assi)
+  \draw[bfield] (-2.8,-1.2) -- (-2.8,2.2);
+  \node[left,labelfont] at (-2.8,0.5) {$B_0$};
+
+\begin{scope}[rotate around={90:(0,0)}] % ruota di -35° attorno all'origine
+  % Vettori di magnetizzazione che precessano (ventaglio rosso)
+  % punta principale
+  \draw[muvec] (0,0) -- (0.6,2.0)
+    node[above left=-1pt and -1pt,black,labelfont] {$\mu_0$};
+  % altri vettori
+  \draw[muvec] (0,0) -- (1.2,1.7);
+  \draw[muvec] (0,0) -- (1.9,1.1);
+  \draw[muvec] (0,0) -- (2.3,0.3);
+  \draw[muvec] (0,0) -- (-0.8,1.6);
+\end{scope}
+\draw[bfield] (90:1.6) arc[start angle=90, end angle=139, radius=1.6];
+
+  % Campo di radiofrequenza B1 nel piano trasverso (in basso a destra)
+ \draw[bfield] (-2,-1.5,0) -- (0.2,-0.1);
+ \node[labelfont, below] at (-2,-1.5,0) {$B_1$};
+\end{scope}
+
+\end{tikzpicture}

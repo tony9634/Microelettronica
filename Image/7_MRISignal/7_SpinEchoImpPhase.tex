@@ -1,0 +1,69 @@
+\begin{tikzpicture}[thick,>=latex]
+
+% =====================================
+%           RF PANEL (TOP)
+% =====================================
+
+% Baseline left
+\draw (0,3) -- (1,3);
+
+% (pi/2)x' pulse
+\draw (1,3) -- (1,4) -- (2,4) -- (2,3);
+\node at (1.5,4.55) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+% Small flat region
+\draw (2,3) -- (2.8,3);
+
+% tau region (red)
+\draw[red,very thick] (2.02,4) -- (4.8,4);
+\node[red] at (3.41,3.75) {$\tau$};
+\draw (2.8,3) -- (4.8,3);
+
+% (pi)x' pulse
+\draw (4.8,3) -- (4.8,5) -- (5.8,5) -- (5.8,3);
+\node at (5.3,5.35) {$\left(\pi\right)_{x'}$};
+
+% Baseline right
+\draw (5.8,3) -- (10,3);
+
+% RF label
+\node[left] at (0,3) {\textit{RF}};
+
+
+% =====================================
+%       PHASE PANEL (BOTTOM)
+% =====================================
+
+% Upper flat, then slope downward
+\draw (0,1.4) -- (2,1.4);
+\draw (2,1.4) -- (4.8,0.4);
+
+% Equation for upper branch
+\node at (4.8,0.2) {$\phi\left(\tau^-\right) = \gamma \Delta B \tau$};
+
+% Dashed reference line
+\draw[dashed] (2.1,1.4) -- (10,1.4);
+
+% Lower slope (starting slightly below)
+\draw (5.8,2.4) -- (10,0.9); 
+
+% Equation for lower branch
+\node at (5.8,2.6) {$\phi\left(\tau^+\right) = -\gamma \Delta B \tau$};
+
+
+% =====================================
+%              TIME AXIS
+% =====================================
+
+\draw[blue,very thick,->] (0,-2) -- (10,-2) node[right] {$t$};
+
+% Tick at 0 (aligned roughly under the end of the first flat)
+\draw[blue,thick] (2,-2) -- (2,-1.75);
+\node[blue] at (2,-2.3) {$0$};
+
+% Tick at T_E (aligned under second pulse tail)
+\draw[blue,thick] (8.6,-2) -- (8.6,-1.75);
+\draw[dashed] (8.6,1.4) -- (8.6,-2);
+\node[blue] at (8.6,-2.3) {$T_E$};
+
+\end{tikzpicture}

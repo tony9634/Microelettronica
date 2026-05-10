@@ -1,0 +1,872 @@
+\chapter{Uso dei gradienti in MRI}\label{blx:Grad\therefsection}
+
+\section{Gradienti di campo magnetico}\label{gradienti-di-campo-magnetico}
+
+In un sistema di risonanza magnetica nucleare (RMN), il campo magnetico statico principale è espresso come $\vec{B}_0 = B_0 \hat{\imath}_z$, dove $\hat{\imath}_z$ è il versore lungo l'asse longitudinale $z$. L'introduzione di gradienti spaziali permette di rendere la frequenza di Larmor dipendente dalla posizione, una condizione necessaria per la formazione delle immagini \cite{haacke1999mri}.
+
+I gradienti di campo magnetico sono variazioni spaziali controllate della componente $z$ del campo magnetico, sovrapposte a $B_0$. Si definisce vettore gradiente $\vec{G}$ il vettore le cui componenti sono i gradienti spaziali della componente longitudinale $B_z$:
+
+\begin{equation}
+    \vec{G} = \nabla B_z = \dfrac{\partial B_z}{\partial x} \hat{\imath}_x + \dfrac{\partial B_z}{\partial y} \hat{\imath}_y + \dfrac{\partial B_z}{\partial z} \hat{\imath}_z
+\end{equation}
+
+dove le componenti $G_x$, $G_y$ e $G_z$ sono misurate in $\si{\tesla\per\meter}$ (o più comunemente in $\si{\milli\tesla\per\meter}$).
+
+Il campo magnetico totale percepito dai nuclei, ignorando inizialmente le componenti trasversali, è dato da:
+
+\[
+    B_{total, z}(\vec{r}) = B_0 + \vec{G} \cdot \vec{r} = B_0 + (G_x x + G_y y + G_z z)
+\]
+
+Tuttavia, n una regione priva di sorgenti (correnti libere $\vec{J} = \vec{0}$), il campo magnetico deve soddisfare le equazioni di Maxwell nel vuoto \cite{purcell1985elettromagnetismo}:
+
+\[
+\nabla \cdot \vec{B} = 0 \quad \text{e} \quad \nabla \times \vec{B} = 0
+\]
+
+Queste equazioni implicano che non è possibile generare un gradiente puro lungo una sola direzione senza produrre campi trasversali. Ad esempio, per un gradiente fisico lungo l'asse $z$ ($G_z$), il campo magnetico reale deve essere della forma\cite{BrownMRI, feynman1964vol2}:
+
+\[
+\vec{B}_G\!\left(\vec{r}\right) = \left(\dfrac{1}{2} G_z x \right) \hat{\imath}_x + \left( -\dfrac{1}{2} G_z y \right) \hat{\imath}_y + \left(G_z z\right) \hat{\imath}_z
+\]
+
+Le componenti $x$ e $y$ sono dette \textbf{campi concomitanti}. Poiché il campo principale $B_0$ è molto intenso, l'effetto di queste componenti trasversali sulla frequenza di Larmor è generalmente trascurabile (approssimazione secolare), ma diventa significativo in sistemi a basso campo o con gradienti molto elevati, causando distorsioni geometriche.
+
+L'importanza dei gradienti risiede nella manipolazione della frequenza di Larmor $\omega$. In presenza di un gradiente, la frequenza diventa una funzione della posizione:
+
+\[
+\omega\!\left(\vec{r}\right) = \gamma B\!\left(\vec{r}\right) = \gamma \left(B_0 + \vec{G} \cdot \vec{r}\right) = \omega_0 + \gamma \vec{G} \cdot \vec{r}
+\]
+
+dove $\gamma$ è il rapporto giromagnetico. Questa relazione biunivoca tra posizione e frequenza (o fase) costituisce il fondamento della formazione delle immagini (\textit{imaging}), permettendo di passare dal dominio del tempo al dominio delle frequenze spaziali ($k$-space) tramite la trasformata di Fourier.
+
+\section{Segnale a valle della demodulazione complessa}\label{segnale-a-valle-della-demodulazione-complessa}
+
+Sia \(s\!\left(t\right)\) il segnale complesso ottenuto a valle della rivelazione coerente (demodulazione complessa) del segnale RMN indotto nella bobina di ricezione. Nel seguito si intende sottinteso che il segnale sia espresso nel sistema di riferimento rotante e che sia trattato come grandezza complessa. Il segnale può essere scritto come:
+
+\[
+s\!\left(t\right) \propto \omega_{0}B_{\perp}\int_{V}{M_{\perp}\!\left( \vec{r},0 \right)\exp\left( j\left( \Omega t + \phi\!\left( \vec{r},t \right) \right) \right) dV}
+\]
+
+Al fine di trasformare la relazione di proporzionalità in un'uguaglianza, si introduce una costante \( \Lambda \), che raccoglie i fattori di guadagno del sistema di detezione elettronica e gli altri coefficienti di proporzionalità che legano l'integrale di volume al segnale misurato:
+
+\[
+s\!\left(t\right) = \Lambda\omega_{0}B_{\perp}\int_{V}{M_{\perp}\!\left( \vec{r},0 \right)\exp\left( j\left( \Omega t + \phi\left( \vec{r},t \right) \right) \right) dV}
+\]
+
+Questa espressione è valida nell'ipotesi che il campo RF trasverso efficace \(B_{\perp}\) della bobina di ricezione sia sufficientemente uniforme nel volume investigato. In tale approssimazione, sia l'ampiezza del campo RF sia la fase iniziale del campo irradiato sono indipendenti dalla posizione.
+
+La quantità \(\Omega\) rappresenta la frequenza di riferimento utilizzata per la demodulazione complessa. In assenza di offset di frequenza e di disomogeneità del campo magnetico principale, essa coincide con la frequenza di Larmor:
+
+\[
+\Omega = \omega_{0}
+\]
+
+Il segnale registrato \(s\!\left(t\right)\) dipende essenzialmente dalla fase spazialmente e temporalmente variabile \(\phi\!\left(\vec{r},t\right)\), la quale è legata alla frequenza di precessione locale degli isocromati \(\omega_{\mathrm{loc}}\!\left(\vec{r},t\right)\) secondo:
+
+\[
+\phi\!\left( \vec{r},t \right) = - \int_{0}^{t}{\omega_{\mathrm{loc}}\!\left( \vec{r},\tau \right)d\tau}
+\]
+
+La frequenza di precessione locale è data da:
+
+\[
+\omega_{\mathrm{loc}}\!\left(\vec{r},t\right) = \gamma B\!\left(\vec{r},t\right)
+\]
+
+e coincide con \(\omega_{0}\) soltanto nel caso ideale di campo magnetico statico perfettamente uniforme e in assenza di gradienti applicati.
+
+Il segno negativo nella relazione tra fase accumulata e frequenza angolare riflette la convenzione adottata per l'evoluzione temporale della magnetizzazione trasversa complessa nel sistema di riferimento rotante (rotazione oraria per $\gamma > 0$).
+
+\section{Densità protonica}\label{densità-protonica}
+
+Si assume che il campo magnetico statico principale sia omogeneo e pari a \(B_0\), diretto lungo l'asse \(z\) in tutto il volume di interesse. Si assume inoltre che la finestra di acquisizione del segnale sia molto più breve dei tempi di rilassamento longitudinale \(T_1\) e trasversale \(T_2\), così da poter trascurare gli effetti di rilassamento durante la misura. Data che \(T_{1}\) è dell'ordine di \(\SI{1}{\second}\) e \(T_{2}\) di \(\SI{100}{\milli\second}\), la finestra di acquisizione deve avere un'ampizza \(\SIrange{3}{4}{\milli\second}\). 
+
+In tali condizioni, la magnetizzazione di equilibrio può essere espressa in termini di densità protonica \(\rho(\vec{r})\), definita come il numero di spin per unità di volume, mediante la legge di Curie:
+
+\[
+M_{0} \simeq \rho\dfrac{\gamma^{2}\hbar^{2}}{4k_{B}T}B_{0},\quad \rho = \dfrac{N}{V}
+\]
+
+All'istante \(t=\SI{0}{\second}\) viene applicato un impulso a radiofrequenza ideale, tale da produrre un ribaltamento di \(\pi/2\) della magnetizzazione. In assenza di rilassamento, la magnetizzazione trasversa iniziale risulta quindi:
+
+\[
+M_{\perp}\left( \vec{r},0 \right) = M_{0}\left( \vec{r} \right) = \dfrac{1}{4}\rho\!\left( \vec{r} \right)\dfrac{\gamma^{2}\hbar^{2}}{k_{B}T}B_{0}
+\]
+
+Il segnale RMN complesso, rivelato e demodulato nel sistema di riferimento rotante, può essere scritto come:
+
+\[
+s\!\left(t\right) = \Lambda\omega_{0}B_{\perp}\int_{V}{M_{\perp}\!\left( \vec{r},0 \right)\exp\!\left( j\left( \Omega t + \phi\!\left( \vec{r},t \right) \right) \right)\,dV}
+\]
+
+Sostituendo l'espressione della magnetizzazione trasversa iniziale, si ottiene:
+
+\[
+s\!\left(t\right) = \Lambda\omega_{0}B_{\perp}\int_{V}{\dfrac{1}{4}\rho\!\left( \vec{r} \right)\dfrac{\gamma^{2}\hbar^{2}}{k_{B}T}B_{0}\exp\!\left( j\left( \Omega t + \phi\!\left( \vec{r},t \right) \right) \right)\,dV}
+\]
+
+Si introduce quindi la densità protonica efficace \(\hat\rho\!\left(\vec{r}\right)\), definita come:
+
+\[
+\hat{\rho}\left( \vec{r} \right) = \dfrac{1}{4}\Lambda\omega_{0}B_{\perp}\dfrac{\gamma^{2}\hbar^{2}}{k_{B}T}B_{0}\rho\left( \vec{r} \right)
+\]
+
+Tale definizione resta valida anche nel caso in cui il campo RF efficace di ricezione, associato alla bobina e valutato per corrente unitaria, non sia uniforme ma dipenda dalla posizione secondo una funzione nota:
+
+\[
+B_{\perp} = B_{\perp}\!\left( \vec{r} \right)
+\]
+
+Con questa definizione, il segnale demodulato può essere espresso nella forma compatta:
+
+\[
+s\!\left(t\right) = \int_{V}{\hat{\rho}\left( \vec{r} \right)\exp\!\left( j\left( \Omega t + \phi\!\left( \vec{r},t \right) \right) \right)\,dV}
+\]
+
+La densità protonica efficace rappresenta quindi una funzione di pesatura del segnale, proporzionale (tramite costanti note) alla densità protonica fisica del campione (\(\rho\!\left( \vec{r} \right)\)) e dipendente da parametri sperimentali quali la temperatura ($T$), il campo magnetico principale ($B_0$) e la frequenza di Larmor ($\omega_0$).
+
+Nel caso in cui gli effetti di rilassamento non siano trascurabili, ovvero quando la durata dell'acquisizione è confrontabile con i tempi \(T_1\) e \(T_2\), la densità protonica efficace dipende anche dai parametri di rilassamento e dalla sequenza di acquisizione:
+
+\[
+\hat{\rho} = \hat{\rho}\left( \vec{r}, T_{1},{T}_{2} \right)
+\]
+
+La determinazione della densità protonica a partire dal segnale misurato costituisce uno degli obiettivi fondamentali delle tecniche di imaging a risonanza magnetica.
+
+\section{Applicazione dei gradienti}\label{applicazione-dei-gradienti}
+
+È possibile rendere dipendente dalla posizione la frequenza di precessione di Larmor degli isocromati applicando un campo magnetico di gradiente sovrapposto al campo magnetico statico principale \(B_0\). In particolare, considerando un gradiente applicato lungo l'asse \(z\), il campo magnetico totale può essere scritto come:
+
+\[
+B_{z}\!\left(z,t\right) = B_{0} + G_{z}\!\left(t\right)z
+\]
+
+dove \(G_z\!\left(t\right)\) è il gradiente di campo magnetico, definito come:
+
+\[
+G_{z}\!\left(t\right) = \dfrac{\partial B_{z}}{\partial z}
+\]
+
+Il gradiente \(G_z\) è generalmente dipendente dal tempo, poiché la sua ampiezza può essere modulata durante l'esperimento per ottenere la codifica spaziale desiderata.
+
+La scelta di un gradiente del campo principale linearmente variabile con la posizione \(z\) permette di semplificare la logica di controllo e la trattazione analitica del comportamento degli spin.
+
+L'applicazione del gradiente rende la frequenza di precessione degli isocromati funzione della posizione. Nel sistema di riferimento fisso del laboratorio, la frequenza di Larmor risulta:
+
+\[
+\omega\!\left(z,t\right) = \gamma B_{z}\!\left(z,t\right) = \gamma B_{0} + \gamma G_{z}\!\left(t\right)z
+\]
+
+Passando al sistema di riferimento rotante mediante demodulazione a frequenza \(\Omega=\gamma B_0\), il termine costante viene eliminato e la frequenza residua è:
+
+\[
+\omega\!\left(z,t\right) = \gamma G_{z}\!\left(t\right)z
+\]
+
+Si stabilisce quindi una relazione biunivoca tra la posizione \(z\) e la frequenza di precessione, detta codifica di frequenza (\textit{frequency encoding}).
+
+Lo scopo principale della risonanza magnetica per l'imaging del copro umano è quello di estrarre informazioni sulla distribuzione dei protoni degli atomi di idrogeno, di un volumetto elementare. A tale scopo, si rende molto importante la codifica di frequenza.
+
+Per ottenere immagini ben definite, la porzione di corpo che si vuole visualizzare deve essere posizionata al centro della DSV, in cui sia il campo magnetico principale sia i gradienti sono costanti e regolari nello spazio.
+
+Poiché la frequenza dipende dalla posizione, anche la fase accumulata dagli isocromati risulta funzione di \(z\). La fase accumulata nell'intervallo temporale \(\left[0,t\right]\) è:
+
+\[
+\phi\!\left(z,t\right) = - \int_{0}^{t}{\omega\!\left(z,\tau\right)\,d\tau}
+\]
+
+Sostituendo l'espressione della frequenza nel sistema rotante \(\omega\!\left(z,t\right) = \gamma G_{z}\!\left(t\right)z\) si ottiene:
+
+\[
+\phi\!\left(z,t\right) = - \int_{0}^{t}{\omega\!\left(z,\tau\right)\, d\tau} = - \int_{0}^{t}{\gamma G_{z}\!\left(t\right)z\,d\tau}
+\]
+
+Le quantità \(\gamma\) e \(z\) non dipendono dalla variabile temporale, quindi, possono essere portate fuori dal simbolo di integrale:
+
+\[
+\phi\!\left(z,t\right) = - z\gamma\int_{0}^{t}{G_{z}\!\left(t\right)\, d\tau}
+\]
+
+Introducendo la costante \(\gbar  = \gamma/ 2\pi \Leftrightarrow \gamma = 2\pi\gbar \), la fase può essere scritta come:
+
+\[
+\phi\!\left(z,t\right) = - 2\pi\gbar z\int_{0}^{t}{G_{z}\!\left(t\right) \,d\tau}
+\]
+
+Si definisce quindi la variabile \(k\!\left(t\right)\), detta frequenza spaziale o coordinata del \(k\)-spazio, come:
+
+\[
+k\!\left(t\right) = \gbar \int_{0}^{t}{G_{z}\!\left(t\right)\, d\tau}
+\]
+
+Nel caso di gradiente costante nel tempo, si ha:
+
+\[
+k\!\left(t\right) = \gbar G_{z}t
+\]
+
+e quindi una relazione lineare tra tempo e coordinata nel \(k\)-spazio.
+
+
+Mediante l'introduzione della variabile \(k\), la fase assume pertanto la forma compatta:
+
+\[
+\phi\!\left(z,t\right) = - 2\pi k\!\left(t\right)z
+\]
+
+In gergo tecnico, si dice che questa relazione descrive la fase nel \(k\)-spazio.
+
+Limitandosi a una dimensione spaziale, il segnale RMN complesso demodulato \(s\!\left(t\right)\) può essere espresso in funzione delle variabili \(z\) e \(t\) come:
+
+\[
+s\!\left(t\right) = \int{\hat{\rho}\!\left(z\right)\exp\!\left( j\phi\!\left(z,t\right) \right) \, dz}
+\]
+
+Espresso nel \(k\)-spazio, il segnale diventa:
+
+\[
+s\!\left(k\right) = \int{\hat{\rho}\!\left(z\right)\exp\!\left( - j2\pi kz\right)\,dz}
+\]
+
+Questa espressione mostra che, quando si applica un gradiente di campo lineare, il segnale \(s\!\left(k\right)\) rappresenta la trasformata di Fourier della densità protonica efficace del volumetto elementare. Viceversa, la funzione \(\hat{\rho}\!\left(z\right)\) è l'anti-trasformata di Fourier del segnale \(s\!\left(k\right)\) registrato dalle antenne e demodulato:
+
+\[
+\hat{\rho}\!\left(z\right) = \int{s\!\left(k\right)\exp\!\left(j2\pi kz\right)\,dk}
+\]
+
+Pertanto, la codifica spaziale introdotta dal gradiente lineare lungo \(z\) è detta codifica di Fourier (\textit{Fourier encoding}).
+
+In definitiva, il segnale \(s\!\left(k\right)\) e l'immagine \(\hat{\rho}\!\left(z\right)\) sono una coppia di trasformate di Fourier, per cui, nota una trasformata è possibile ricavare l'altra.
+
+Dal punto di vista operativo, i costruttori garantiscono un gradiente di campo lineare in una sfera con diametro di \(\SI{50}{\centi\meter}\) circa e centrato al centro del gantry. Tale diametro è detto \textit{Diameter of Spherical Volume} o DSV (\autoref{fig:8_DSVMagn}). Al di fuori della sfera, il campo magnetico si discosta dal valore atteso di $\SI{1}{ppm}$ rispetto al gradiente applicato.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_DSVMagn.tex}
+ \end{adjustbox}
+ \caption{DSV nel giogo di un magnete per MRI.}
+ \label{fig:8_DSVMagn}
+\end{figure}
+
+I campi principali, generalmente usati nella pratica clinica, sono di \(\SI{1.5}{\tesla}\) o \(\SI{3}{\tesla}\), mentre valori tipici dei gradienti di campo sono \(\SI{10}{\milli\tesla\per\meter}\), \(\SI{20}{\milli\tesla\per\meter}\) o \(\SI{40}{\milli\tesla\per\meter}\).
+
+Assumendo un diametro della \textit{Diameter of Spherical Volume} pari a \(\SI{50}{\centi\meter}\), la differenza di frequenza di precessione agli estremi del volume risulta:
+
+\[
+\Delta\omega = \omega_{1}\!\left( z_{1} \right) - \omega_{2}\!\left( z_{2} \right)
+\]
+
+Dove, nel sistema fisso del laboratorio, \(\omega_{1}\left( z_{1} \right) = \gamma B_{0} - \gamma G_{z}z_{1}\) e \(\omega_{2}\left( z_{2} \right) = \gamma B_{0} - \gamma G_{z}z_{2}\) per cui:
+
+\[
+\Delta\omega = \omega_{1}\!\left( z_{1} \right) - \omega_{2}\!\left( z_{2} \right) = \gamma B_{0} - \gamma G_{z}z_{1} - \gamma B_{0} + \gamma G_{z}z_{2} = \gamma G_{z}\!\left( z_{2} - z_{1} \right)
+\]
+
+Dove \(z_{2} - z_{1}\) è il diametro \(d\) della sfera (\autoref{fig:8_GradLinDSV}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradLinDSV.tex}
+ \end{adjustbox}
+ \caption{Andamento del gradiente nel DSV.}
+ \label{fig:8_GradLinDSV}
+\end{figure}
+
+Per cui:
+
+\[
+\Delta\omega = \gamma G_{z}d
+\]
+
+Si scrive tale equazione in termini di frequenza, moltiplicando per \(2\pi\) ambo i membri, si ha:
+
+\[
+\Delta f = \gbar G_{z}d
+\]
+
+Per i protoni, \(\gbar  = \SI{42.5}{\mega\hertz}\), con \(G_z= \SI{10}{\milli\tesla\per\meter}\) e $\SI{50}{\centi\meter}$, si ottiene:
+
+\[
+\Delta f = \SI{42.5}{\mega\hertz\per\tesla} \times \SI{10}{\milli\tesla\per\meter} \times \SI{0.5}{\meter} \simeq \SI{200}{\kilo\hertz}
+\]
+
+Le frequenze di risonanze degli isocromati sono centrate intorno alla frequenza principale \(\omega_{0} = \gamma B_{0}\) con una banda di circa \(\SI{200}{\kilo\hertz}\). Nel momento in cui i segnale viene demodulato ciò che resta del contenuto frequenziale del segnale è il solo spettro di \(\SI{200}{\kilo\hertz}\) centrato in banda base (\autoref{fig:8_IsoSpectrum}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_IsoSpectrum.tex}
+ \end{adjustbox}
+ \caption{Banda degli isocromati.}
+ \label{fig:8_IsoSpectrum}
+\end{figure}
+
+Cambiando il gradiente applicato, l'ampiezza della banda, dalla relazione \(\Delta f = \gbar G_{z}d\), varia linearmente.
+
+Si suppone di avere solamente due isocromati in posizione \(- z_{0}\) e \(z_{0}\), a cui corrisponde una certa densità protonica efficace, rispettivamente \({\hat{\rho}}_{0}\) e \({\hat{\rho}}_{1}\) (\autoref{fig:8_IsocromPos}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_IsocromPos.tex}
+ \end{adjustbox}
+ \caption{Distribuzione di due isocromati in posizione speculare.}
+ \label{fig:8_IsocromPos}
+\end{figure}
+
+l segnale trasmesso e demodulato è dato da:
+
+\[
+s\!\left(t\right) = \int_{- \infty}^{+\infty}{\hat{\rho}\!\left(z\right)\exp\!\left( j\phi\!\left(z,t\right) \right) \, dz}
+\]
+
+La fase, per l'applicazione del gradiente lineare, ha un andamento anch'essa lineare:
+
+\[
+\phi\!\left( - z_{0},t \right) = - \gamma G_{z}z_{0}t, \quad \phi\!\left( z_{0},t \right) = \gamma G_{z}z_{0}t
+\]
+
+Siccome gli isocromati si trovano su due punti ben definiti, la distribuzione di densità protonica efficace che lì descrive è data da una somma di impulsi di Dirac, centrati su \(z_{0}\) e \(- z_{0}\):
+
+\[
+s\!\left(t\right) = \int_{- \infty}^{+\infty}{\hat{\rho}\!\left(z\right)\left( \delta\!\left( z - z_{0} \right) + \delta\!\left( z + z_{0} \right) \right)\exp\!\left( j\phi\!\left(z,t\right) \right) \, dz}
+\]
+
+Integrando si ha:
+
+\[
+s\!\left(t\right) = {\hat{\rho}}_{0}\exp\left( j\phi\!\left( z_{0},t \right) \right) + {\hat{\rho}}_{1}\exp\!\left( j\phi\!\left( z_{1},t \right) \right)
+\]
+
+Supponendo che \({\hat{\rho}}_{1} = {\hat{\rho}}_{0}\), si ha:
+
+\[
+s\!\left(t\right) = {\hat{\rho}}_{0}\left( \exp\!\left( j\phi\!\left( z_{0},t \right) \right) + \exp\!\left( j\phi\!\left( z_{1},t \right) \right) \right)
+\]
+
+Sostituendo il valore delle fasi si ha:
+
+\[
+s\!\left(t\right) = {\hat{\rho}}_{0}\left( \exp\!\left( j\gamma G_{z}z_{0}t \right) + \exp\!\left( - j\gamma G_{z}z_{0}t \right) \right)
+\]
+
+Per le formule di Eulero è possibile scrivere:
+
+\[
+s\!\left(t\right) = 2{\hat{\rho}}_{0}\cos\!\left( \gamma G_{z}z_{0}t \right)
+\]
+
+In termini del \(k\)-spazio, il segnale registrato è dato da:
+
+\[
+s\!\left(k\right) = 2{\hat{\rho}}_{0}\cos\!\left( 2\pi z_{0}k \right)
+\]
+
+Campionando il segnale \(s\!\left(k\right)\) è possibile ricostruire la funzione densità protonica mediante la trasformata inversa di Fourier del segnale stesso. Nel caso in esame, infatti:
+
+\[
+\begin{aligned}
+\hat{\rho}\!\left(z\right) &= \int_{- \infty}^{+ \infty}{s\!\left(k\right)\exp\!\left(j2\pi kz\right)\, dk} = \int_{- \infty}^{+ \infty}{2{\hat{\rho}}_{0}\cos\!\left( 2\pi z_{0}k \right)\exp\!\left(j2\pi kz\right)\,dk} = \\
+&={\hat{\rho}}_{0}\left( \delta\!\left( z - z_{0} \right) + \delta\!\left( z + z_{0} \right) \right)
+\end{aligned}
+\]
+
+Mediante la anti-trasformata di Fourier, si ottengono i punti su cui sono centrati gli isocromati.
+
+Dal punto di vista pratico e operativo, la trasformata di Fourier inversa non può essere eseguita, per problemi legati alla memoria finita dei calcolatori utilizzati. Sul segnale acquisito nel \(k\)- spazio, non è possibile applicare un campionamento infinitesimo ma, bensì, finito. Inoltre, il segnale deve avere un supporto limitato, in quanto acquisito in una finestra di opportuna ampiezza. L'elaborazione numerica prevede di ricostruire la densità protonica approssimandola con la trasformata discreta di Fourier:
+
+\[
+\hat{\rho}\!\left(z\right) = \sum_{n}{s\!\left( k_{n} \right)\exp\!\left( jn\pi fk_{n}t \right)}
+\]
+
+Gli algoritmi di ricostruzione introducono degli errori nell'ottenere l'immagine, dovuti sia al campionamento sia all'interruzione del segnale, registrato in una finestra di acquisizione con ampiezza finita. Il campionamento nel tempo è completamente equivalente al campionamento nel \(k\)-spazio, perché le due entità sono correlate. Sia \(\Delta t\) l'intervallo di campionamento temporale, l'intervallo di campionamento nel \(k\)-spazio è:
+
+\[
+\Delta k = \gbar G_{z} \Delta t
+\]
+
+La ricostruzione dell'immagine avviene mediante trasformata discreta di Fourier, con inevitabili errori dovuti alla limitata estensione del \(k\)-spazio e al campionamento finito.
+
+\section{Sequenza gradient-echo}\label{sequenza-gradient-echo}
+
+Nota la relazione tra l'andamento temporale dei gradienti di campo e la traiettoria nel \(k\)-spazio, è naturale chiedersi come debba essere effettuato il campionamento di tale spazio ai fini della ricostruzione dell'immagine. Il tracciamento della traiettoria nel \(k\)-spazio è un aspetto centrale delle sequenze di imaging a risonanza magnetica.
+
+Si consideri un campione omogeneo contenente un elevato numero di spin (\autoref{fig:8_HomogenusSample}). La posizione degli isocromati può essere codificata mediante l'applicazione controllata di gradienti di campo magnetico. Dal segnale acquisito e demodulato è quindi possibile campionare il \(k\)-spazio e, tramite trasformata inversa di Fourier, ricostruire la distribuzione spaziale della densità protonica.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_HomogenusSample.tex}
+ \end{adjustbox}
+ \caption{Campione omogeneo.}
+ \label{fig:8_HomogenusSample}
+\end{figure}
+
+Una delle principali tecniche per il campionamento del \(k\)-spazio è la sequenza \textit{gradient-echo} (GRE). Essa prevede l'applicazione di un impulso a radiofrequenza di \(\pi/2\) lungo un asse trasverso del sistema di riferimento, seguito da una sequenza di gradienti di campo magnetico che generano un echo senza l'uso di impulsi RF di rifocalizzazione.
+
+L'impulso RF a \(\pi/2\) porta la magnetizzazione nel piano trasverso. In assenza di gradienti, la magnetizzazione evolve dando origine a un segnale di tipo FID. L'applicazione di gradienti lungo una direzione spaziale introdurrà invece una defasatura controllata degli isocromati in funzione della posizione.
+
+Si consideri dapprima l'applicazione di un gradiente costante lungo l'asse \(z\), di ampiezza \(-G_z\), nell'intervallo temporale \([t_1,t_2]\) (\autoref{fig:8_SeqGradZ}):
+
+\[
+G_{z}\!\left(t\right) = \begin{cases}
+  - G_{z} & t_{1} < t < t_{2} \\
+  0 & t < t_{1},t > t_{2}
+\end{cases}
+\]
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_SeqGradZ.tex}
+ \end{adjustbox}
+ \caption{Applicazione del gradiente lungo \(z\) e impulso RF.}
+ \label{fig:8_SeqGradZ}
+\end{figure}
+
+Nel \(k\)-spazio, tale gradiente induce una variazione lineare della coordinata \(k\):
+
+\[
+k\!\left(t\right) = \gbar \int_{t_{1}}^{t_{2}}{G_{z}\!\left(\tau\right) \, d\tau} = - \gbar G_{z}\left( t_{2} - t_{1} \right)
+\]
+
+Dove il tempo \(t_{0} = \SI{0}{\second}\) è posizionato al centro del primo impulso a radiofrequenza.
+
+Durante l'applicazione del gradiente, \(k\!\left(t\right)\) evolve linearmente con pendenza \(-\gbar G_z\); al termine del gradiente, \(k\) resta costante (\autoref{fig:8_GradientEchoK}). 
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEchoK.tex}
+ \end{adjustbox}
+ \caption{Andamento di \(k\) nella sequenza gradient-echo.}
+ \label{fig:8_GradientEchoK}
+\end{figure}
+
+La fase accumulata dagli isocromati è data da:
+
+\[
+\phi\!\left(t\right) = - 2\pi k\!\left(t\right)z = 2\pi\gbar G_{z}\left( t_{2} - t_{1} \right)z
+\]
+
+e presenta una pendenza dipendente dalla posizione \(z\):
+
+\[
+m = 2\pi\gbar G_{z}z
+\]
+
+Al variare di \(z\) si ottiene un coefficiente angolare diverso per la fase (\autoref{fig:8_GradientEchoPhi}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEchoPhi.tex}
+ \end{adjustbox}
+ \caption{Andamento della fase nella sequenza gradient-echo.}
+ \label{fig:8_GradientEchoPhi}
+\end{figure}
+
+La pendenza della fase, quindi, dipende dalla posizione degli isocromati. Questo comportamento è in contrasto con quello di \(k\), uguale per tutti i punti dello spazio poiché non dipende dalla posizione. In altre parole, \(k\) è unico per tutti gli isocromati del volume.
+
+L'applicazione di un singolo gradiente produce una defasatura progressiva degli isocromati ma non consente la formazione di un echo né un campionamento completo del \(k\)-spazio utile all'imaging, poiché permette di ottenere solo valori negativi di questa variabile, rendendo complicata la ricostruzione dell'immagine se non impossibile.
+
+Per generare un echo di gradiente, si utilizza una sequenza composta da due gradienti di polarità opposta. Il primo gradiente, detto di \textbf{defasamento}, introduce una dispersione di fase; il secondo, detto di \textbf{rifasamento}, induce una variazione di fase opposta.
+
+Gli impulsi sono costruiti in modo che l'area sottesa dal secondo impulso sia doppia (o maggiore) di quella sottesa dal primo. Il tempo necessario affinché il secondo impulso sottenda la stessa area del primo corrisponde al tempo di echo, \(T_{E}\), poiché il comportamento della magnetizzazione è simile alla sequenza spin-echo. Il segnale indotto sulle bobine è raccolto durante il secondo gradiente.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEcho2Grad.tex}
+ \end{adjustbox}
+ \caption{Sequenza gradient-echo con due gradienti di polarità opposta.}
+ \label{fig:8_GradientEcho2Grad}
+\end{figure}
+
+Si vuole analizzare il comportamento della fase nei vari instanti di tempo della sequenza. Il gradiente può essere scritto come:
+
+\[
+G_{z}\!\left(t\right) = \begin{cases}
+ - G_{z}, & t_{1} < t < t_{2} \\
+G_{z}, & t_{3} < t < t_{4} \\
+0, & \mathrm{altrove}
+\end{cases}
+\]
+
+Il comportamento nel \(k\)-spazio è ottenuto integrando il gradiente nel tempo, da cui:
+
+\[
+k\!\left(t\right) = \begin{cases}
+0, & t < t_{1} \\
+ - \gbar G_{z}\left( t - t_{1} \right), & t_{1} < t < t_{2} \\
+ - \gbar G_{z}\left( t_{2} - t_{1} \right), & t_{2} < t <_{t3} \\
+\gbar G_{z}\left( t - t_{3} \right) - \gbar G_{z}\left( t_{2} - t_{1} \right), & t_{3} < t < t_{4} \\
+\gbar G_{z}\left( t_{4} - t_{3} \right) - \gbar G_{z}\left( t_{2} - t_{1} \right), & t > t_{4}
+\end{cases}
+\]
+
+In definitiva, la variabile \(k\) nel tempo presenta un andamento lineare a tratti, in cui, durante il primo gradiente ha una pendenza negativa; nell'intervallo di tempo tra il primo e il secondo gradiente resta costante per poi procedere con pendenza positiva durante l'applicazione del gradiente con polarità opposta al primo (\autoref{fig:8_GradientEcho2GradK}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEcho2GradK.tex}
+ \end{adjustbox}
+ \caption{Andamento della $k$ nella sequenza gradient-echo con due gradienti di polarità opposta.}
+ \label{fig:8_GradientEcho2GradK}
+\end{figure}
+
+Il tempo in cui la variabile \(k\) si annulla è dato da:
+
+\[
+\gbar G_{z}\left( t - t_{3} \right) - \gbar G_{z}\left( t_{2} - t_{1} \right) = 0 \Leftrightarrow t = t_{3} + t_{2} - t_{1}
+\]
+
+In questo istante temporale, l'area del secondo gradiente è uguale a quella sottesa dal primo; ovvero l'istante \(t\) appena determinato coincide con la definizione del tempo di echo, per cui:
+
+\[
+T_{E} = t_{3} + t_{2} - t_{1}
+\]
+
+Nella finestra di acquisizione nell'intervallo \(\left[ t_{3};t_{4} \right]\) la variabile \(k\) assume valori sia positivi che negativi, quindi, è possibile tracciare una traiettoria nel \(k\)-spazio che permetta la ricostruzione dell'immagine.
+
+La fase degli isocromati, invece, ha un andamento opposto a quello della variabile \(k\), con pendenza legata alla posizione \(z\):
+
+\[
+\phi\!\left(t\right) = - 2\pi k\!\left(t\right)z
+\]
+
+In particolare, la pendenza della fase \(\phi\) aumenta con la posizione \(z\). Nel momento in cui si applica il primo gradiente la fase cresce con andamento lineare. Dopodiché resta costante all'esaurirsi del primo gradiente. Non appena è applicato il secondo gradiente, la fase decresce con pendenza lineare e, per come sono costruiti i gradienti, si annulla al tempo di echo \(T_{E}\), indipendentemente dalla posizione \(z\) degli isocromati (\autoref{fig:8_GradientEcho2GradPhi}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEcho2GradPhi.tex}
+ \end{adjustbox}
+ \caption{Andamento della fase $\phi(t)$ nella sequenza gradient-echo con due gradienti di polarità opposta.}
+ \label{fig:8_GradientEcho2GradPhi}
+\end{figure}
+
+In questo caso si ha un fenomeno del tutto simile allo spin-echo, in cui al tempo di echo si recupera la fase mediante il rifasamento dei vari isocromati. Nella sequenza spin-echo, infatti, si è dimostrato che la fase, appena dopo l'impulso RF a \(\pi/2\), decresce con pendenza costante. In seguito all'impulso a \(\pi\), la fase è ribaltata, mantenendo invariata la pendenza. La fase si annulla al tempo d'echo, in quanto si verifica il fenomeno della rifocalizzazione lungo un asse del sistema rotante.
+
+Il meccanismo è formalmente analogo allo spin-echo per quanto riguarda la rifocalizzazione della fase; tuttavia, a differenza della sequenza spin-echo, la sequenza gradient-echo non rifocalizza le disomogeneità statiche di campo magnetico. Per tale motivo, l’inviluppo del segnale decade secondo la costante \(T_2^{*}\).
+
+L'echo è generato dai gradienti, i quali possono essere inseriti secondo un ordine arbitrario, nel senso che il risultato non cambia se si applica prima l'impulso positivo e poi quello negativo, a patto che le aree degli impulsi mantengano i rapporti di almeno \(1:2\).
+
+Gli isocromati presentano una velocità di precessione dipendente dalla posizione nel sistema rotante. Per l'applicazione del gradiente di defasamento, gli spin si sfasano, mentre con l'applicazione del gradiente di rifocalizzazione si rifasano al tempo di echo \(T_{E}\).
+
+Per rendere la notazione grafica più chiara, il \(k\)-spazio non è descritto mediante l'andamento temporale della variabile \(k\), ma si considera un solo asse e la componente del \(k\)-spazio legato a ad esso mediante il gradiente. Dal punto \(z = 0\), l'andamento lineare con pendenza negativa della fase è rappresentato mediante una freccia che si muove verso sinistra. In gergo tecnico si dice che la fase è rappresentata mediante un vettore che si sposta verso sinistra, se il gradiente è negativo, verso destra se il gradiente è positivo. Di conseguenza, la fase crescente è descritta da un vettore con direzione opposta al primo, applicato nel punto in cui è arrivata la punta, ovvero \(- k_{\min}\). Il vettore da sinistra a destra raggiunge il valore massimo \(k_{\max}\) (\autoref{fig:8_TraiettoriaK}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_TraiettoriaK.tex}
+ \end{adjustbox}
+ \caption{Traiettoria nel \(k\)-spazio.}
+ \label{fig:8_TraiettoriaK}
+\end{figure}
+
+Nel dominio del tempo, il segnale registrato è dato dalla defocalizzazione e rifocalizzazione degli isocromati, quest'ultimo punto il cui raggiunge il massimo valore al tempo di echo. L'inviluppo del segnale registrato decade come \(T_{2}^{*}\) (\autoref{fig:8_GradientEchoSignal}).
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientEchoSignal.tex}
+ \end{adjustbox}
+ \caption{Segnale prodotto durante una sequenza gradient-echo con due impulsi di polarità opposta.}
+ \label{fig:8_GradientEchoSignal}
+\end{figure}
+
+Le fasi della magnetizzazione durante la sequenza gradient-echo con due gradienti di polarità opposta sono rappresentate in \autoref{fig:8_GradientEchoPhase}. In particolare, si osserva l'applicazione del primo gradiente che induce una defocalizzazione degli isocromati, seguita dall'applicazione del secondo gradiente che provoca una rifocalizzazione al tempo di echo \(T_{E}\), momento in cui la fase si annulla per tutti gli isocromati, indipendentemente dalla loro posizione \(z\).
+
+\begin{figure}[H]
+    \centering
+    
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+        \input{Image/8_Grad/8_GradientEchoPhase1}
+        \end{adjustbox}
+        \caption{Applicazione dell'impulso RF e inizio della de-fasatura}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+        \input{Image/8_Grad/8_GradientEchoPhase2}
+        \end{adjustbox}
+        \caption{De-fasatura indotta dal gradiente di campo magnetico}
+    \end{subfigure}
+    
+    \vspace{0.5cm}
+    
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+        \input{Image/8_Grad/8_GradientEchoPhase3}
+        \end{adjustbox}
+        \caption{Inversione del gradiente e inizio della rifasatura}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{adjustbox}{scale=0.773, max width=\textwidth, keepaspectratio}
+        \input{Image/8_Grad/8_GradientEchoPhase4}
+        \end{adjustbox}
+        \caption{Formazione dell'eco di gradiente al tempo di echo (TE)}
+    \end{subfigure}
+    
+    \caption{Evoluzione temporale della magnetizzazione in una sequenza Gradient Echo: dall'eccitazione iniziale alla formazione dell'eco tramite rifasatura indotta dal gradiente}
+    \label{fig:8_GradientEchoPhase}
+\end{figure}
+
+\subsection{Gradient-echo e spin-echo}\label{gradient-echo-e-spin-echo}
+
+La sequenza gradient-echo (GRE), basata esclusivamente sull’uso di gradienti di campo magnetico per la defasatura e rifasatura degli isocromati, consente la formazione di un echo senza l’impiego di impulsi RF di rifocalizzazione. Tuttavia, tale meccanismo permette di compensare esclusivamente gli sfasamenti indotti dai gradienti applicati e non quelli dovuti alle disomogeneità statiche del campo magnetico principale \(B_0\).
+
+Nella pratica, infatti, il campo magnetico principale non è perfettamente omogeneo e presenta variazioni spaziali \(\Delta B_0\!\left(\vec{r}\right)\), che danno luogo a differenze di frequenza di precessione tra gli isocromati anche in assenza di gradienti. Tali disomogeneità contribuiscono al decadimento del segnale secondo la costante di tempo \(T_2^*\).
+
+Nella sequenza gradient-echo, le disomogeneità statiche di \(B_0\) non vengono rifocalizzate; pertanto, l’inviluppo dell’echo decresce con costante \(T_2^*\). Al contrario, la sequenza spin-echo utilizza un impulso RF di \(\pi\) che consente la rifocalizzazione delle disomogeneità statiche di campo, eliminando il contributo \(\Delta B_0\) e rendendo il decadimento governato dalla sola costante \(T_2\).
+
+Una sequenza spin-echo standard è costituita da un impulso RF di \(\pi/2\), seguito, dopo un intervallo temporale, da un impulso RF di \(\pi\), applicato lungo uno degli assi del sistema di riferimento rotante. I gradienti di campo magnetico sono utilizzati per la codifica spaziale del segnale, ma non sono responsabili della rifocalizzazione delle disomogeneità statiche.
+
+Una sequenza spin-echo standard è costituita da un impulso RF di \(\pi/2\), seguito, dopo un intervallo temporale, da un impulso RF di \(\pi\), applicato lungo uno degli assi del sistema di riferimento rotante. Tra i due impulsi si applica un gradiente lungo \(z\) di una certa polarità. A seguito dell'impulso a \(\pi\), si applica il secondo gradiente lungo \(z\) con stessa polarità del primo e area almeno doppia. Il segnale viene registrato durante l'applicazione del secondo gradiente (\autoref{fig:8_GradientSpinEcho}). I gradienti di campo magnetico sono utilizzati per la codifica spaziale del segnale, ma non sono responsabili della rifocalizzazione delle disomogeneità statiche.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientSpinEcho.tex}
+ \end{adjustbox}
+ \caption{equenza gradient-echo con spin-echo.}
+ \label{fig:8_GradientSpinEcho}
+\end{figure}
+
+Considerando una specifica coordinata spaziale \(z\), la fase accumulata dagli isocromati è data dalla sovrapposizione degli effetti dovuti al gradiente applicato \(G_z\!\left(t\right)\) e alle disomogeneità del campo magnetico principale \(\Delta B\).
+
+A causa dell'applicazione del gradiente \(G_{z}\!\left(t\right)\), la fase varia secondo una legge lineare con pendenza negativa. Dal tempo \(t_{2}\) in cui il gradiente si annulla, la fase resta costante, finché non è applicato l'impulso a \(\pi\) che la ribalta.
+
+L'applicazione del secondo produce un rifasamento e defasamento, che annulla la fase, \(\phi\!\left(t\right)\), al tempo di echo, \(T_{E}\). Durante l'applicazione del secondo gradiente la pendenza con cui decresce la fase è negativa ed è uguale al tratto precedente.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_GradientSpinEchoPhase.tex}
+ \end{adjustbox}
+ \caption{Andamento della fase per l'applicazione degli impulsi a RF e ai gradienti nella sequenza gradient-echo con spin-echo.}
+ \label{fig:8_GradientSpinEchoPhase}
+\end{figure}
+
+La fase degli isocromati, in contemporanea, è soggetta alla disomogeneità del campo principale; di conseguenza, lo sfasamento degli isocromati non inizia col gradiente \(G_{z}\) ma dall'applicazione del primo impulso a \(\pi/2\) lungo uno degli assi del sistema rotante, al tempo \(t_{0} = \SI{0}{\second}\). Dopo il primo impulso a radiofrequenza, la fase evolve linearmente con pendenza negativa fino all'applicazione dell'impulso a radiofrequenza che ribalta la magnetizzazione di \(\pi\). Questo impulso ribalta la fase in modo speculare rispetto all'istante precedente la sua applicazione. In seguito, la fase procede con la stessa pendenza fino ad annullarsi al tempo di echo, diventando successivamente negativa. La pendenza uguale della fase è legata al fatto che gli impulsi a radiofrequenza non modificano le disomogeneità di campo principale \(\Delta B\).
+
+Sia la fase legata alla disomogeneità di campo principale \(B_{0}\), sia legata al gradiente lungo \(z\) si rifasano al tempo di echo, \(T_{E}\). Ovviamente, per il gradiente lungo \(z\), l'area del secondo impulso dal tempo \(t_{3}\) al tempo di echo \(T_{E}\) deve essere la stessa del primo gradiente applicato, così da garantire, appunto, l'annullamento della fase degli isocromati.
+
+La nuova sequenza nel \(k\)-spazio è rappresentata tenendo conto che la fase subisce un salto a causa dell'impulso a \(\pi\):
+
+\[
+\phi\!\left(z,t\right) = -\gamma z \int_0^t G_z\!\left(\tau\right)\,d\tau - \gamma \int_0^t \Delta B_0\!\left(z\right)\,d\tau
+\]
+
+Se la fase è ribaltata anche la variabile \(k\) è ribaltata. Dal punto di vista grafico, la situazione si rappresenta come:
+
+\begin{enumerate}[noitemsep]
+\item
+  Un vettore che porta \(k\) verso destra, fino ad arrivare a \(k_{\max}\);
+\item
+  A seguito del ribaltamento, il \(k\) si sposta da \(k_{\max}\) a \(- k_{\max}\) senza compiere un'effettiva traiettoria nel \(k\)-spazio. La situazione è descritta graficamente mediante una curva che conuce la variabile \(k\) dal valore che assumeva prima del ribaltamento al suo valore speculare, in modo istantaneo;
+\item
+  Una volta raggiunto il valore \(- k_{\max}\), il secondo gradiente di rifocalizzazione, dopo l'impulso a radiofrequenza, porta la frequenza spaziale \(k\) a crescere con andamento lineare, rappresentato come un vettore da \(- k_{\max}\) a \(k_{\max}\).
+\end{enumerate}
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_TraiettoriaKGradientSpinEcho.tex}
+ \end{adjustbox}
+ \caption{Andamento nel \(k\)-spazio con sequenza gradient-echo con spin-echo.}
+ \label{fig:8_TraiettoriaKGradientSpinEcho}
+\end{figure}
+
+La finestra di acquisizione è attivata durante l'applicazione del secondo gradiente, quindi, il segnale \(s\!\left(t\right)\) è registrato dalle antenne e campionato nel tempo, per poter essere elaborato da una circuiteria digitale.
+
+Il campionamento nel dominio del tempo può essere legato al campionamento nel dominio della \(k\). Se, infatti \(\Delta t\) è l'intervallo di tempo campionamento nel dominio del tempo, allora, in ipotesi di gradiente costante, il campionamento lungo \(k\) è dato da:
+
+\[
+\Delta k = \gbar G_{z}\Delta t
+\]
+
+Da cui si passa da \(s\!\left( t_{n} \right)\) a \(s\!\left( k_{n} \right)\).
+
+L'applicazione della sequenza spin-echo mista alla gradient-echo permette di campionare il \(k\)-spazio per tutti i valori di \(k\) contenuti nell'intervallo \(\left[ - k_{\max};k_{\max} \right]\), nella direzione delle \(k\) crescenti, ovvero da \(k\) negative a positive.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_DeltaK.tex}
+ \end{adjustbox}
+ \caption{Campionamento nel \(k\)-spazio.}
+ \label{fig:8_DeltaK}
+\end{figure}
+
+Campionando il segnale \(s\!\left(k\right)\) nel \(k\)-spazio, durante la finestra in cui si forma l'echo è possibile ricostruire la densità protonica del campione mediante trasformata inversa di Fourier:
+
+\[
+\hat{\rho}\!\left(z\right) = \sum_{n}{s\!\left( k_{n} \right)\exp\!\left( j2\pi nk_{n}z \right)}
+\]
+
+Questa sequenza permette la sola ricostruzione di un'immagine della densità protonica efficace, legata alla densità protonica lungo la direzione \(z\).
+
+\subsubsection{Segnale registrato della gradient-echo}\label{segnale-registrato-della-gradient-echo}
+
+Si considera un campione di materiale omogeneo di forma cilindrica, disposto lungo la coordinata \(z\) e dimensione longitudinale \(2z_{0}\)
+
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_HomoCil3D.tex}
+ \end{adjustbox}
+ \caption{Cilindro di materiale omogeneo di lunghezza \(2z_{0}\).}
+ \label{fig:8_HomoCil3D}
+\end{figure}
+
+Si applica una sequenza data da un impulso a \(\pi/2\) lungo \(x'\) e un gradiente lungo \(z\) con una durata di tempo \(T = t_{2} - t_{1}\) (\autoref{fig:8_ImpRFGrad}). Si vuole determinare il segnale ricevuto dalle antenne durante l'applicazione del gradiente.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_ImpRFGrad.tex}
+ \end{adjustbox}
+ \caption{Applicazione di un impulso a RF e un gradiente lungo \(z\).}
+ \label{fig:8_ImpRFGrad}
+\end{figure}
+
+Il segnale nel \(k\)-spazio è ottenuto dalla trasformata di Fourier della densità protonica efficace \(\hat{\rho}\):
+
+\[
+s\!\left(k\right) = \int_{- z_{0}}^{z_{0}}{\hat{\rho}\!\left(z\right)\exp\!\left( - j2\pi kz\right)\,dz}
+\]
+
+La densità protonica efficace è costante, poiché il materiale è uniforme, quindi:
+
+\[
+\hat{\rho} = {\hat{\rho}}_{0}
+\]
+
+\({\hat{\rho}}_{0}\) può essere portata fuori dal simbolo di integrale:
+
+\[
+s\!\left(k\right) = {\hat{\rho}}_{0}\int_{- z_{0}}^{z_{0}}{\exp\!\left( - j2\pi kz\right)\,dz}
+\]
+
+Per risolvere l'integrale si moltiplica e divide per il fattore moltiplicativo \(z\) nell'argomento dell'esponenziale:
+
+\[
+s\!\left(k\right) = {\hat{\rho}}_{0}\int_{- z_{0}}^{z_{0}}{\exp\!\left( - j2\pi kz\right)\,dz} = - \dfrac{1}{j2\pi k}{\hat{\rho}}_{0}\int_{- z_{0}}^{z_{0}}{\left( j2\pi kz\exp\!\left( - j2\pi kz\right) \right)\, dz} =
+\]
+
+La cui soluzione è:
+
+\[
+= - \dfrac{1}{j2\pi k}{\hat{\rho}}_{0}\left. \exp\!\left( - j2\pi kz\right) \right|_{- z_{0}}^{z_{0}} = - \dfrac{1}{j2\pi k}{\hat{\rho}}_{0}\left( \exp\!\left( - j2\pi kz_{0} \right) - \exp\!\left( j2\pi kz_{0} \right) \right)
+\]
+
+Per le formule di Eulero, risulta che:
+
+\[
+\exp\!\left( - j2\pi kz_{0} \right) - \exp\!\left( j2\pi kz_{0} \right) = - 2j\sin\!\left( 2\pi kz_{0} \right)
+\]
+
+Il segnale registrato si scrive come:
+
+\[
+s\!\left(k\right) = {\hat{\rho}}_{0}\left( - \dfrac{1}{j2\pi k} \right)\left(- 2j\sin\!\left( 2\pi kz_{0} \right) \right) = {\hat{\rho}}_{0}\dfrac{\sin\!\left( 2\pi kz_{0} \right)}{\pi k}
+\]
+
+Per scrivere il segnale registrato nel \(k\)-spazio più compatto, si moltiplica e divide per \(2z_{0}\):
+
+\[s\!\left(k\right) = {\hat{\rho}}_{0}\dfrac{\sin\left( 2\pi kz_{0} \right)}{\pi k}\dfrac{2z_{0}}{2z_{0}} = 2z_{0}{\hat{\rho}}_{0}\dfrac{\sin\left( 2\pi kz_{0} \right)}{2\pi kz_{0}}\]
+
+Per la definizione di \(\operatorname{sinc}\), si ha:
+
+\[
+s\!\left(k\right) = 2z_{0}{\hat{\rho}}_{0}\operatorname{sinc}{\!\left( kz_{0} \right)}
+\]
+
+A una distribuzione uniforme lungo \(z\), ovvero rettangolare, corrisponde un segnale ricevuto \(s\!\left(k\right)\) di tipo \(\operatorname{sinc}\) e ampiezza \(2{\hat{\rho}}_{0}z_{0}\).
+
+Nel dominio del tempo, il segnale registrato è ottenuto ricorrendo al legame tra \(k\) e \(t\):
+
+\[
+k = - \gbar G_{z}\left( t - t_{1} \right)
+\]
+
+Dato che la \(\mathrm{sinc}\) è una funzione pari, il segnale registrato nel dominio del tempo può essere scritto come:
+
+\[
+s\!\left(t\right) = 2z_{0}{\hat{\rho}}_{0}{\mathrm{sinc}}\!\left( \gbar G_{z}\left( t - t_{1} \right)z_{0} \right)
+\]
+
+Il segnale appena determinato è un decadimento di tipo FID.
+
+Dal punto di vista della finestra di acquisizione, il segnale registrato \(s\!\left(t\right)\), essendo centrato al tempo \(t_{1}\), è campionata soltanto per metà onda. Si ha, dunque, una perdita di informazioni in quanto solo metà del segnale emanato viene memorizzato; equivalentemente, la variabile \(k\) assume solamente valori positivi.
+
+L'uso del gradiente di defasamento congiunto con quello di refasamento permette di ottenere l'intero segnale \(\mathrm{sinc}\), ottenendo così maggiori informazioni sul materiale considerato. Equivalentemente, la variabile \(k\) assume valori sia positivi che negativi.
+
+La registrazione di una \(\mathrm{sinc}\) troncata non permette la ricostruzione ottimale della densità protonica, poiché manchevole di importanti informazioni; viceversa, registrando il segnale durante il gradiente di rifasamento si ottiene l'intera \(\mathrm{sinc}\), ricostruendo l'informazione in modo ottimale, poiché il contenuto informativo è massimo.
+
+Il segnale registrato nel secondo gradiente è ottenuto dalla trasformata di Fourier della densità protonica:
+
+\[
+s\!\left(k\right) = \int_{- z_{0}}^{z_{0}}{\hat{\rho}\!\left(z\right)\exp\!\left( - j2\pi kz\right)\,dz}
+\]
+
+In ipotesi di mezzo omogeneo, \(\hat{\rho}\!\left(z\right) = {\hat{\rho}}_{0}\), per cui:
+
+\[
+s\!\left(k\right) = \int_{- z_{0}}^{z_{0}}{\hat{\rho}\!\left(z\right)\exp\!\left( - j2\pi kz\right)\,dz} = {\hat{\rho}}_{0}\int_{- z_{0}}^{z_{0}}{\exp\!\left( - j2\pi kz\right)\,dz}
+\]
+
+La cui soluzione, come nel caso precedente, è data da:
+
+\[
+s\!\left(k\right) = 2z_{0}{\hat{\rho}}_{0}{\mathrm{sinc}}\left( kz_{0} \right)
+\]
+
+In questo caso, la variabile \(k\) è data da:
+
+\[
+k\!\left(t\right) = \gbar G_{z}\left( t - t_{3} \right) - \gbar G_{z}\left( t_{2} - t_{1} \right) = \gbar G_{z}\left( t - t_{3} - t_{2} + t_{1} \right)\]
+
+Per cui, il segnale registrato nel dominio del tempo è:
+
+\[
+s\!\left(t\right) = 2z_{0}{\hat{\rho}}_{0}{\mathrm{sinc}}\left( \gbar G_{z}\left( t - t_{3} - t_{2} + t_{1} \right)z_{0} \right)
+\]
+
+In questo caso, la \(\mathrm{sinc}\) è centrata al tempo di echo:
+
+\[
+T_{E} = t_{3} + t_{2} - t_{1}
+\]
+
+È possibile scrivere il segnale registrato come:
+
+\[
+s\!\left(t\right) = 2z_{0}{\hat{\rho}}_{0}{\mathrm{sinc}}\left( \gbar G_{z}\left( t - T_{E} \right)z_{0} \right)
+\]
+
+In questo caso, il contenuto informativo è massimo.
+
+\begin{figure}[H]
+ \centering
+ \begin{adjustbox}{scale=0.6, max width=\textwidth, keepaspectratio}
+ \input{Image/8_Grad/8_HomoGradientEchosSignal.tex}
+ \end{adjustbox}
+ \caption{Segnale registrato per sequenza gradient-echo con mezzo omogeneo.}
+ \label{fig:8_HomoGradientEchosSignal}
+\end{figure}
+
+Si osservi che la finestra di registrazione del segnale deve essere tale da poter trascurare gli effetti legati ai tempi di rilassamento \(T_{1}\) e \(T_{2}\). La finestra di acquisizione, per tale ragione, deve essere dell'ordine dei \(\si{\milli\second}\).   

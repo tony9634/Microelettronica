@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, line width=1.2pt]
+
+% Origin
+\coordinate (O) at (0,0);
+
+% Axes
+\draw[black,->] (O) -- (0,4) node[above] {$z$};
+\draw[black,->] (O) -- (4,0) node[right] {$y'$};
+\draw[black,->] (O) -- (-1.8,-2.8) node[below left] {$x'$};
+
+% Magnetization before pulse
+\draw[red,->,very thick] (O) -- (0,3.5) node[right] {$M_z\!\left(0^-\right)$};
+
+% Magnetization after pulse
+\draw[blue!80!black,->,very thick] (O) -- (0,-3.2) node[right] {$M_z\!\left(0^+\right)$};
+
+% 3D-like rotation arc
+\draw[->] (1.9,-0.8) arc[start angle=230,end angle=-50,x radius=0.45,y radius=0.9];
+
+\node at (1.9,1.1) {$\pi$};
+
+\end{tikzpicture}

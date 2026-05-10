@@ -1,0 +1,52 @@
+\begin{tikzpicture}[>=stealth, line width=1.2pt]
+
+    % --- STILI PERSONALIZZATI ---
+    \tikzset{
+        block/.style={draw, rectangle, minimum width=1.5cm, minimum height=1cm, fill=white, font=\large\bfseries},
+        mixer/.style={draw, circle, minimum size=0.8cm, fill=white, inner sep=0pt},
+        % Stile per le bobine con frecce orientate sul perimetro
+        coil_oriented/.style={
+            draw, ellipse, minimum width=4.5cm, minimum height=0.7cm, 
+            line width=1.5pt, color=blue!40!black,
+            postaction={decorate, decoration={markings, 
+                mark=at position 0.15 with {\arrow{<}},
+                mark=at position 0.65 with {\arrow{>}}}}
+        }
+    }
+
+    % --- Volume Centrale (V') ---
+    \filldraw[fill=gray!70, draw=black] (-0.8,-0.8) rectangle (0.8,0.8);
+    \filldraw[fill=gray!90, draw=black] (0.8,-0.8) -- (1.3,-0.3) -- (1.3,1.3) -- (0.8,0.8) -- cycle;
+    \filldraw[fill=gray!50, draw=black] (-0.8,0.8) -- (-0.3,1.3) -- (1.3,1.3) -- (0.8,0.8) -- cycle;
+    \node at (0.2, 1.8) {\Large $V'$};
+
+    % Vettore Magnetizzazione M
+    \draw[->, red, line width=2.5pt] (0.2,0.2) -- (1.8,3.2) node[right, black, font=\Large] {$\vec{M}$};
+
+    % --- CANALE SUPERIORE (Orizzontale) ---
+    % Bobina orientata orizzontalmente
+    \node[coil_oriented] (coilH) at (0.7, 4) {\Large $S$};
+    
+    % Connessione al mixer
+    \draw[->] (coilH.east) -- (4.5, 4);
+    \node[mixer] (mixH) at (5, 4) {};
+    \draw (mixH.north west) -- (mixH.south east) (mixH.north east) -- (mixH.south west); 
+    
+    \node[block] (lpfH) at (7.5, 4) {LPF};
+    \draw[->] (mixH.east) -- (lpfH.west);
+    \draw[->] (lpfH.east) -- (9.5, 4);
+
+    % --- CANALE INFERIORE (Verticale) ---
+    % Bobina orientata verticalmente (ruotata di 90°)
+    \node[coil_oriented, rotate=90] (coilV) at (-2.8, 1) {\Large $S$};
+
+    % Connessione al mixer con angolo retto
+    \draw (coilV.west) |- (1, -3.5);
+    \node[mixer] (mixV) at (1.4, -3.5) {};
+    \draw (mixV.north west) -- (mixV.south east) (mixV.north east) -- (mixV.south west);
+    
+    \node[block] (lpfV) at (4, -3.5) {LPF};
+    \draw[->] (mixV.east) -- (lpfV.west);
+    \draw[->] (lpfV.east) -- (6, -3.5);
+
+\end{tikzpicture}

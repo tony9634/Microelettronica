@@ -1,0 +1,58 @@
+\begin{tikzpicture}[
+    scale=1.15,
+    axis/.style={->, line width=1.6pt},
+    fieldB0/.style={->, line width=3pt, red},
+    fieldB1/.style={->, line width=3pt, blue!85!black},
+    vecM/.style={->, line width=2.4pt, blue!65!black},
+    precession/.style={dashed, line width=2.4pt, blue!80!black},
+    traj/.style={->, line width=3pt, green!60!black}
+]
+
+% =========================
+% Origin
+% =========================
+\coordinate (O) at (0,0);
+
+% =========================
+% Axes
+% =========================
+\draw[axis] (O) -- (-1.2,-2.1) node[black, below left] {$x'$};
+\draw[axis] (O) -- (5.2,0) node[black, right] {$y'$};
+\draw[axis] (O) -- (0,5.0) node[black, above] {$z'$};
+
+% =========================
+% Static magnetic field B0
+% =========================
+\draw[fieldB0] (O) -- (0,4.2);
+\node[left] at (0,2.3) {$B_0$};
+
+% =========================
+% RF field B1
+% =========================
+\draw[fieldB1] (O) -- (4.4,0);
+\node[below] at (3.0,-0.2) {$B_1$};
+
+% =========================
+% Magnetization vector M
+% =========================
+\coordinate (Mend) at (2,3.1);
+\draw[vecM] (O) -- (Mend);
+\node[above] at (1.5,1.6) {$M$};
+
+% =========================
+% Precession ellipse (horizontal)
+% =========================
+\draw[precession]
+    (0,3.2) ellipse [x radius=2.0, y radius=0.55];
+
+% =========================
+% Green rotation trajectory
+% =========================
+\draw[traj]
+    (Mend)
+    arc[
+        start angle=42,
+        end angle=0,
+        radius=4.5,
+    ];
+\end{tikzpicture}

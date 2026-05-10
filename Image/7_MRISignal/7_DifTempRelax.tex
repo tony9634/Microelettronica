@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=stealth, line width=1.2pt]
+
+    % --- Assi ---
+    % Asse verticale (Mz)
+    \draw[->, blue!70!black] (0,0) -- (0,5.5) node[left, black, font=\Large] {$M_z$};
+    % Asse orizzontale (t)
+    \draw[->, blue!70!black] (0,0) -- (15.5,0) node[below, black, font=\Large] {$t$};
+
+    % Etichetta valore iniziale M0
+    \node[left, font=\Large] at (0,4.8) {$M_0$};
+
+    % --- Curva T2 (Rosso - Decadimento lento) ---
+    % Funzione: 4.8 * exp(-x/5)
+    \draw[red, line width=1.5pt] plot[domain=0:15, samples=100] (\x, {4.8*exp(-\x/4.5)});
+    
+    % Etichetta T2
+    \node[right, font=\large] at (1.2, 3.8) {$\exp\!\left(-\dfrac{t}{T_2}\right)$};
+
+    % --- Curva T2* (Blu scuro - Decadimento veloce) ---
+    % Funzione: 4.8 * exp(-x/1.5)
+    \draw[blue!30!black, line width=1.5pt] plot[domain=0:15, samples=100] (\x, {4.8*exp(-\x/1.2)});
+    
+    % Etichetta T2*
+    \node[right, font=\large] at (1.35, 1.52) {$\exp\!\left(-\dfrac{t}{T_2^*}\right)$};
+
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=stealth, line width=1pt]
+
+    % --- Definizioni Stili dei Segnali ---
+    \def\envy{2.8}          % Ampiezza dell'inviluppo
+    \def\taud{1}          % Costante di tempo del decadimento
+    \def\freqd{5}          % Frequenza di oscillazione
+    \def\pulseStart{3}      % Inizio dell'impulso RF
+    \def\pulseWidth{2}      % Larghezza dell'impulso RF
+
+    % --- Canale RF (In alto) ---
+    % Etichetta
+    \node[left, font=\huge] at (-0.5, 4) {RF};
+    
+    % Tracciato RF: linea di base, impulso, linea di base
+    \draw (0,4) -- (\pulseStart,4) -- (\pulseStart,5.5) -- (\pulseStart+\pulseWidth,5.5) -- (\pulseStart+\pulseWidth,4) -- (10.5,4);
+
+    % --- Canale Segnale s(t) (In basso) ---
+    % Etichetta
+    \node[left, font=\huge] at (-0.5, 0) {$s\!\left(t\right)$};
+    
+    % Linea di base iniziale
+    \draw (0,0) -- (\pulseStart+\pulseWidth,0);
+
+    % Segnale s(t) - Sinusoide smorzata
+    \draw plot[domain=\pulseStart+\pulseWidth:10, samples=300] (\x, {\envy*exp(-(\x-(\pulseStart+\pulseWidth))/\taud)*cos(\freqd*pi*(\x-(\pulseStart+\pulseWidth)) r)});
+    
+    % Linea verticale di connessione all'inizio del segnale
+    \draw (\pulseStart+\pulseWidth,0) -- (\pulseStart+\pulseWidth,\envy);
+
+    % --- Inviluppo Esponenziale (Linea tratteggiata) ---
+    % Funzione: A * exp(-t/tau)
+    \draw[dashed, line width=0.8pt] plot[domain=\pulseStart+\pulseWidth:10, samples=100] (\x, {\envy*exp(-(\x-(\pulseStart+\pulseWidth))/\taud)});
+
+\end{tikzpicture}

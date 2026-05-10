@@ -1,0 +1,63 @@
+\begin{tikzpicture}[scale=0.6, >=stealth]
+    % Grid dimensions
+    \def\nx{11} % 12 dots from 0 to 11
+    \def\ny{10} % 10 rows from 0 to 9
+    \def\dx{0.6}
+    \def\dy{0.6}
+
+    % Draw the dots
+    \foreach \y in {0, ..., 9} {
+        \foreach \x in {0, ..., 11} {
+            \fill (\x*\dx, \y*\dy) circle (2pt);
+        }
+    }
+
+    % Trajectory lines
+    \draw[->] (0, 0) -- (\nx*\dx, 0);
+    \draw[->] (\nx*\dx, 0) -- (\nx*\dx, \dy);
+
+    \draw[->] (\nx*\dx, \dy) -- (0, \dy);
+    \draw[->] (0, \dy) -- (0, 2*\dy);
+
+    \draw[->] (0, 2*\dy) -- (\nx*\dx, 2*\dy);
+    \draw[->] (\nx*\dx, 2*\dy) -- (\nx*\dx, 3*\dy);
+
+    \draw[->] (\nx*\dx, 3*\dy) -- (0, 3*\dy);
+    \draw[->] (0, 3*\dy) -- (0, 4*\dy);
+
+    \draw[->] (0, 4*\dy) -- (\nx*\dx, 4*\dy);
+    \draw[->] (\nx*\dx, 4*\dy) -- (\nx*\dx, 5*\dy);
+
+    \draw[->] (\nx*\dx, 5*\dy) -- (0, 5*\dy);
+    \draw[->] (0, 5*\dy) -- (0, 6*\dy);
+
+    \draw[->] (0, 6*\dy) -- (\nx*\dx, 6*\dy);
+    \draw[->] (\nx*\dx, 6*\dy) -- (\nx*\dx, 7*\dy);
+
+    \draw[->] (\nx*\dx, 7*\dy) -- (0, 7*\dy);
+    \draw[->] (0, 7*\dy) -- (0, 8*\dy);
+
+    \draw[->] (0, 8*\dy) -- (\nx*\dx, 8*\dy);
+    \draw[->] (\nx*\dx, 8*\dy) -- (\nx*\dx, 9*\dy);
+
+    \draw[<-] (0, 9*\dy) -- (\nx*\dx, 9*\dy);
+
+    % Labels
+
+    % Delta k_x
+    \draw[<->] (2*\dx, -0.5) -- (3*\dx, -0.5) node[midway, below] {$\Delta k_x$};
+
+    % Delta k_y
+    \draw[<->] (\nx*\dx + 0.4, 4.5*\dy) -- (\nx*\dx + 0.4, 5.5*\dy) node[midway, right] {$\Delta k_y$};
+
+    % k_y and phase encoding axis
+    \node[anchor=east] at (-1.2, 7*\dy) {$k_y$};
+    \draw[->, dotted] (-1.2, 4*\dy) -- (-1.2, 7*\dy);
+    \node[anchor=east] at (-1.2, 5.2*\dy) {phase encoding axis};
+
+    % Read axis
+    \node[anchor=north] at (5*\dx, -1.5) {read axis};
+    \node[anchor=west] at (7*\dx, -1.5) {$k_x$};
+    \draw[->] (4*\dx, -1.5) -- (7*\dx, -1.5);
+
+\end{tikzpicture}

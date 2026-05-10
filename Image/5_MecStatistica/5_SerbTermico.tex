@@ -1,0 +1,48 @@
+\begin{tikzpicture}[line cap=round,line join=round]
+  %--- PARAMETRI (puoi modificarli facilmente)
+  \def\W{8}       % larghezza rettangolo grande (ambiente S2)
+  \def\H{5}        % altezza rettangolo grande
+  \def\bw{2.0pt}   % spessore bordo blu del rettangolo grande
+  \def\s{1.2}      % lato del quadrato S1
+  \def\gap{0.05}   % piccolo distacco tra S1 e rettangolo (0 = attaccato)
+  \colorlet{borderblue}{blue!70!cyan}
+  \colorlet{arrowblue}{blue!70}
+
+  %--- RETTANGOLO GRANDE S2
+  % Angolo in basso a sinistra (ancora)
+  \coordinate (BL) at (0,0);
+  \coordinate (TR) at (\W,\H);
+  \draw[borderblue, line width=\bw]
+    (BL) rectangle (TR);
+
+  %--- QUADRATO S1 a sinistra, allineato circa a metà altezza
+  % Centro verticale del rettangolo grande
+  \coordinate (midL) at (0,\H/2);
+  % Posizione del quadrato S1 (leggermente fuori e centrato verticalmente)
+  \draw[black, line width=1pt, fill=white]
+    ($ (midL) + (-\s-\gap, -\s/2) $) rectangle
+    ($ (midL) + (-\gap, +\s/2) $);
+
+  % Etichetta S1 (centrata nel quadrato)
+  \node at ($ (midL) + (-\s/2-\gap, 0) $) {$\mathbb{S}_1$};
+
+  %--- FRECCE vicino a S1
+  % Punto di partenza a destra del quadrato, leggermente dentro il rettangolo grande
+  \coordinate (start) at ($ (midL) + (0, +0.28) $);   % freccia superiore
+  \coordinate (startB) at ($ (midL) + (0, -0.28) $);  % freccia inferiore
+
+  % Freccia superiore: verso destra
+  \draw[arrowblue, line width=1.4pt, -{Latex[length=3mm,width=1.6mm]}]
+    (start) -- ($ (start) + (2.4, 0) $);
+
+  % Freccia inferiore: verso sinistra
+  \draw[arrowblue, line width=1.4pt, -{Latex[length=3mm,width=1.6mm]}]
+    ($ (startB) + (2.0, 0) $) -- (startB);
+
+  % Etichetta Q (vicino alle frecce, sotto quella superiore)
+  \node[font=\large] at ($ (startB) + (1, -0.35) $) {$\mathbf{Q}$};
+
+  %--- Etichetta S2 (centrata nel rettangolo grande)
+  \node[font=\Large] at ($ (BL)!0.5!(TR) $) {$\mathbb{S}_2$};
+
+\end{tikzpicture}

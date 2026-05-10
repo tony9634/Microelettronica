@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+
+% --- MACRO PER IL CILINDRO ---
+\newcommand{\drawCylinder}[1]{
+    \begin{scope}[shift={#1}]
+        \draw[thick] (0,-1) -- (0,1); % asse centrale
+        \draw[fill=white] (-0.3,-0.7) arc (180:360:0.3 and 0.1) -- (0.3,0.7) arc (0:180:0.3 and 0.1) -- cycle;
+        \draw (0,0.7) ellipse (0.3 and 0.1);
+        \draw[dashed] (-0.3,-0.7) arc (180:0:0.3 and 0.1);
+    \end{scope}
+}
+
+% --- MACRO PER GLI ASSI VETTORIALI ---
+\newcommand{\drawVectorAxes}[1]{
+    \begin{scope}[shift={#1}, scale=0.8]
+        \draw[->] (0,0) -- (1,0);
+        \draw[->] (0,0) -- (0,1);
+        \draw[->] (0,0) -- (-0.5,-0.4);
+    \end{scope}
+}
+
+
+
+    \draw[->] (-0.3,0) -- (-0.3,2.2) node[above] {$z$};
+    \draw[->] (-0.8,0) -- (-0.8,2.2) node[above] {$B_0$};
+    \draw[->] (0.5,1) -- (-1.5,1) node[below]{$B_z$};
+    \node[right] at (-0.3,0.8) {$0$};
+    
+    \drawCylinder{(1,1)}
+    \drawVectorAxes{(3.5,1)}
+    \draw[->, ultra thick] (3.5,1) -- (4.3,1) node[below] {$M_0$};
+    \draw[->] (3.5,1.7) arc (90:10:0.7); % freccia rotazione
+    \draw[->, thick] (3.5,1) -- (2.8, 0.4) node[left] {$B_{\mathrm{eff}}$};
+    
+    % Sequenza
+    \draw (0,-1.5) node[left]{$RF$} -- (0.5,-1.5) -- (0.5,-1.1) -- (1,-1.1) -- (1,-1.5) -- (4,-1.5) node[right]{t};
+    \draw (0,-2.2) node[left]{$G_z$} -- (4,-2.2);
+    % Segnale FID
+    \draw (0,-2.9) node[left]{signal} -- (1,-2.9);
+    \draw[domain=1:4, samples=150] plot (\x, {-2.9 + 0.4*exp(-(\x-1))*cos(2000*(\x-1))});
+\end{tikzpicture}

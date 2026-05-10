@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=1.1]
+
+%--- Assi
+\draw[->] (-4,0) -- (6,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,3) node[above] {$V\left(x\right)$};
+
+%--- Parametri
+\def\U{2.2}
+\def\E{1.2}
+\def\L{3}
+
+% ampiezze e fattori regolati per continuità
+\def\Aleft{0.8}     % ampiezza sinistra
+\def\kleft{2}       % frequenza sinistra
+\def\aexp{1.1}      % coeff. decadimento
+
+% Valore esponenziale a z=L
+% f_exp(L) = Aleft*exp(-aexp*L) + E
+\pgfmathsetmacro{\fL}{\Aleft*exp(-\aexp*\L)+\E}
+
+%--- Potenziale
+\draw[thick]
+  (0,0) -- (0,\U) -- (\L,\U) -- (\L,0);
+
+%--- Livello di energia
+\draw[dashed] (-4,\E) -- (6,\E) node[right] {$E$};
+
+%--- Funzione d'onda ψ(z)
+
+% sinusoide a sinistra, costruita per terminare ad Aleft + E
+\draw[thick,domain=-4:0,samples=200,smooth]
+  plot(\x,{\Aleft*sin(\kleft*deg(\x))+ \E + \Aleft});
+
+% esponenziale nella barriera che combacia a z=0 e z=L
+\draw[thick,domain=0:\L,samples=200,smooth]
+  plot(\x,{\Aleft*exp(-\aexp*\x) + \E });
+
+% sinusoide a destra che parte esattamente da f(L)
+\draw[thick,domain=\L:6,samples=200,smooth]
+  plot(\x,{0.3*sin(2*deg(\x-\L)) + \fL});
+
+% Etichette
+\node at (-3,2.5) {$\Psi$};
+\node at (-0.3,\U+0.25) {$V_0$};
+\node at (\L,-0.2) {$a$};
+\node at (0,-0.2) {$0$};
+
+\end{tikzpicture}

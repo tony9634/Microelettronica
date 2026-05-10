@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1cm, y=1cm, line width=1pt, >=stealth]
+
+  % --- CONFIGURAZIONE E COORDINATE ---
+  \def\xStart{0}
+  \def\xEnd{9}
+  \def\xRFs{1.5} \def\xRFe{3} \def\xTzero{2.25}
+  \def\xTone{5}   \def\xTtwo{6.5}
+  
+  \def\yRF{6}
+  \def\yGz{4}
+  \def\yk{2}
+  \def\yPhi{0}
+
+  % --- TRACCIA RF ---
+  \node[anchor=east] at (-0.3, \yRF) {$RF$};
+  \draw (\xStart, \yRF) -- (\xRFs, \yRF) -- (\xRFs, \yRF+1) -- (\xRFe, \yRF+1) -- (\xRFe, \yRF) -- (\xEnd, \yRF);
+  \node[above] at (\xTzero, \yRF+1) {\Large $\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+  % --- TRACCIA Gz ---
+  \node[anchor=east] at (-0.3, \yGz) {$G_z\!\left(t\right)$};
+  \draw (\xStart, \yGz) -- (\xTone, \yGz) -- (\xTone, \yGz-0.8) -- (\xTtwo, \yGz-0.8) -- (\xTtwo, \yGz) -- (\xEnd, \yGz);
+  \node[above] at (\xTone, \yGz) {$t_1$};
+  \node[above] at (\xTtwo, \yGz) {$t_2$};
+  \node[left] at (\xTone, \yGz-0-0.8) {$-G_z$};
+
+  % --- TRACCIA k ---
+  \node[anchor=east] at (-0.3, \yk) {$k$};
+  \draw (\xStart, \yk) -- (\xTone, \yk) -- (\xTtwo, \yk-0.8) -- (\xEnd, \yk-0.8);
+
+  % --- TRACCIA FASI (phi) ---
+  \node[anchor=east] at (-0.3, \yPhi) {$\phi$};
+  \draw (\xStart, \yPhi) -- (\xTone, \yPhi);
+  
+  % Ventaglio delle fasi (per posizioni z multiple)
+  \foreach \slope/\offset in {1/0.8, 0.4/0.4, -0.4/-0.4, -0.8/-0.8} {
+    \draw (\xTone, \yPhi) -- (\xTtwo, \yPhi+\offset) -- (\xEnd, \yPhi+\offset);
+  }
+  
+  % Freccia z (a destra delle fasi)
+  \draw[->, red, very thick] (\xEnd+0.5, \yPhi-0.8) -- (\xEnd+0.5, \yPhi+0.8) node[midway, right] {$z$};
+
+  % --- LINEE DI ALLINEAMENTO VERTICALE ---
+  \draw[dashed, thin] (\xTzero, \yRF+1) -- (\xTzero, \yGz) node[below] {$t_0$};
+  \draw[dashed, thin] (\xTone, \yGz) -- (\xTone, \yPhi);
+  \draw[dashed, thin] (\xTtwo, \yGz) -- (\xTtwo, \yPhi-0.8);
+
+\end{tikzpicture}

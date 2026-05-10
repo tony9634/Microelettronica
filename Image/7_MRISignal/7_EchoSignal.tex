@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=stealth, line width=1pt]
+
+    % --- Assi ---
+    \draw[->] (-1,0) -- (11,0) node[right] {$t$};
+    
+    % --- Parametri del segnale ---
+    % t=5 è il centro dell'eco (Time of Echo, TE)
+    \def\TE{5}
+    \def\Ttwo{1.2}    % Costante di tempo T2
+    \def\freq{30}     % Frequenza delle oscillazioni
+
+    % --- Inviluppo dell'Eco (Linee tratteggiate) ---
+    % Parte superiore
+    \draw[dashed, gray] plot[domain=0:10, samples=200] 
+        (\x, {2.3*exp(-abs(\x-\TE)/\Ttwo)});
+    % Parte inferiore (speculare)
+    \draw[dashed, gray] plot[domain=0:10, samples=200] 
+        (\x, {-2.3*exp(-abs(\x-\TE)/\Ttwo)});
+
+    % --- Segnale di Echo (Sinusoide modulata) ---
+    % Funzione: A * exp(-|t-TE|/T2) * cos(omega * (t-TE))
+    \draw[blue!70!black, thin] plot[domain=0:10, samples=600] 
+        (\x, {2.5*exp(-abs(\x-\TE)/\Ttwo) * cos(\freq * (\x-\TE) r)});
+
+    % --- Linee guida per il decadimento a lungo termine (Opzionali) ---
+    \draw[dotted, gray] (0, 3.5) -- (10, 1.2);
+    \draw[dotted, gray] (0, -3.5) -- (10, -1.2);
+
+    % Etichetta
+    \node[above, font=\Large\bfseries] at (\TE, 2.8) {Spin Echo};
+
+\end{tikzpicture}

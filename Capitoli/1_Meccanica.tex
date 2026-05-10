@@ -1,0 +1,1651 @@
+\chapter{Meccanica classica}\label{blx:Meccanica-Classica\therefsection}
+
+\section{Cenni di meccanica classica}\label{cenni-di-meccanica-classica}
+
+La \textbf{meccanica} è la branca della fisica che studia il moto dei corpi materiali \cite{landau1994meccanica}. In base alle caratteristiche fisiche della materia considerata, sono state sviluppate diverse teorie meccaniche, suddivise principalmente in:
+\begin{itemize}[noitemsep]
+    \item \textbf{Meccanica classica}: descrive sistemi di dimensioni macroscopiche che si muovono a velocità molto inferiori rispetto a quella della luce;
+    \item \textbf{Meccanica statistica}: applicabile a sistemi costituiti da un numero elevato di particelle, delle quali si analizzano le proprietà medie;
+    \item \textbf{Meccanica relativistica}: tratta sistemi non quantistici che si muovono a velocità prossime a quella della luce;
+    \item \textbf{Meccanica quantistica}: si occupa di sistemi su scala atomica e subatomica, dove gli effetti quantistici risultano predominanti.
+\end{itemize}
+
+\section{Meccanica newtoniana}\label{meccanica-newtoniana}
+La \textbf{meccanica classica} si fonda sulla descrizione dei fenomeni fisici secondo l'approccio introdotto da Newton nel XVII secolo. Essa interpreta il moto della natura in termini di forze $\vec{F}$ e accelerazioni $\vec{a}$. Il punto di vista \textbf{newtoniano} si basa sull'equazione fondamentale del moto, valida nell'ipotesi in cui la massa sia costante nel tempo:
+
+\begin{equation}\label{eq:1_newton}
+\vec{F} = m \vec{a}
+\end{equation}
+
+dove \(m\) è la massa della particella (assunta costante) e \(\vec{a}\) è la sua accelerazione. L'accelerazione è definita come la derivata della velocità rispetto al tempo:
+
+\begin{equation}\label{eq:1_accelerazione}
+    \vec{a} = \dfrac{d\vec{v}}{dt}
+\end{equation}
+
+Si definisce la \textbf{quantità di moto} (o \textbf{momento lineare}) \(\vec{p}\) come il prodotto tra la massa e la velocità della particella:
+
+\begin{equation}\label{eq:1_qdm}
+\vec{p} = m\vec{v}
+\end{equation}
+
+Il vettore \(\vec{p}\) ha la stessa direzione e verso del vettore velocità \(\vec{v}\). L'equazione fondamentale della meccanica può essere riscritta in termini di quantità di moto:
+
+\begin{equation}\label{eq:1_qdm-variabile}
+\vec{F} = m\vec{a} = m\dfrac{d\vec{v}}{dt} = \dfrac{d}{dt}(m\vec{v}) = \dfrac{d\vec{p}}{dt}
+\end{equation}
+
+Questa relazione rappresenta la forma più generale della seconda legge di Newton. Essa è valida anche nel caso in cui la massa $m$ non sia costante nel tempo (ad esempio, per un razzo che espelle propellente), mentre la forma $\vec{F} = m\vec{a}$ è valida solo quando la massa è costante.
+
+L'equazione può essere estesa a un sistema di \(n\) particelle, con masse \(\{ m_{1},m_{2},\ldots,m_{n}\}\) e forze \(\{{\vec{f}}_{1},{\vec{f}}_{2},\ldots,{\vec{f}}_{n}\}\) (\autoref{fig:1_sistPart}), ottenendo:
+
+\begin{equation}\label{eq:1_qdm-sistema}
+{\vec{F}}_{\mathrm{tot}} = \sum_{k = 1}^{n}{\vec{f}}_{k} = \sum_{k = 1}^{n}\dfrac{d{\vec{p}}_{k}}{dt} = \dfrac{d\vec{P}}{dt}
+\end{equation}
+
+Questa espressione rappresenta il \textbf{teorema della quantità di moto} (o \textbf{teorema della dinamica}) per i sistemi di particelle. Poiché la somma di tutte le forze interne ($\vec{F}_{\mathrm{int}}$) è nulla per il terzo principio della dinamica (principio di azione e reazione), la forza totale ($\vec{F}_{\mathrm{tot}}$) coincide con la risultante delle sole forze esterne ($\vec{F}_{\mathrm{est}}$). Il teorema si scrive quindi:
+
+\begin{equation}\label{eq:1_qdm-sistema-esterno}
+{\vec{F}}_{\mathrm{est}} = \dfrac{d\vec{P}}{dt} \quad \text{con } \vec{P} = \sum_{k=1}^n \vec{p}_k
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.6131, max width=\textwidth, keepaspectratio}
+        \input{Image/1_Meccanica/1_sistPart}
+    \end{adjustbox}
+    \caption{Insieme di particelle in un sistema di riferimento tridimensionale}
+    \label{fig:1_sistPart}
+\end{figure}
+
+Per una particella soggetta a una forza \(\vec{F}\), si definisce \textbf{momento torcente} (o \textbf{momento della forza}) \(\vec{N}\) (\autoref{fig:1_momTorc}), talvolta indicato anche con \(\vec{\tau}\):
+
+\begin{equation}\label{eq:1_momTorc}
+\vec{N} = \vec{r} \times \vec{F}
+\end{equation}
+
+dove \(\vec{r}\) è il vettore posizione della particella rispetto a un polo (origine del sistema di riferimento).
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=1, max width=\textwidth, keepaspectratio}
+        \input{Image/1_Meccanica/1_momTorc}
+    \end{adjustbox}
+    \caption{Definizione del momento torcente rispetto a un punto fisso}
+    \label{fig:1_momTorc}
+\end{figure}
+
+Analogamente, si definisce \textbf{momento angolare} (o \textbf{quantità di moto angolare}) \(\vec{L}\) di una particella rispetto a un polo fisso (\autoref{fig:1_momAng}):
+
+\begin{equation}\label{eq:1_momAng}
+\vec{L} = \vec{r} \times \vec{p}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.720, max width=\textwidth, keepaspectratio}
+        \input{Image/1_Meccanica/1_momAng}
+    \end{adjustbox}
+    \caption{Momento angolare di una particella rispetto a un'origine fissa}
+    \label{fig:1_momAng}
+\end{figure}
+
+Sostituendo la definizione di quantità di moto:
+
+\[
+\vec{L} = \vec{r} \times \left(m\vec{v}\right) = m(\vec{r} \times \vec{v})
+\]
+
+Applicando la derivata rispetto al tempo:
+
+\[
+\dfrac{d\vec{L}}{dt} = \dfrac{d}{dt}(\vec{r} \times \vec{p}) = \dfrac{d\vec{r}}{dt} \times \vec{p} + \vec{r} \times \dfrac{d\vec{p}}{dt}
+\]
+
+Nel caso in cui il polo sia fisso:
+
+\[
+\dfrac{d\vec{r}}{dt} \times \vec{p} = \vec{v} \times \vec{p} = \vec{0}
+\]
+
+perché \(\vec{v}\) e \(\vec{p}\) sono paralleli. Resta quindi:
+
+\begin{equation}\label{eq:1_momAng-derivata}
+    \dfrac{d\vec{L}}{dt} = \vec{r} \times \dfrac{d\vec{p}}{dt} = \vec{r} \times \vec{F} = \vec{N}
+\end{equation}
+
+Questa equazione prende il nome di \textbf{teorema del momento angolare}.
+
+Per un sistema di $N$ particelle, il teorema del momento angolare totale $\vec{L}$ è dato da:
+
+\[
+{\vec{N}}_{\mathrm{tot}} = \sum_{k = 1}^{n}{{\vec{r}}_{k} \times {\vec{f}}_{k}} = \sum_{k = 1}^{n}{{\vec{r}}_{k} \times \dfrac{d{\vec{p}}_{k}}{dt}} = \dfrac{d\vec{L}}{dt}
+\]
+
+dove ${\vec{N}}_{\mathrm{tot}}$ è il momento torcente totale (esterno + interno) agente sul sistema. In presenza di sole forze interne centrali (ovvero, se il momento torcente interno si annulla), si ha $d\vec{L}/{dt} = {\vec{N}}_{\mathrm{est}}$, cioè la derivata temporale del momento angolare totale è pari alla somma dei momenti torcenti esterni:
+
+\begin{equation}\label{eq:1_momAng-sistema}
+{\vec{N}}_{\mathrm{est}} = \dfrac{d\vec{L}}{dt}
+\end{equation}
+
+Conoscendo le forze esterne agenti, è possibile determinare il moto della particella. 
+
+Integrando la seconda legge di Newton rispetto al tempo si ottiene l'\textbf{impulso} $\vec{I}$, che per definizione è uguale alla variazione di quantità di moto ($\Delta \vec{p}$):
+
+\[
+\vec{I} = \int_{t_{0}}^{t}{\vec{F}\, dt} = \vec{p}\!\left( t \right) - \vec{p}\!\left( t_0 \right) = m\left(\vec{v}\!\left( t \right) - \vec{v}\!\left( t_0 \right)\right) \Leftrightarrow \left(\vec{v}\!\left( t \right) - \vec{v}\!\left( t_0 \right)\right) = \dfrac{1}{m}\int_{t_{0}}^{t}{\vec{F}\, dt}
+\]
+
+Assumendo \(\vec{v}\!\left( t_0 \right) = \vec{0}\), si ha:
+
+\[
+\vec{v}\!\left( t \right) =\dfrac{1}{m} \int_{t_{0}}^{t}{\vec{F}\, dt}
+\]
+
+Integrando una seconda volta, si ottiene lo spostamento:
+
+\[
+\int_{t_{0}}^{t}{\left(\dfrac{1}{m} \int_{t_{0}}^{t'}{\vec{F}\, dt''} \right)dt'} = \left(\vec{r}\!\left( t \right) - \vec{r}\!\left( t_0 \right)\right)
+\]
+
+dove \(\vec{r}\!\left( t \right)\) è il vettore spostamento.  
+
+Nel caso generale, con velocità iniziale non nulla e tempo iniziale \(t=t_0\), l'equazione è:
+
+\begin{equation}\label{eq:1_spostamento}
+\vec{r}\!\left( t \right) = \vec{r}\!\left( t_0 \right) + \vec{v}\!\left( t_0 \right) \left(t-t_0\right) +\dfrac{1}{m} \int_{t_0}^t {\left( \int_{t_0}^{t'}{\vec{F}\!\left( \tau \right) d\tau} \right)\, dt'}
+\end{equation}
+
+Il modello newtoniano descrive accuratamente molti fenomeni osservati nella sua epoca, come il moto dei pianeti, il comportamento dei corpi sotto l'azione di forze, e le interazioni meccaniche quotidiane.
+
+\section{Meccanica lagrangiana}\label{meccanica-lagrangiana}
+
+La \textbf{meccanica lagrangiana} è una formulazione della meccanica analitica introdotta nel XVIII secolo da Joseph-Louis Lagrange. Essa costituisce una riformulazione potente della meccanica newtoniana, spesso utilizzata come base concettuale per teorie più avanzate \cite{arnold1992matematici, landau1994meccanica}. Questa descrizione parte da un punto di vista globale e si propone di determinare il moto di un sistema basandosi sulla minimizzazione (o meglio, sulla stazionarietà) di una funzione scalare chiamata \textbf{azione}, che dipende dall'intero percorso del sistema.
+
+Il formalismo lagrangiano è fondamentale, in quanto il suo analogo variazionale è utilizzato come punto di partenza per la \textbf{teoria classica dei campi} e, tramite l'integrale sui cammini di Feynman, per la \textbf{meccanica quantistica}.
+
+Si considera un sistema composto da \(N\) particelle. La descrizione del loro moto secondo la meccanica newtoniana richiede l'uso di uno spazio tridimensionale cartesiano: a ciascuna particella \(m_{i}\) è associata una terna di coordinate \((x_{i},y_{i},z_{i})\), che variano nel tempo. Questo approccio porta alla necessità di risolvere \(3N\) equazioni differenziali per determinare il moto di tutte le particelle. Tuttavia, spesso le particelle sono soggette a vincoli che limitano il loro moto a determinate traiettorie o superfici. In questi casi, è possibile descrivere il sistema utilizzando \textbf{coordinate generalizzate} \(q_{i}\), con \(i = 1,2,\ldots,s\), dove \(s\) rappresenta il numero dei \textbf{gradi di libertà} del sistema. 
+
+In generale, il moto del sistema è descritto mediante \(s\) equazioni differenziali del secondo ordine (le equazioni di Eulero-Lagrange).
+
+Tra tutte le curve che collegano un punto (o configurazione) $\mathbf{q}\!\left(t_0\right)$ al tempo $t_{0}$ con un altro punto $\mathbf{q}\!\left(t_1\right)$ al tempo $t_{1}$, la traiettoria fisica $\mathbf{q}\!\left(t\right)$ è quella che rende stazionaria l'azione, ovvero l'integrale della funzione lagrangiana nel tempo (\autoref{fig:1_Traiettoria}).
+
+In fisica teorica e meccanica analitica, la convenzione più utilizzata, per indicare il vettore delle coordinate generalizzate $\mathbf{q} = \left(q_1, q_2, \ldots, q_s\right)$ nello spazio delle configurazioni, è  il grassetto ($\mathbf{q}$) invece della freccia ($\vec{q}$). Questo perché la freccia ($\vec{q}$) è tradizionalmente riservata ai vettori nello spazio euclideo tridimensionale ($\mathbb{R}^3$), mentre $\mathbf{q}$ è un vettore in uno spazio $s$-dimensionale, dove $s$ non è necessariamente $3$.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.6870, max width=\textwidth, keepaspectratio}
+    \input{Image/1_Meccanica/1_Traiettoria.tex}
+\end{adjustbox}
+\caption{Esempio di moto su traiettoria ad azione stazionaria tra due punti nel tempo}
+\label{fig:1_Traiettoria}
+\end{figure}
+
+\subsection{Principio di azione stazionaria di Hamilton}\label{principio-di-azione-stazionaria}
+Il moto del \textbf{sistema} (o della particella), ovvero la traiettoria \(\mathbf{q}\!\left( t \right)\) e la velocità con cui essa viene percorsa \({\mathbf{\dot{q}}}\!\left( t \right)\), deve rendere stazionario l'integrale \cite{arnold1992matematici}:
+
+\begin{equation}\label{eq:1_azione}
+    S = \int_{t_{0}}^{t_{1}}{L\left( \mathbf{q},{\dot{\mathbf{q}}},t \right)\, dt}
+\end{equation}
+
+L'integrale \(S\) è detto \textbf{azione}, \(t\) è la variabile temporale, mentre \(L\) è la funzione \textbf{lagrangiana}, o semplicemente \textbf{lagrangiana}, del sistema di particelle. Dal punto di vista dimensionale, la lagrangiana è omogenea all'energia, e quindi ha le stesse dimensioni del joule:
+
+\[
+\left[ L\right] = \left[ J \right]
+\]
+
+dove \(\left[ L\right]\) indica le dimensioni fisiche della lagrangiana e \(\left[ J\right]\) quelle dell'energia, ovvero:
+
+\begin{equation}\label{eq:1_azioneUnita}
+\left[ J\right] =\left[M L^{2} T^{- 2}\right]
+\end{equation}
+
+\subsection{Equazione di Eulero-Lagrange}\label{equazione-di-eulero-lagrange}
+
+Per descrivere il moto di una particella o di un sistema di particelle, la lagrangiana deve soddisfare l'equazione di Eulero-Lagrange, espressa per la coordinata generalizzata $i$-esima \cite{landau1994meccanica}:
+
+\begin{equation}\label{eq:1_eulero-lagrange}
+\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial\dot{q}_i}\right) - \dfrac{\partial L}{\partial q_i} = 0, \quad \text{con } i=1,2,\dots,s
+\end{equation}
+
+Poiché l'azione \(S\) deve essere stazionaria, la sua variazione \(\delta S\) deve essere nulla ($\delta S = 0$). Si considera una traiettoria perturbata $\mathbf{q} + \delta\mathbf{q}$ (\autoref{fig:1_TraiettoriaPertu}) e la velocità perturbata $\mathbf{\dot{q}} + \delta\mathbf{\dot{q}}$:
+
+\[
+S + \delta S = \int_{t_{0}}^{t_{1}}{L\!\left( \mathbf{q} + \delta\mathbf{q},\mathbf{\dot{q}} + \delta\mathbf{\dot{q}}, t \right)\, dt}
+\]
+
+dove \(\mathbf{q}\) è la traiettoria fisica che rende stazionaria l'azione \(S\). Il \textbf{principio di Hamilton} (o \textbf{principio di azione stazionaria}) stabilisce che la traiettoria rende l'azione stazionaria (ovvero $\delta S=0$). Non è garantito che sia un minimo poiché può coincidere con un massimo o un punto di sella.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.880, max width=\textwidth, keepaspectratio}
+        \input{Image/1_Meccanica/1_TraiettoriaPertu}
+    \end{adjustbox}
+    \caption{Perturbazione della traiettoria}
+    \label{fig:1_TraiettoriaPertu}
+\end{figure}
+
+Siccome le variazioni di spostamento e velocità sono molto minori delle rispettive quantità (ovvero $\delta\mathbf{q}$ è una piccola variazione della traiettoria fisica):
+
+\[
+\delta q_{i} \ll q_{i} \quad \text{e} \quad \delta \dot{q}_{i} \ll \dot{q}_{i}
+\]
+
+è possibile sviluppare la lagrangiana $L$ in serie di Taylor, arrestando lo sviluppo al primo ordine, nell'intorno del punto \(\left( \mathbf{q},\mathbf{\dot{q}} \right)\). La variazione della lagrangiana $\delta L$ è:
+
+\[
+L\!\left( \mathbf{q} + \delta\mathbf{q},\mathbf{\dot{q}} + \delta\mathbf{\dot{q}}, t \right) \simeq L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) + \sum_{i=1}^s \left( \dfrac{\partial L}{\partial q_i}\delta q_i + \dfrac{\partial L}{\partial\dot{q}_i}\delta \dot{q}_i \right)
+\]
+
+Per comodità, si può esprimere la variazione $\delta L$ usando la notazione vettoriale (prodotto scalare generalizzato):
+
+\[
+L\!\left( \mathbf{q} + \delta\mathbf{q},\mathbf{\dot{q}} + \delta\mathbf{\dot{q}}, t \right) \simeq L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) + \dfrac{\partial L}{\partial\mathbf{q}} \cdot \delta\mathbf{q} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot \delta\mathbf{\dot{q}}
+\]
+
+Sostituendo nell'espressione della variazione dell'azione, si ottiene:
+
+\[
+S + \delta S = \int_{t_{0}}^{t_{1}}{\left( L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) + \dfrac{\partial L}{\partial\mathbf{q}}\delta\mathbf{q} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\delta\mathbf{\dot{q}} \right)\, dt}
+\]
+
+Per la linearità dell'integrale si scrive:
+
+\[
+S + \delta S = \int_{t_{0}}^{t_{1}}{L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right)\, dt} + \int_{t_{0}}^{t_{1}}{\left( \dfrac{\partial L}{\partial\mathbf{q}}\delta\mathbf{q} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\delta\mathbf{\dot{q}} \right)\, dt}
+\]
+
+Poiché:
+
+\[
+S = \int_{t_{0}}^{t_{1}}{L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right)\, dt}
+\]
+
+semplificando \(S\), si ottiene l'espressione per la variazione dell'azione \(\delta S\):
+
+\[
+\delta S = \int_{t_{0}}^{t_{1}}{\left( \dfrac{\partial L}{\partial\mathbf{q}}\delta\mathbf{q} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \delta\mathbf{\dot{q}} \right)\,dt}
+\]
+
+La traiettoria perturbata $\mathbf{q} + \delta\mathbf{q}$ ha in comune con la traiettoria fisica $\mathbf{q}$ i punti iniziali e finali:
+
+\[
+\begin{cases}
+\mathbf{q}\!\left( t_{0} \right) + \delta\mathbf{q}\!\left( t_{0} \right) = \mathbf{q}\!\left( t_{0} \right) \\
+\mathbf{q}\!\left( t_{1} \right) + \delta\mathbf{q}\!\left( t_{1} \right) = \mathbf{q}\!\left( t_{1} \right)
+\end{cases}
+\]
+
+Ne discende che la variazione deve essere nulla agli estremi temporali:
+
+\[
+\delta\mathbf{q}\!\left( t_{0} \right) = \mathbf{0},\quad\delta\mathbf{q}\!\left( t_{1} \right) = \mathbf{0}
+\]
+
+Poiché la variazione e la derivata temporale sono operazioni interscambiabili, risulta:
+
+\[
+\delta\mathbf{\dot{q}} = \dfrac{d}{dt}\left( \delta\mathbf{q} \right)
+\]
+
+Dunque, la variazione di azione può essere espressa come:
+
+\[
+\delta S = \int_{t_{0}}^{t_{1}}{\dfrac{\partial L}{\partial\mathbf{q}}\delta\mathbf{q}\,dt} + \int_{t_{0}}^{t_{1}}{\dfrac{\partial L}{\partial\mathbf{\dot{q}}}\dfrac{d}{dt}\left( \delta\mathbf{q} \right)\,dt}
+\]
+
+Si integra per parti il secondo termine, nella forma:
+
+\[
+\int \mathbf{u} d\mathbf{v} = \left[\mathbf{uv}\right] - \int \mathbf{v} d\mathbf{u}
+\]
+
+Posto:
+
+\[
+\begin{cases}
+\mathbf{u} = \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \\[0.7em]
+d\mathbf{v} = \dfrac{d}{dt}(\delta\mathbf{q}) dt
+\end{cases}
+\]
+
+si ottiene:
+
+\[
+\int_{t_{0}}^{t_{1}}{\dfrac{\partial L}{\partial\mathbf{\dot{q}}}\dfrac{d}{dt}\left( \delta\mathbf{q} \right)\,dt} = \left[ \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\delta\mathbf{q} \right]_{t_{0}}^{t_{1}} - \int_{t_{0}}^{t_{1}}{\left( \dfrac{d}{dt}\dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\delta\mathbf{q}\,dt}
+\]
+
+
+Grazie alle condizioni al contorno nulle ($\delta\mathbf{q}\left( t_{0} \right) = \delta\mathbf{q}\left( t_{1} \right) = \mathbf{0}$), il termine integrato è nullo:
+
+\[
+\left[\dfrac{\partial L}{\partial\mathbf{\dot{q}}}\delta\mathbf{q} \right]_{t_{0}}^{t_{1}} = 0
+\]
+
+Sostituendo nel $\delta S$ si ottiene:
+
+\[
+\delta S = \int_{t_{0}}^{t_{1}}{\dfrac{\partial L}{\partial\mathbf{q}}\delta\mathbf{q}\,dt} - \int_{t_{0}}^{t_{1}}{\left( \dfrac{d}{dt}\dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\delta\mathbf{q}\,dt}
+\]
+
+Raccogliendo $\delta\mathbf{q}$ (che è una moltiplicazione scalare dei due vettori):
+
+\[
+\delta S = \int_{t_{0}}^{t_{1}}{\left( \dfrac{\partial L}{\partial\mathbf{q}} - \dfrac{d}{dt}\dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\delta\mathbf{q}\,dt}
+\]
+
+Dato che l'azione deve essere stazionaria, la sua variazione deve essere nulla \(\delta S = 0\). Per cui si ha:
+
+\[
+\int_{t_{0}}^{t_{1}}{\left( \dfrac{\partial L}{\partial\mathbf{q}} - \dfrac{d}{dt}\dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\delta\mathbf{q}\,dt} = 0
+\]
+
+Poiché $\delta\mathbf{q}$ è una variazione arbitraria e non nulla all'interno dell'intervallo ($\left[t_0; t_1\right]$), il lemma fondamentale del calcolo delle variazioni stabilisce che il coefficiente di $\delta\mathbf{q}$ deve essere il vettore nullo:
+
+\begin{equation}\label{eq:1_eulero-lagrange-vettoriale}
+    \dfrac{d}{dt}\dfrac{\partial L}{\partial\mathbf{\dot{q}}} - \dfrac{\partial L}{\partial\mathbf{q}} = \mathbf{0}
+\end{equation}
+
+Questa è l'equazione di \textbf{Eulero-Lagrange in forma vettoriale}, che equivale a $s$ equazioni scalari differenziali del secondo ordine.
+
+\subsubsection{Particella in coordinate cartesiane}\label{particella-in-coordinate-cartesiane}
+
+Per una \textbf{particella libera} (cioè in assenza di forze  agenti su di essa, dove l'energia potenziale è nulla) in moto in uno spazio cartesiano, la lagrangiana \(L\) è data da:
+
+\begin{equation}\label{eq:1_lagr-cartesiane}
+L = \dfrac{1}{2}mv^{2}
+\end{equation}
+
+dove
+
+\begin{equation}\label{eq:1_velocita-cartesiane}
+v^{2} = {\dot{x}}^{2} + {\dot{y}}^{2} + {\dot{z}}^{2}
+\end{equation}
+
+In altre parole, in questo caso la lagrangiana coincide con l'energia cinetica della particella. Inoltre, la descrizione lagrangiana si riduce alla modellazione newtoniana, dato che il sistema di riferimento corrisponde con quello cartesiano. 
+
+Nella pratica non è sempre conveniente descrivere il moto in coordinate cartesiane. In presenza di vincoli o geometrie particolari, infatti, è utile ricorrere alle coordinate generalizzate \(\mathbf{q}\) e \(\mathbf{\dot{q}}\). È quindi necessario esprimere l'energia del sistema in funzione di queste coordinate.
+
+\subsection{Energia cinetica in coordinate generalizzate}\label{energia-cinetica-in-generalizzate}
+
+Per un sistema di \(N\) particelle nelle coordinate generalizzate \(\mathbf{q}\) e \(\mathbf{\dot{q}}\), l'energia cinetica $T$ è una funzione delle coordinate generalizzate e del tempo:
+
+\begin{equation}\label{eq:1_T-generalizzate}
+T = T\!\left( \mathbf{q},{\dot{\mathbf{q}}}, t \right)
+\end{equation}
+
+In un sistema scleronomo (vincoli indipendenti dal tempo), l'energia cinetica è una forma quadratica omogenea nelle velocità generalizzate, e dunque è una funzione di \( \mathbf{q} \) e \( \mathbf{\dot{q}} \).
+
+Si considerano le funzioni vettoriali $\mathbf{r}_{i}$ che legano le coordinate cartesiane di ciascuna particella $\mathbf{r}_{i} = \left(x_{i},y_{i},z_{i}\right)$ con le coordinate generalizzate $ \mathbf{q} = \left(q_{1},q_{2},\ldots,q_{s}\right)$.
+
+\[
+\mathbf{r}_{i} = \mathbf{r}_{i}\!\left( q_{1}, q_{2}, \ldots,q_{s}, t \right),\quad i = 1,2,\ldots,N
+\]
+
+Si deriva $\mathbf{r}_{i}$ rispetto al tempo per ottenere la velocità $\mathbf{\dot{r}}_{i}$:
+
+\[
+\mathbf{\dot{r}}_{i} = \dfrac{d\mathbf{r}_{i}}{dt} = \sum_{k = 1}^{s}{\dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}\dfrac{dq_{k}}{dt}} + \dfrac{\partial \mathbf{r}_{i}}{\partial t} = \sum_{k = 1}^{s}{\dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}{\dot{q}}_{k}} + \dfrac{\partial \mathbf{r}_{i}}{\partial t}
+\]
+
+Per semplicità, si considera il caso scleronomo, dove le variazioni temporali dei vincoli sono nulle:
+
+\[
+{\mathbf{\dot{r}}}_{i} = \sum_{k = 1}^{s}{\dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}{\dot{q}}_{k}}
+\]
+
+Si eleva al quadrato ${\mathbf{\dot{r}}}_{i}$, mediante prodotto scalare, ottenendo:
+
+\[
+\dot{r}_{i}^{2} = {\mathbf{\dot{r}}}_{i} \cdot {\mathbf{\dot{r}}}_{i} = \left( \sum_{k = 1}^{s}{\dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}{\dot{q}}_{k}} \right) \cdot \left( \sum_{j = 1}^{s}{\dfrac{\partial \mathbf{r}_{i}}{\partial q_{j}}{\dot{q}}_{j}} \right)
+\]
+È possibile esprimere il secondo membro come doppia sommatoria sugli indici \(k\) e \(j\):
+
+\[
+\dot{r}_{i}^{2} = \sum_{k = 1}^{s}{\sum_{j = 1}^{s}{\left(\dfrac{\partial \mathbf{r}_{i}}{\partial q_{j}}\cdot \dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}\right){\dot{q}}_{j}}{\dot{q}}_{k}}
+\]
+
+L'energia cinetica totale del sistema è:
+
+\[
+T = \dfrac{1}{2}\sum_{i = 1}^{N}{m_{i}{\dot{r}}}_{i}^{2}
+\]
+
+Sostituendo in quest'ultima espressione ${\dot{r}}_{i}^{2}$:
+
+\[
+T = \dfrac{1}{2}\sum_{k = 1}^{s}{\sum_{j = 1}^{s}\left(\sum_{i = 1}^{N}{m_{i}\dfrac{\partial \mathbf{r}_{i}}{\partial q_{j}}\cdot \dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}}\right){\dot{q}}_{k}{\dot{q}}_{j}}
+\]
+
+Si definiscono i coefficienti metrici della massa generalizzata:
+
+\begin{equation}\label{eq:1_coeff-metrici}
+a_{kj}\!\left(\mathbf{q}\right) = \sum_{i = 1}^{N}{m_{i}\dfrac{\partial \mathbf{r}_{i}}{\partial q_{j}}\cdot \dfrac{\partial \mathbf{r}_{i}}{\partial q_{k}}}
+\end{equation}
+
+Allora l'energia cinetica può essere scritta come forma quadratica nelle velocità generalizzate:
+
+\begin{equation}\label{eq:1_T-generalizzate-2}
+T = \dfrac{1}{2}\sum_{k = 1}^{s}{\sum_{j = 1}^{s}a_{kj}\!\left(\mathbf{q}\right){\dot{q}}_{k}{\dot{q}}_{j}}
+\end{equation}
+
+Dato che \(a_{kj}\) è un parametro dipendente dalla posizione generalizzata $\mathbf{q}$, l'energia cinetica totale dipende dalla velocità e dalla posizione generalizzate.
+
+\subsection{Energia potenziale in coordinate generalizzate}\label{energia-potenziale-in-coordinate-generalizzate}
+È conveniente esprimere anche l'energia potenziale in funzione delle coordinate generalizzate. Si considera un sistema di \(N\) particelle. L'energia di interazione tra le particelle è indicata con \(U(\mathbf{q})\) e viene denotata come energia potenziale. In meccanica classica, per forze conservative, questa quantità dipende solamente dalla posizione generalizzata. In particolare, se le coordinate generalizzate $\mathbf{q}$ descrivono completamente la configurazione del sistema, allora l'energia potenziale può essere scritta come:
+
+\begin{equation}\label{eq:1_U-generalizzate}
+U = U\!\left(q_{1},q_{2},\ldots,q_{s}\right)
+\end{equation}
+
+dove \(s\) è il numero di coordinate generalizzate. La meccanica classica assume che le interazioni tra le particelle avvengano istantaneamente (ovvero che il potenziale sia indipendente dalla velocità), non considerando gli effetti di propagazione dei cambiamenti nei campi di forza. Tuttavia, secondo la teoria della relatività di Einstein, le interazioni si propagano attraverso campi con velocità finita, non superiore alla velocità della luce \(c\). Questo implica che la descrizione classica è un'approssimazione valida solo quando le velocità coinvolte sono molto inferiori a \(c\) e gli effetti di ritardo possono essere trascurati.
+
+\subsection{Espressione della lagrangiana}\label{espressione-della-lagrangiana}
+La lagrangiana è la funzione scalare definita come la differenza tra l'energia cinetica \(T\) e l'energia potenziale \(U\), secondo la relazione $L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) = T\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) - U\!\left( \mathbf{q}, t \right)$, dove \(s\) è il numero di gradi di libertà del sistema \cite{arnold1992matematici, landau1994meccanica}.
+
+In un sistema scleronomo (vincoli indipendenti dal tempo) e con potenziale indipendente dal tempo ($U=U\!\left(\mathbf{q}\right)$), la lagrangiana non dipende esplicitamente dal tempo $t$:
+
+\begin{equation}\label{eq:lagrangiana_scleronomo}
+L\!\left( \mathbf{q},\mathbf{\dot{q}} \right) = T\!\left( \mathbf{q},\mathbf{\dot{q}} \right) - U\!\left( \mathbf{q} \right)
+\end{equation}
+
+La lagrangiana \(L\) è, dunque, una funzione delle coordinate generalizzate di posizione e velocità, che a loro volta dipendono dal tempo:
+
+\begin{equation}\label{eq:lagrangiana_generalizzate}
+L : TQ \times \mathbb{R} \rightarrow \mathbb{R}
+\end{equation}
+
+con \(Q\) \textbf{spazio delle configurazioni} e \(TQ\) \textbf{fibrato tangente} dello spazio delle configurazioni, dove:
+
+\begin{itemize}[noitemsep]
+\item Un elemento di \(Q\) è semplicemente una configurazione $\mathbf{q}$;
+\item Un elemento di \(TQ\) è una coppia \(\left( \mathbf{q},\mathbf{\dot{q}} \right)\), che rappresenta la posizione (o configurazione) e la velocità generalizzata del sistema.
+\end{itemize}
+
+Se la lagrangiana non dipende esplicitamente dal tempo (sistema olonomo e scleronomo con potenziale statico) essa agisce sul fibrato tangente a valori in \(\mathbb{R}\):
+
+\begin{equation}\label{eq:lagrangiana_fibrato}
+L : TQ \rightarrow \mathbb{R}
+\end{equation}
+
+Si considera l'azione \(S\), data per definizione da:
+
+\[
+S = \int_{t_{1}}^{t_{2}}{L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right)\,dt}
+\]
+
+L'azione dipende dalle coordinate generalizzate, funzioni del tempo, dunque, è un funzionale poiché associa a ogni funzione $\mathbf{q}\left( t \right)$ un valore numerico. Dunque, l'azione è definita nello spazio vettoriale delle traiettorie generalizzate $\mathbb{V =}\left\{ \mathbf{q}\left( t \right) \right\}$ a valori in \(\mathbb{R}\):
+
+\begin{equation}\label{eq:azione-funzionale}
+S:\mathbb{V} \rightarrow \mathbb{R}
+\end{equation}
+
+\subsection{Legame tra lagrangiana ed equazioni di Newton}\label{legame-tra-lagrangiana-ed-equazioni-di-newton}
+
+Per individuare una correlazione tra la meccanica newtoniana e quella lagrangiana si scrive l'equazione di Eulero-Lagrange in coordinate cartesiane. In generale, l'equazione di Eulero-Lagrange per la $i$-esima coordinata generalizzata è:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial L}{\partial{\dot{q}}_{i}} - \dfrac{\partial L}{\partial q_{i}} = 0
+\]
+
+È noto che la lagrangiana è data da $L\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) = T\!\left( \mathbf{q},\mathbf{\dot{q}}, t \right) - U\!\left( \mathbf{q}, t \right)$, per cui è possibile scrivere l'equazione in termini di energie:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial}{\partial{\dot{q}}_{i}}\left( T\!\left( \mathbf{q},\mathbf{\dot{q}} \right) - U\!\left( \mathbf{q} \right) \right) - \dfrac{\partial}{\partial q_{i}}\left( T\!\left( \mathbf{q},\mathbf{\dot{q}} \right) - U\!\left( \mathbf{q} \right) \right) = 0
+\]
+
+Si considera il caso in cui le coordinate generalizzate coincidano con le coordinate cartesiane di tutte le particelle, ovvero $q_i = x_i$. In questo caso, le coordinate sono indipendenti ($s=3N$). La lagrangiana in coordinate cartesiane $\mathbf{x} = \left(x_1, \ldots, x_{3N}\right)$ è:
+
+\[
+L\!\left( \mathbf{x},\mathbf{\dot{x}} \right) = T\!\left( \mathbf{\dot{x}} \right) - U\!\left( \mathbf{x} \right)
+\]
+
+dove l'energia cinetica $T$ dipende solo dalle velocità e l'energia potenziale $U$ dipende solo dalle posizioni. L'equazione di Eulero-Lagrange in coordinate cartesiane $x_i$ diventa:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial}{\partial{\dot{x}}_{i}}\left( T\!\left( \mathbf{\dot{x}} \right) - U\!\left( \mathbf{x} \right) \right) - \dfrac{\partial}{\partial x_{i}}\left( T\!\left( \mathbf{\dot{x}} \right) - U\!\left( \mathbf{x} \right) \right) = 0
+\]
+
+Sfruttando le dipendenze dei termini energetici in coordinate cartesiane:
+
+\[
+\dfrac{\partial U}{\partial \dot{x}_i} = 0 \quad \text{e} \quad \dfrac{\partial T}{\partial x_i} = 0
+\]
+
+Si ottiene:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial T}{\partial{\dot{x}}_{i}} - \left( - \dfrac{\partial U}{\partial x_{i}} \right) = 0 \Leftrightarrow \dfrac{d}{dt}\dfrac{\partial T}{\partial{\dot{x}}_{i}} = - \dfrac{\partial U}{\partial x_{i}}
+\]
+
+L'energia cinetica per un sistema di \(N\) particelle, in coordinate cartesiane, è:
+
+\[
+T = \dfrac{1}{2}\sum_{j = 1}^{3N}{m_{j}{\dot{x}}_{j}^{2}}
+\]
+
+Derivando rispetto a \({\dot{x}}_{i}\) si ottiene il momento coniugato cartesiano $p_i$:
+
+\[
+\dfrac{\partial T}{\partial{\dot{x}}_{i}} = \dfrac{\partial}{\partial{\dot{x}}_{i}}\left( \dfrac{1}{2}\sum_{j = 1}^{3N}{m_{j}{\dot{x}}_{j}^{2}} \right) = m_{i}{\dot{x}}_{i} = p_i
+\]
+
+Derivando questa relazione rispetto al tempo si ottiene il primo membro dell'equazione di Eulero-Lagrange in coordinate cartesiane:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial T}{\partial{\dot{x}}_{i}} = \dfrac{d}{dt}\left( m_{i}{\dot{x}}_{i} \right) = m_{i}{\ddot{x}}_{i}
+\]
+
+Dall'equazione di Eulero-Lagrange si ricava l'equazione di Newton per la coordinata $x_i$:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial T}{\partial{\dot{x}}_{i}} = - \dfrac{\partial U}{\partial x_{i}} \Leftrightarrow m_{i}{\ddot{x}}_{i} = - \dfrac{\partial U}{\partial x_{i}}
+\]
+
+Dal secondo principio della dinamica è noto che $m_{i}{\ddot{x}}_{i} = F_{i}$, dove $F_{i}$ è la $i$-esima componente della forza conservativa agente sulla particella. Poiché la forza conservativa è data dal gradiente negativo dell'energia potenziale ($\mathbf{F} = -\mathbf{\nabla}U$):
+
+\begin{equation}\label{eq:1_forza-potenziale}
+F_{i} = - \dfrac{\partial U}{\partial x_{i}}
+\end{equation}
+
+La lagrangiana è equivalente alle leggi di Newton (per sistemi conservativi). Va notato che in coordinate cartesiane, l'energia potenziale non dipende dalla velocità, dunque:
+
+\[
+\dfrac{\partial T}{\partial{\dot{x}}_{i}} = \dfrac{\partial}{\partial{\dot{x}}_{i}}\left(L + U\right) = \dfrac{\partial L}{\partial{\dot{x}}_{i}}
+\]
+
+Si ottiene:
+
+\begin{equation}\label{eq:1_momento-coniugato}
+\dfrac{\partial L}{\partial{\dot{x}}_{i}} = {p}_i
+\end{equation}
+
+Ne discende che la quantità di moto $p_{i}$ e la forza $F_{i}$ sono legate alla lagrangiana $L$ e all'energia potenziale $U$ dalle relazioni generali \cite{arnold1992matematici, landau1994meccanica}:
+
+\begin{equation}\label{eq:1_momento-forza-lagrangiana}
+\begin{cases}
+p_{i} = \dfrac{\partial L}{\partial{\dot{q}}_{i}} & \quad (\text{Momento generalizzato coniugato}) \\
+Q_{i} = - \dfrac{\partial U}{\partial q_{i}} & \quad (\text{Forza generalizzata conservativa})
+\end{cases}
+\end{equation}
+
+Le due relazioni sono note come definizioni fondamentali della meccanica lagrangiana. La prima (\(p_{i}\)) è detta \textbf{momento generalizzato coniugato}, mentre la seconda forza generalizzata. Più in generale, la \textbf{forza generalizzata} $Q_i$ è definita come il coefficiente del lavoro virtuale $\delta W = \sum_i {Q_i \delta q_i}$:
+
+\begin{equation}\label{eq:1_forza-generalizzata}
+Q_i = \sum_j {\mathbf{F}_j \cdot \dfrac{\partial \mathbf{r}_j}{\partial q_i}}
+\end{equation}
+
+Sostituendo la relazione per il momento coniugato generalizzato nell'equazione di Eu\-le\-ro-La\-gran\-ge:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial L}{\partial{\dot{q}}_{i}} - \dfrac{\partial L}{\partial q_{i}} = 0 \Leftrightarrow \dfrac{d}{dt}p_{i} = \dfrac{\partial L}{\partial q_{i}}
+\]
+
+si ricava la relazione centrale della meccanica hamiltoniana che lega la derivata del momento generalizzato coniugato alla lagrangiana:
+
+\begin{equation}\label{eq:1_momento-lagrangiana}
+    \dot{p}_{i} = \dfrac{\partial L}{\partial q_{i}}
+\end{equation}
+
+\subsection{Principio di conservazione}\label{principio-di-conservazione}
+
+Le leggi di conservazione dell'energia, del momento lineare e del momento angolare sono una conseguenza delle simmetrie fondamentali dello spazio e del tempo. In particolare, queste leggi di conservazione sono connesse all'invarianza delle leggi fisiche del sistema rispetto a determinate trasformazioni. Questo legame profondo fu dimostrato da Emmy Noether nel 1915 \cite{arnold1992matematici}. Secondo il suo teorema, a ogni simmetria continua e differenziabile delle leggi fisiche corrisponde una quantità conservata:
+
+\begin{itemize}[noitemsep]
+\item
+ Dall'omogeneità temporale discende la conservazione dell'energia. L'omogeneità temporale implica che le leggi fisiche non cambiano se un fenomeno viene traslato nel tempo;
+\item
+ Dall'omogeneità spaziale deriva la conservazione del momento lineare (o quantità di moto). L'omogeneità spaziale implica che le leggi fisiche non variano se il sistema viene traslato nello spazio;
+\item
+ Dall'isotropia dello spazio discende la conservazione del momento angolare. L'isotropia spaziale implica che le leggi fisiche non cambiano se il sistema viene ruotato nello spazio.
+\end{itemize}
+
+\subsection{Conservazione dell'energia}\label{conservazione-dellenergia}
+
+L'energia totale $E=T+U$ si conserva grazie alla proprietà di omogeneità temporale. La conservazione dell'energia si verifica se la lagrangiana non dipende esplicitamente dal tempo:
+
+\begin{equation}\label{eq:1_omogeneita-temporale}
+\dfrac{\partial L}{\partial t} = 0
+\end{equation}
+
+In questo caso, il sistema è isolato e scleronomo. La lagrangiana dipende dal tempo solo attraverso le coordinate generalizzate \cite{landau1994meccanica}: 
+
+\[
+L = L\!\left( \mathbf{q},\mathbf{\dot{q}} \right),\quad \mathbf{q} = \mathbf{q}\!\left(t\right),\mathbf{\dot{q}} = \mathbf{\dot{q}}\!\left(t\right)
+\] 
+
+Per la derivata delle funzioni composte, la derivata totale di $L$ rispetto al tempo è: 
+
+\[ 
+\dfrac{d L}{d t} = \sum_{i=1}^s \left( \dfrac{\partial L}{\partial q_i}\dfrac{d q_i}{d t} + \dfrac{\partial L}{\partial \dot{q}_i}\dfrac{d \dot{q}_i}{d t} \right) + \dfrac{\partial L}{\partial t} 
+\] 
+
+Poiché si assume che la lagrangiana non dipendente esplicitamente dal tempo la sua derivata rispetto a tale variabile è nulla. Utilizzando la notazione vettoriale, mediante il prodotto scalare generalizzato, è possibile scrivere: 
+
+\[ 
+\dfrac{d L}{d t} = \dfrac{\partial L}{\partial\mathbf{q}}\cdot\mathbf{\dot{q}} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\ddot{q}} 
+\] 
+
+Dalle equazioni di Eulero-Lagrange, si ha che:
+
+\[
+\dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right) - \dfrac{\partial L}{\partial\mathbf{q}} = 0 \Leftrightarrow \dfrac{\partial L}{\partial\mathbf{q}} = \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)
+\]
+
+Sostituendo nella derivata totale della lagrangiana: 
+
+\[ 
+\dfrac{d L}{d t} = \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\cdot\mathbf{\dot{q}} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\ddot{q}} 
+\] 
+
+Si osserva che il secondo membro è esattamente la derivata totale rispetto al tempo del prodotto scalare (regola di Leibniz per il prodotto scalare): 
+
+\[ 
+\dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}} \right) = \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}} \right)\cdot\mathbf{\dot{q}} + \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\dfrac{d\mathbf{\dot{q}}}{dt} 
+\] 
+
+Dunque, si ottiene: 
+
+\[ 
+\dfrac{d L}{d t} = \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}} \right) 
+\] 
+
+Portando tutto a sinistra, si ha: 
+
+\[ 
+\dfrac{d}{dt}\left( L - \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}} \right) = 0 
+\] 
+
+Si definisce l'hamiltoniana o energia del sistema $H$ come la quantità: 
+
+\begin{equation}\label{eq:1_hamiltoniana}
+H = \dfrac{\partial L}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}} - L 
+\end{equation}
+
+Poiché la derivata temporale dell'hamiltoniana è nulla, si conclude che $H$ è una costante del moto (conservata): 
+
+\[
+\dfrac{d H}{d t} = 0 \Leftrightarrow H = \mathrm{cost} 
+\]
+
+Per definizione di lagrangiana, risulta che:
+
+\[
+L = T - U
+\]
+
+L'energia potenziale $U$ non dipende dalle velocità generalizzate $\mathbf{\dot{q}}$. Dunque,  risulta:
+
+\[
+\dfrac{\partial L}{\partial \dot{q}_i} = \dfrac{\partial}{\partial \dot{q}_i}(T - U) = \dfrac{\partial T}{\partial \dot{q}_i}
+\]
+
+Per i sistemi scleronomi (dove i vincoli non dipendono esplicitamente dal tempo), l'energia cinetica $T$ è una forma quadratica omogenea nelle velocità generalizzate $\mathbf{\dot{q}}$:
+
+\[ 
+T = \dfrac{1}{2}\sum_{k, j} {a_{kj}\!\left(\mathbf{q}\right){\dot{q}}_{k}{\dot{q}}_{j}}
+\]
+
+dove i coefficienti $a_{kj}\!\left(\mathbf{q}\right)$ sono simmetrici, ovvero $a_{kj} = a_{jk}$. 
+
+Si deriva $T$ rispetto a una specifica velocità generalizzata $\dot{q}_i$. Nella doppia sommatoria, la derivata parziale è non nulla solo quando $i$ compare come indice $k$ o come indice $j$. 
+ 
+\[ 
+\dfrac{\partial T}{\partial \dot{q}_i} = \dfrac{1}{2} \sum_{k, j} {a_{kj} \dfrac{\partial}{\partial \dot{q}_i} \left(\dot{q}_k \dot{q}_j\right)}
+\] 
+
+Usando la regola di derivazione e ricordando che:
+
+\[
+\dfrac{\partial \dot{q}_k}{\partial \dot{q}_i} = \delta_{ik} \quad \text{e} \quad \dfrac{\partial \dot{q}_j}{\partial \dot{q}_i} = \delta_{ij}
+\]
+
+è possibile scrivere:
+
+\[ 
+\dfrac{\partial T}{\partial \dot{q}_i} = \dfrac{1}{2} \sum_{k, j} {a_{kj} \left( \delta_{ik} \dot{q}_j + \dot{q}_k \delta_{ij} \right)}
+\]
+
+La presenza del $\delta_{ik}$ annulla la sommatoria su $k$ eccetto quando $k=i$; il $\delta_{ij}$ annulla la sommatoria su $j$ eccetto quando $j=i$:
+
+\[ 
+\dfrac{\partial T}{\partial \dot{q}_i} = \dfrac{1}{2} \left( \sum_{j} {a_{ij} \dot{q}_j} + \sum_{k} {a_{ki} \dot{q}_k} \right) 
+\]
+
+Poiché i coefficienti sono simmetrici ($a_{ij} = a_{ji}$), le due sommatorie sono identiche:
+
+\[ 
+\dfrac{\partial T}{\partial \dot{q}_i} = \dfrac{1}{2} \left( 2 \sum_{j=1}^{s} a_{ij} \dot{q}_j \right) = \sum_{j=1}^{s} a_{ij} \dot{q}_j 
+\] 
+
+Si moltiplica il risultato della prima relazione per $\dot{q}_i$ e si somma su tutti gli indici $i$ (ottenendo il prodotto scalare $\left({\partial T}/{\partial\mathbf{\dot{q}}}\right)\cdot\mathbf{\dot{q}}$): 
+
+\[ 
+\sum_{i=1}^{s} \dfrac{\partial T}{\partial \dot{q}_i} \dot{q}_i = \sum_{i=1}^{s} \dot{q}_i \left( \sum_{j=1}^{s} a_{ij} \dot{q}_j \right) 
+\]
+
+Riordinando la doppia sommatoria: 
+ 
+\[ 
+\sum_{i=1}^{s} \dfrac{\partial T}{\partial \dot{q}_i} \dot{q}_i = \sum_{i=1}^{s} \sum_{j=1}^{s} a_{ij} \dot{q}_i \dot{q}_j 
+\]
+
+Confrontando il risultato finale con la formula originale di $T$: 
+ 
+\[ 
+T = \dfrac{1}{2}\sum_{i=1}^{s}{\sum_{j = 1}^{s}a_{ij}{\dot{q}}_{i}{\dot{q}}_{j}} 
+\] 
+ 
+Si ottiene immediatamente la relazione cercata: 
+ 
+\begin{equation}\label{eq:1_teorema-eulero}
+\dfrac{\partial T}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}} = \sum_{i=1}^{s} \dfrac{\partial T}{\partial \dot{q}_i} \dot{q}_i = 2 \left( \dfrac{1}{2}\sum_{i=1}^{s} \sum_{j=1}^{s} a_{ij} \dot{q}_i \dot{q}_j \right) = 2T 
+\end{equation}
+
+Tale risultato è noto come \textbf{teorema di Eulero}. Sostituendo nell'espressione per $H$: 
+ 
+\begin{equation}\label{eq:1_hamiltoniana-energia}
+H = \left(\dfrac{\partial T}{\partial\mathbf{\dot{q}}}\cdot\mathbf{\dot{q}}\right) - L = 2T - \left(T - U\right) = T + U 
+\end{equation}
+
+In definitiva, si è dimostrato che la conservazione dell'energia totale (\(E = T+U\)) è una diretta conseguenza della simmetria temporale (omogeneità temporale) delle leggi fisiche.
+
+\subsection{Conservazione della quantità di moto}\label{conservazione-della-quantituxe0-di-moto}
+
+Il momento lineare totale del sistema è: 
+ 
+\begin{equation}\label{eq:1_momento-lineare}
+\mathbf{P} = \sum_{i = 1}^{N}{\mathbf{p}}_{i} = \sum_{i = 1}^{N}{m_i \mathbf{v}}_{i} 
+\end{equation}
+
+Esso si conserva grazie alla proprietà di \textbf{omogeneità spaziale}. L'omogeneità spaziale implica che le leggi fisiche del sistema non devono cambiare se il sistema viene traslato uniformemente nello spazio.
+
+Si considera una traslazione infinitesima e uniforme $\delta \mathbf{r}$ che agisce su tutte le coordinate cartesiane $\mathbf{r}_i$ delle $N$ particelle: 
+
+\[ 
+\mathbf{r}_i \to \mathbf{r}_i + \delta \mathbf{r} \quad (\text{dove } \delta \mathbf{r} \text{ è lo stesso per ogni } i) 
+\]
+
+La lagrangiana $L(\mathbf{r}_i, \mathbf{v}_i)$ non deve cambiare per questa traslazione, per l'ipotesi di omogeneità spaziale, quindi $\delta L = 0$ \cite{landau1994meccanica}.
+
+\[ 
+\delta L = \sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{r}_i} \cdot \delta \mathbf{r}_i + \sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{v}_i} \cdot \delta \mathbf{v}_i 
+\]
+
+Poiché la traslazione è uniforme:
+\[
+\delta \mathbf{v}_i = \dfrac{d}{dt}(\delta \mathbf{r}) = \mathbf{0}
+\]
+
+Sostituendo $\delta \mathbf{r}_i = \delta \mathbf{r}$:
+
+\[ 
+\delta L = \left( \sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{r}_i} \right) \cdot \delta \mathbf{r} 
+\]
+
+L'omogeneità spaziale impone $\delta L = 0$ per una traslazione arbitraria $\delta \mathbf{r}$, il che implica che la somma delle derivate sia nulla: 
+
+\[ 
+\sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{r}_i} = \mathbf{0} 
+\]
+
+Applichiamo l'equazione di Eulero-Lagrange in coordinate cartesiane $\mathbf{r}_i$:
+
+\[ 
+\dfrac{\partial L}{\partial \mathbf{r}_i} = \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial \mathbf{v}_i} \right) 
+\] 
+
+Sommando su tutte le particelle $i=1, \ldots, N$:
+
+\[ 
+\sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{r}_i} = \sum_{i=1}^N \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial \mathbf{v}_i} \right) 
+\]
+
+Sostituendo la condizione di omogeneità spaziale $\sum_{i=1}^N \left({\partial L}/{\partial \mathbf{r}_i}\right) = \mathbf{0}$, si ottiene:
+
+\[ 
+\sum_{i=1}^N \dfrac{d}{dt}\left( \dfrac{\partial L}{\partial \mathbf{v}_i} \right) = \mathbf{0} 
+\]
+
+Per linearità è possibile commutare l'operatore di derivazione temporale con la sommatoria:
+
+\[ 
+\dfrac{d}{dt}\left( \sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{v}_i} \right) = \mathbf{0} 
+\] 
+ 
+Integrando rispetto al tempo si ottiene: 
+
+\[ 
+\sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{v}_i} = \mathbf{const} 
+\] 
+
+In altre parole, il gradiente della lagrangiana rispetto alla velocità è costante. La lagrangiana in coordinate cartesiane è: 
+
+\[ 
+L = \dfrac{1}{2}\sum_{i = 1}^{N}{m_{i} \mathbf{v}_{i} \cdot \mathbf{v}_{i}} - U\left( \mathbf{r}_{1}, \ldots, \mathbf{r}_{N} \right) 
+\] 
+ 
+Si calcola la derivata parziale rispetto alla velocità di una singola particella $\mathbf{v}_k$: 
+
+\[ 
+\dfrac{\partial L}{\partial \mathbf{v}_k} = \dfrac{\partial}{\partial \mathbf{v}_k} \left( \dfrac{1}{2}\sum_{i}{m_{i} \mathbf{v}_{i}^2} \right) - \dfrac{\partial U}{\partial \mathbf{v}_k} 
+\] 
+
+Poiché $U$ non dipende dalle velocità e la sommatoria è non nulla solo per $i=k$: 
+
+\[ 
+\dfrac{\partial L}{\partial \mathbf{v}_k} = m_k \mathbf{v}_k = \mathbf{p}_k 
+\]
+
+Sostituendo questo risultato nell'equazione di conservazione: 
+
+\begin{equation}\label{eq:1_conservazione-momento}
+\sum_{i=1}^N \dfrac{\partial L}{\partial \mathbf{v}_i} = \sum_{i=1}^N \mathbf{p}_i = \mathbf{P} = \mathbf{const} 
+\end{equation}
+ 
+La \textbf{quantità di moto totale} $\mathbf{P}$ si conserva in ipotesi di omogeneità spaziale. 
+
+\subsection{Conservazione del momento angolare}\label{conservazione-del-momento-angolare}
+
+Il momento angolare totale del sistema è definito come \cite{landau1994meccanica}:
+
+\begin{equation}\label{eq:1_momento-angolare}
+\mathbf{L} = \sum_{i = 1}^{N}{\mathbf{r}}_{i} \times {\mathbf{p}}_{i} 
+\end{equation}
+
+esso si conserva lungo le direzioni corrispondenti all'isotropia spaziale o a simmetrie parziali del potenziale $U$. Ad esempio, se il potenziale ha simmetria cilindrica, la proiezione del momento angolare lungo quest'asse si conserva.
+
+Si suppone che lo spazio sia \textbf{isotropo} (o che il potenziale abbia simmetria rotazionale lungo un asse). Questo implica che una rotazione infinitesima $d\boldsymbol{\varphi}$ non deve modificare la lagrangiana. La rotazione infinitesima induce variazioni sia nella posizione $\mathbf{r}_i$ sia nella velocità $\mathbf{v}_i$ di ciascuna particella $i$:
+
+\[ 
+\delta\mathbf{r}_{i} = d\boldsymbol{\varphi} \times \mathbf{r}_{i},\quad \delta\mathbf{v}_{i} = d\boldsymbol{\varphi} \times \mathbf{v}_{i} 
+\]
+
+La variazione totale $\delta L$ della lagrangiana, per il caso di $N$ particelle, è data dal differenziale:
+
+\[ 
+\delta L = \sum_{i = 1}^{N}\left( \dfrac{\partial L}{\partial\mathbf{v}_{i}} \cdot \delta\mathbf{v}_{i} + \dfrac{\partial L}{\partial\mathbf{r}_{i}} \cdot \delta\mathbf{r}_{i} \right) 
+\]
+
+Per l'ipotesi di isotropia spaziale, la variazione deve essere nulla ($\delta L = 0$): 
+ 
+\[ 
+\sum_{i = 1}^{N}\left( \dfrac{\partial L}{\partial\mathbf{v}_{i}} \cdot \delta\mathbf{v}_{i} + \dfrac{\partial L}{\partial\mathbf{r}_{i}} \cdot \delta\mathbf{r}_{i} \right) = 0 
+\] 
+
+Sostituendo le espressioni per $\delta\mathbf{r}_{i}$ e $\delta\mathbf{v}_{i}$, si ottiene: 
+ 
+\[ 
+\sum_{i = 1}^{N}\left( \dfrac{\partial L}{\partial\mathbf{v}_{i}} \cdot \left( d\boldsymbol{\varphi} \times \mathbf{v}_{i} \right) + \dfrac{\partial L}{\partial\mathbf{r}_{i}} \cdot \left( d\boldsymbol{\varphi} \times \mathbf{r}_{i} \right) \right) = 0 
+\]
+
+Dati tre vettori generici \(\mathbf{a}\), \(\mathbf{b}\) e \(\mathbf{c}\), è valida la proprietà del triplo prodotto scalare ciclico (o prodotto misto): 
+
+\[ 
+\left( \mathbf{a} \times \mathbf{b} \right) \cdot \mathbf{c} = \left( \mathbf{b} \times \mathbf{c} \right) \cdot \mathbf{a} 
+\]
+
+si può isolare l'elemento infinitesimo di rotazione $d\boldsymbol{\varphi}$:
+ 
+\[ 
+\sum_{i = 1}^{N}\left[ d\boldsymbol{\varphi} \cdot \left( \mathbf{v}_{i} \times \dfrac{\partial L}{\partial\mathbf{v}_{i}} \right) + d\boldsymbol{\varphi} \cdot \left( \mathbf{r}_{i} \times \dfrac{\partial L}{\partial\mathbf{r}_{i}} \right) \right] = d\boldsymbol{\varphi} \cdot \sum_{i = 1}^{N}\left( \mathbf{v}_{i} \times \dfrac{\partial L}{\partial\mathbf{v}_{i}} + \mathbf{r}_{i} \times \dfrac{\partial L}{\partial\mathbf{r}_{i}} \right) = 0 
+\]
+
+Si utilizzano le relazioni che legano la lagrangiana alla meccanica newtoniana: 
+
+\[ 
+\begin{cases} 
+\dfrac{\partial L}{\partial\mathbf{v}_{i}} = \mathbf{p}_{i} \\[0.7em]
+\dfrac{\partial L}{\partial\mathbf{r}_{i}} = \mathbf{F}_i = \dfrac{d\mathbf{p}_{i}}{dt} 
+\end{cases} 
+\]
+
+Sostituendo nella condizione di simmetria: 
+ 
+\[ 
+d\boldsymbol{\varphi} \cdot \sum_{i = 1}^{N}\left( \mathbf{v}_{i} \times \mathbf{p}_{i} + \mathbf{r}_{i} \times \dfrac{d\mathbf{p}_{i}}{dt} \right) = 0 
+\]
+
+Poiché la quantità di moto è parallela alla velocità ($\mathbf{p}_{i} = m_{i}\mathbf{v}_{i}$), il loro prodotto vettoriale è nullo, $\mathbf{v}_{i} \times \mathbf{p}_{i} = \mathbf{0}$, resta, dunque: 
+ 
+\[ 
+d\boldsymbol{\varphi} \cdot \sum_{i = 1}^{N}\left( \mathbf{r}_{i} \times \dfrac{d\mathbf{p}_{i}}{dt} \right) = 0 
+\] 
+
+Si considera la derivata temporale del momento angolare della singola particella: 
+ 
+\[ 
+\dfrac{d}{dt}\left( \mathbf{r}_{i} \times \mathbf{p}_{i} \right) = \underbrace{\dfrac{d\mathbf{r}_{i}}{dt} \times \mathbf{p}_{i}}_{\mathbf{v}_i \times \mathbf{p}_i = \mathbf{0}} + \mathbf{r}_{i} \times \dfrac{d\mathbf{p}_{i}}{dt} = \mathbf{r}_{i} \times \dfrac{d\mathbf{p}_{i}}{dt} 
+\] 
+ 
+Sostituendo questo risultato nella relazione precedente: 
+ 
+\[ 
+d\boldsymbol{\varphi} \cdot \sum_{i = 1}^{N}\left( \mathbf{r}_{i} \times \dfrac{d\mathbf{p}_{i}}{dt} \right) = d\boldsymbol{\varphi} \cdot \sum_{i = 1}^{N}\dfrac{d}{dt}\left( \mathbf{r}_{i} \times \mathbf{p}_{i} \right) = 0 
+\] 
+ 
+
+È possibile commutare l'operatore di derivazione temporale con la sommatoria: 
+ 
+\[ 
+d\boldsymbol{\varphi} \cdot \dfrac{d}{dt}\left( \sum_{i = 1}^{N} \mathbf{r}_{i} \times \mathbf{p}_{i} \right) = d\boldsymbol{\varphi} \cdot \dfrac{d\mathbf{L}}{dt} = 0 
+\] 
+
+Dato che $d\boldsymbol{\varphi}$ è un vettore arbitrario (nel caso di isotropia completa), si conclude che:
+
+\[
+\dfrac{d\mathbf{L}}{dt} = \mathbf{0}
+\]
+
+Se $d\boldsymbol{\varphi}$ è solo l'asse di simmetria parziale, si conserva solo la proiezione lungo quell'asse. In entrambi i casi: 
+ 
+\begin{equation}\label{eq:1_conservazione-momento-angolare}
+\dfrac{d}{dt}\left( \mathbf{L} \cdot \dfrac{d\boldsymbol{\varphi}}{\left|d\boldsymbol{\varphi}\right|} \right) = 0 
+\end{equation}
+ 
+Da questa relazione discende la conservazione della componente del momento angolare lungo l'asse di rotazione, conseguenza dell'isotropia  ovvero la simmetria rotazionale. 
+
+\subsection{Lagrangiana per pendolo}\label{lagrangiana-per-pendolo}
+
+Si considera un corpo di massa \(m\) sospeso a un filo di lunghezza \(l\) nel campo gravitazionale con accelerazione \(g\). Il pendolo possiede un solo grado di libertà, ovvero la rotazione intorno al proprio polo. Sia \(\vartheta\) l'angolo di cui la massa \(m\) è inclinata rispetto la verticale (\autoref{fig:1_Pendolo}). 
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.752, max width=\textwidth, keepaspectratio}
+    \input{Image/1_Meccanica/1_Pendolo}
+    \end{adjustbox}
+    \caption{Pendolo semplice}
+    \label{fig:1_Pendolo}
+\end{figure}
+
+La funzione lagrangiana per questo sistema è data da:
+
+\[
+L\left( \vartheta,\dot{\vartheta} \right) = T - U
+\]
+
+Nel moto del pendolo, la velocità \(v\) è legata alla velocità angolare \(\dot{\vartheta}\), dovuta allo spostamento angolare, dalla relazione:
+
+\begin{equation}\label{eq:1_velocita-pendolo}
+v = l\dot{\vartheta}
+\end{equation}
+
+L'energia cinetica del sistema si scrive, quindi, come:
+
+\begin{equation}\label{eq:1_energia-cinetica-pendolo}
+T = \dfrac{1}{2}m\left( l\dot{\vartheta} \right)^{2}
+\end{equation}
+
+Per l'energia potenziale, \(U\), la componente verticale è data dalla proiezione della posizione della massa rispetto alla verticale, ovvero \(l\cos\vartheta\). La differenza di altezza rispetto al punto di equilibrio è data da:
+
+\begin{equation}\label{eq:1_differenza-altezza}
+\Delta h = l - l\cos\vartheta = l\left(1 - \cos\vartheta\right)
+\end{equation}
+
+Dunque, l'energia potenziale è data da:
+
+\[
+U = mgl\left(1 - \cos\vartheta\right)
+\]
+
+Esplicitando l'energia potenziale e cinetica, la lagrangiana è data da:
+
+\begin{equation}\label{eq:1_lagrangiana-pendolo}
+L\left( \vartheta,\dot{\vartheta} \right) = T - U = \dfrac{1}{2}m\left( l\dot{\vartheta} \right)^{2} - mgl\left(1 - \cos\vartheta\right)
+\end{equation}
+
+La funzione lagrangiana deve soddisfare l'equazione di Eulero-Lagrange:
+
+\[
+\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot{\vartheta}} - \dfrac{\partial L}{\partial\vartheta} = 0
+\]
+
+Sostituendo l'equazione ottenuta per \(L\), si ha:
+
+\[
+\dfrac{d}{dt}\left( ml^{2}\dot{\vartheta} \right) + mgl\sin\vartheta = 0
+\]
+
+\[
+ml^{2}\ddot{\vartheta} +  mgl\sin\vartheta = 0
+\]
+
+Semplificando \(m\) ed \(l\) si ha:
+
+\begin{equation}\label{eq:1_equazione-pendolo}
+\ddot{\vartheta} + \dfrac{g}{l}\sin\vartheta = 0
+\end{equation}
+
+Si definisce pulsazione naturale del sistema:
+
+\begin{equation}\label{eq:1_pulsazione-pendolo}
+\omega = \sqrt{\dfrac{g}{l}}
+\end{equation}
+
+Con questa definizione, l'equazione può essere scritta come:
+
+\begin{equation}\label{eq:1_equazione-pendolo-pulsazione}
+\ddot{\vartheta} + \omega^{2}\sin\vartheta = 0
+\end{equation}
+
+Tale equazione non ammette soluzione in forma chiusa a meno di considerare l'approssimazione per piccole oscillazioni:
+
+\begin{equation}\label{eq:1_approssimazione-piccole-oscillazioni}
+\vartheta \ll 1
+\end{equation}
+
+In questo caso, l'equazione si scrive come:
+
+\begin{equation}\label{eq:1_equazione-pendolo-piccole-oscillazioni}
+\ddot{\vartheta} + \omega^{2}\vartheta = 0
+\end{equation}
+
+In definitiva, si ottiene l'equazione dell'oscillatore armonico.
+
+\subsection{Lagrangiana per il doppio pendolo}\label{lagrangiana-per-il-doppio-pendolo}
+
+Si vuole scrivere la lagrangiana per un doppio pendolo, costituito da due masse, $m_{1}$ e $m_{2}$, connesse tra loro. La prima massa è collegata al fulcro mediante un'asta (o cavo) rigida di lunghezza $l_{1}$; la seconda è connessa a $m_{1}$ mediante un'asta di lunghezza $l_{2}$. I parametri generalizzati del sistema sono gli angoli $\vartheta_{1}$ e $\vartheta_{2}$, misurati rispetto alla verticale, da cui si deduce che il sistema ha $2$ gradi di libertà (\autoref{fig:1_DoublePendolo}). Si suppone che l'origine del sistema di riferimento sia nel fulcro. L'asse delle ascisse ($x$) è orientato verso destra mentre l'asse delle ordinate ($y$) è orientato verso il basso. Gli angoli $\vartheta_{1}$ e $\vartheta_{2}$ sono misurati dalla verticale negativa (verso il basso).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.778, max width=\textwidth, keepaspectratio}
+   \input{Image/1_Meccanica/1_DoublePendolo}
+\end{adjustbox}
+\caption{Doppio pendolo}
+\label{fig:1_DoublePendolo}
+\end{figure}
+
+Le coordinate delle masse $m_1$ e $m_2$ sono:
+
+\[
+l_{1}: \begin{cases}
+x_{1} = l_{1}\sin\vartheta_{1} \\
+y_{1} = l_{1}\cos\vartheta_{1}
+\end{cases}, \quad l_{2}: \begin{cases}
+x_{2} = x_{1} + l_{2}\sin\vartheta_{2} = l_{1}\sin\vartheta_{1} + l_{2}\sin\vartheta_{2} \\
+y_{2} = y_{1} + l_{2}\cos\vartheta_{2} = l_{1}\cos\vartheta_{1} + l_{2}\cos\vartheta_{2}
+\end{cases}
+\]
+
+Le componenti della velocità si ottengono derivando rispetto al tempo:
+
+\[
+\begin{cases}
+{\dot{x}}_{1} = l_{1}\cos\vartheta_{1}\,{\dot{\vartheta}}_{1} \\
+{\dot{y}}_{1} = - l_{1}\sin\vartheta_{1}\,{\dot{\vartheta}}_{1}
+\end{cases}, \quad \begin{cases}
+{\dot{x}}_{2} = l_{1}\cos\vartheta_{1}\,{\dot{\vartheta}}_{1} + l_{2}\cos\vartheta_{2}\,{\dot{\vartheta}}_{2} \\
+{\dot{y}}_{2} = - l_{1}\sin\vartheta_{1}\,{\dot{\vartheta}}_{1} - l_{2}\sin\vartheta_{2}\,{\dot{\vartheta}}_{2}
+\end{cases}
+\]
+
+Le due masse possono ruotare relativamente, dunque, l'energia cinetica comprende sia la velocità di traslazione che rotazione:
+
+\[
+T = \dfrac{1}{2}m_{1}v_{1}^{2} + \dfrac{1}{2}m_{2}v_{2}^{2}
+\]
+
+La velocità al quadrato della massa \(m_{1}\) è data da:
+
+\[
+v_{1}^{2} = {\dot{x}}_{1}^{2} + {\dot{y}}_{1}^{2} = l_{1}^{2}{\dot{\vartheta}}_{1}^{2}\left( \cos^{2}\vartheta_{1} + \sin^{2}\vartheta_{1} \right) \Leftrightarrow v_{1}^{2} = l_{1}^{2}{\dot{\vartheta}}_{1}^{2}
+\]
+
+La velocità al quadrato della massa $m_{2}$ è:
+
+\[
+\begin{aligned}
+v_{2}^{2} &= {\dot{x}}_{2}^{2} + {\dot{y}}_{2}^{2} = \left( l_{1}\cos\vartheta_{1}\,{\dot{\vartheta}}_{1} + l_{2}\cos\vartheta_{2}\,{\dot{\vartheta}}_{2} \right)^{2} + \left( l_{1}\sin\vartheta_{1}\,{\dot{\vartheta}}_{1} + l_{2}\sin\vartheta_{2}\,{\dot{\vartheta}}_{2} \right)^{2} =\\
+&= l_{1}^{2}{\dot{\vartheta}}_{1}^{2} + l_{2}^{2}{\dot{\vartheta}}_{2}^{2} + 2l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\left( \cos\vartheta_{1}\cos\vartheta_{2} + \sin\vartheta_{1}\sin\vartheta_{2} \right) 
+\end{aligned}
+\]
+
+Ricorrendo alle identità trigonometriche, è possibile scrivere:
+
+\[
+v_{2}^{2} = l_{1}^{2}{\dot{\vartheta}}_{1}^{2} + l_{2}^{2}{\dot{\vartheta}}_{2}^{2} + 2l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\cos\left( \vartheta_{1} - \vartheta_{2} \right)
+\]
+
+L'energia cinetica totale si scrive:
+
+\[
+T = \dfrac{1}{2}\left( m_{1} + m_{2} \right)l_{1}^{2}{\dot{\vartheta}}_{1}^{2} + \dfrac{1}{2}m_{2}l_{2}^{2}{\dot{\vartheta}}_{2}^{2} + m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\cos\left( \vartheta_{1} - \vartheta_{2} \right)
+\]
+
+Bisogna valutare anche l'energia potenziale. Quest'ultima è data dalla somma delle energie potenziali delle due masse. Utilizzando l'asse $y$ orientato verso il basso, l'energia potenziale è:
+
+\[
+U = m_{1}gy_{1} + m_{2}gy_{2}
+\]
+
+Dove:
+
+\[
+U = m_{1}g\left( l_{1}\cos\vartheta_{1} \right) + m_{2}g\left( l_{1}\cos\vartheta_{1} + l_{2}\cos\vartheta_{2} \right) = g \left[ \left( m_{1} + m_{2} \right)l_{1}\cos\vartheta_{1} + m_{2}l_{2}\cos\vartheta_{2} \right]
+\]
+
+La lagrangiana $L = T - U$ per questo sistema è data da:
+
+\begin{equation}\label{eq:1_lagrangiana-doppio-pendolo}
+\begin{aligned}
+L\left( \vartheta_{1},\vartheta_{2},{\dot{\vartheta}}_{1},{\dot{\vartheta}}_{2} \right)
+&= \dfrac{1}{2}\left( m_{1} + m_{2} \right)l_{1}^{2}{\dot{\vartheta}}_{1}^{2}
++ \dfrac{1}{2}m_{2}l_{2}^{2}{\dot{\vartheta}}_{2}^{2}
++ m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\cos\left( \vartheta_{1} - \vartheta_{2} \right) + \\
+&\quad - g \left[ \left( m_{1} + m_{2} \right)l_{1}\cos\vartheta_{1} + m_{2}l_{2}\cos\vartheta_{2} \right]
+\end{aligned}
+\end{equation}
+
+La funzione lagrangiana deve soddisfare le equazioni di Eulero-Lagrange:
+
+\[
+\dfrac{d}{dt}\left( \dfrac{\partial L}{\partial{\dot{\vartheta}}_{i}} \right) - \dfrac{\partial L}{\partial\vartheta_{i}} = 0 \quad \text{per } i=1, 2
+\]
+
+Le derivate parziali sono:
+
+\begin{equation}\label{eq:1_derivate-lagrangiana-doppio-pendolo}
+\begin{cases}
+\dfrac{\partial L}{\partial{\dot{\vartheta}}_{1}} = \left( m_{1} + m_{2} \right)l_{1}^{2}{\dot{\vartheta}}_{1} + m_{2}l_{1}l_{2}{\dot{\vartheta}}_{2}\cos\left( \vartheta_{1} - \vartheta_{2} \right) \\[0.7em]
+\dfrac{\partial L}{\partial{\dot{\vartheta}}_{2}} = m_{2}l_{2}^{2}{\dot{\vartheta}}_{2} + m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}\cos\left( \vartheta_{1} - \vartheta_{2} \right) \\[0.7em]
+\dfrac{\partial L}{\partial\vartheta_{1}} = - m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\sin\left( \vartheta_{1} - \vartheta_{2} \right) + \left( m_{1} + m_{2} \right)gl_{1}\sin\vartheta_{1} \\[0.7em]
+\dfrac{\partial L}{\partial\vartheta_{2}} = m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}{\dot{\vartheta}}_{2}\sin\left( \vartheta_{1} - \vartheta_{2} \right) + m_{2}gl_{2}\sin\vartheta_{2}
+\end{cases}
+\end{equation}
+
+Eseguendo le derivate temporali e sostituendo nelle equazioni di Eulero-Lagrange si ha:
+
+\[
+\begin{cases}
+\left( m_{1} + m_{2} \right)l_{1}^{2}{\ddot{\vartheta}}_{1} + m_{2}l_{1}l_{2}{\ddot{\vartheta}}_{2}\cos\left( \vartheta_{1} - \vartheta_{2} \right) + m_{2}l_{1}l_{2}{\dot{\vartheta}}_{2}^{2}\sin\left( \vartheta_{1} - \vartheta_{2} \right) - \left( m_{1} + m_{2} \right)gl_{1}\sin\vartheta_{1} = 0 \\
+m_{2}l_{2}^{2}{\ddot{\vartheta}}_{2} + m_{2}l_{1}l_{2}{\ddot{\vartheta}}_{1}\cos\left( \vartheta_{1} - \vartheta_{2} \right) - m_{2}l_{1}l_{2}{\dot{\vartheta}}_{1}^{2}\sin\left( \vartheta_{1} - \vartheta_{2} \right) - m_{2}gl_{2}\sin\vartheta_{2} = 0
+\end{cases}
+\]
+
+Risolte le due equazioni, si ottiene la traiettoria, descritta da \(\vartheta_{1}\) e \(\vartheta_{2}\), del doppio pendolo.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{scale=0.512, max width=\textwidth, keepaspectratio}
+    \includegraphics{media/1_Meccanica/doppio_pendolo.eps}
+    \end{adjustbox}
+    \caption{Sequenza temporale del moto del doppio pendolo in 10 istanti successivi}
+    \label{fig:1_doppio_pendolo}
+\end{figure}
+
+La \autoref{fig:1_doppio_pendolo} mostra una sequenza di fotogrammi che rappresentano l'evoluzione temporale del doppio pendolo. Ogni riquadro corrisponde a un istante successivo, e le posizioni delle due masse sono tracciate in base agli angoli \(\vartheta_{1}\left( t \right)\) e \(\vartheta_{2}\left( t \right)\).
+
+Il comportamento del sistema è altamente non lineare e sensibile alle condizioni iniziali: anche piccole variazioni iniziali possono produrre traiettorie molto diverse. Questo fenomeno è noto come \textbf{caos deterministico}.
+
+La traiettoria delle masse non segue un percorso regolare, ma mostra oscillazioni complesse e interazioni dinamiche tra i due bracci del pendolo. Questo rende il doppio pendolo un sistema ideale per lo studio della dinamica non lineare.
+
+\section{Descrizione hamiltoniana}\label{descrizione-hamiltoniana}
+
+La descrizione hamiltoniana privilegia le variabili momento generalizzato coniugato $\mathbf{p}$ e la posizione generalizzata $\mathbf{q}$ \cite{landau1994meccanica}. Questa teoria sfrutta una funzione \(H\) detta hamiltoniana, data da:
+
+\begin{equation}\label{eq:1_hamiltoniana_Func}
+H = H\!\left( \mathbf{p},\mathbf{q}, t \right)
+\end{equation}
+
+In un sistema olonomo, scleronomo (lagrangiana $L$ non dipende esplicitamente dal tempo $t$) e con potenziale $U$ statico (dipendente solo da $\mathbf{q}$), l'hamiltoniana \(H\) coincide con l'energia totale del sistema $E = T+U$:
+
+\begin{equation}\label{eq:1_hamiltoniana-energia_def}
+H\!\left( \mathbf{p},\mathbf{q} \right) = E = T + U
+\end{equation}
+
+Questa relazione è valida se:
+
+\begin{itemize}[noitemsep]
+\item Nel sistema vi sono solo forze conservative (o se le forze non conservative sono incluse nel potenziale generalizzato);
+\item La lagrangiana non dipende esplicitamente dal tempo, dunque, il sistema è scleronomo e l'energia si conserva;
+\item L'energia cinetica è una funzione quadratica omogenea delle velocità generalizzate.
+\end{itemize}
+
+Privilegiando la quantità di moto e la posizione generalizzata della particella, l'approccio hamiltoniano permette di descrivere l'evoluzione del sistema nel tempo come una traiettoria nello spazio posizione-quantità di moto, detto \textbf{spazio delle fasi}.
+
+\subsection{Equazioni di Hamilton}\label{Equazioni-di-hamilton}
+
+Si considera il differenziale totale della funzione hamiltoniana, $H\!\left(\mathbf{p},\mathbf{q}\right)$, assumendo che $H$ sia indipendente dal tempo, almeno per ora:
+
+\begin{equation}\label{eq:1_differenziale_hamiltoniana}
+dH\!\left( \mathbf{p},\mathbf{q} \right) = \sum_{i = 1}^{s}\left( \dfrac{\partial H}{\partial p_{i}}dp_{i} + \dfrac{\partial H}{\partial q_{i}}dq_{i} \right)
+\end{equation}
+
+Si differenzia anche la lagrangiana $L(\mathbf{q},\mathbf{\dot{q}})$, anche in questo caso assumendo l'assenza di dipendenza esplicita dal tempo:
+
+\begin{equation}\label{eq:1_differenziale_lagrangiana}
+dL\!\left( \mathbf{q},\mathbf{\dot{q}} \right) = \sum_{i = 1}^{s}\left( \dfrac{\partial L}{\partial q_{i}}dq_{i} + \dfrac{\partial L}{\partial{\dot{q}}_{i}}d{\dot{q}}_{i} \right)
+\end{equation}
+
+Combinando le definizioni fondamentali della lagrangiana:
+
+\[
+\begin{cases}
+p_{i} = \dfrac{\partial L}{\partial{\dot{q}}_{i}} \\[0.55em]
+{\dot{p}}_{i} = \dfrac{\partial L}{\partial q_{i}}
+\end{cases}
+\]
+
+Sostituendo queste relazioni nel differenziale della lagrangiana, si ottiene:
+
+\[
+dL\!\left( \mathbf{q},\mathbf{\dot{q}} \right) = \sum_{i = 1}^{s}\left( {\dot{p}}_{i}dq_{i} + p_{i}d{\dot{q}}_{i} \right)
+\]
+
+Si applica la regola del differenziale del prodotto a $d(p_i \dot{q}_i)$:
+
+\[
+d\left( p_{i}{\dot{q}}_{i} \right) = p_{i}d{\dot{q}}_{i} + {\dot{q}}_{i}dp_{i}
+\]
+
+Isolando $p_i d\dot{q}_i$, si ha:
+
+\[
+p_{i}d{\dot{q}}_{i} = d\left( p_{i}{\dot{q}}_{i} \right) - {\dot{q}}_{i}dp_{i}
+\]
+
+Sostituendo questo risultato nel differenziale della lagrangiana:
+
+\[
+dL = \sum_{i = 1}^{s}\left[ {\dot{p}}_{i}dq_{i} + d\left( p_{i}{\dot{q}}_{i} \right) - {\dot{q}}_{i}dp_{i} \right]
+\]
+
+Riordinando i termini e usando la linearità del differenziale:
+
+\[
+d\left( L - \sum_{i = 1}^{s}{p_{i}{\dot{q}}_{i}} \right) = \sum_{i = 1}^{s}\left( {\dot{p}}_{i}dq_{i} - {\dot{q}}_{i}dp_{i} \right)
+\]
+
+Moltiplicando per \(- 1\), si ottiene la relazione per il differenziale della funzione definita tramite trasformata di Legendre:
+
+\[
+d\left( \sum_{i = 1}^{s}{p_{i}{\dot{q}}_{i}} - L \right) = \sum_{i = 1}^{s}\left( {\dot{q}}_{i}dp_{i} - {\dot{p}}_{i}dq_{i} \right)
+\]
+
+L'hamiltoniana è definita dalla trasformata di Legendre della lagrangiana: 
+
+\[
+H = \sum_{i=1}^{s} p_i \dot{q}_i - L
+\]
+
+Nel caso di sistemi scleronomi con potenziale statico (dove $T$ è forma quadratica omogenea nelle velocità), si ha che:
+
+\[
+\sum_{i = 1}^{s}{p_{i}{\dot{q}}_{i}} = 2T
+\]
+
+Dunque, in questo caso:
+
+\[
+H = \sum_{i = 1}^{s}{p_{i}{\dot{q}}_{i}} - L = 2T - \left(T - U\right) = T + U = E
+\]
+
+Con questo risultato, l'uguaglianza del differenziale diventa:
+
+\[
+d H = \sum_{i = 1}^{s}\left( {\dot{q}}_{i}dp_{i} - {\dot{p}}_{i}dq_{i} \right)
+\]
+
+Esaminando questo risultato con il differenziale totale dell'hamiltoniana $H(\mathbf{p},\mathbf{q})$:
+
+\[
+\sum_{i = 1}^{s}\left( \dfrac{\partial H}{\partial p_{i}}dp_{i} + \dfrac{\partial H}{\partial q_{i}}dq_{i} \right) = \sum_{i = 1}^{s}\left( {\dot{q}}_{i}dp_{i} - {\dot{p}}_{i}dq_{i} \right)
+\]
+
+Confrontando i coefficienti dei differenziali indipendenti ($dp_i$ e $dq_i$), si ottengono le equazioni, note come \textbf{equazioni canoniche di Hamilton}:
+
+\begin{equation}\label{eq:1_equazioni-canoniche-hamilton}
+\begin{cases}
+{\dot{q}}_{i} = \dfrac{\partial H}{\partial p_{i}} \\[0.7em]
+{\dot{p}}_{i} = - \dfrac{\partial H}{\partial q_{i}}
+\end{cases}
+\end{equation}
+
+A meno di un segno, queste equazioni sono simmetriche rispetto alle due relazioni della lagrangiana da cui sono state originate.
+
+\subsection{Parentesi di Poisson}\label{parentesi-di-poisson}
+Si considera una qualunque grandezza fisica \(f\), funzione delle coordinate generalizzate $\mathbf{q}$, del momento generalizzato coniugato $\mathbf{p}$ e, potenzialmente, del tempo $t$:
+
+\[
+f = f\!\left( \mathbf{q},\mathbf{p}, t \right)
+\]
+
+La sua derivata temporale è valutata mediante la regola della derivata totale delle funzioni composte:
+
+\[
+\dfrac{df}{dt} = \sum_{i = 1}^{s}\left( \dfrac{\partial f}{\partial q_{i}}\dfrac{dq_{i}}{dt} + \dfrac{\partial f}{\partial p_{i}}\dfrac{dp_{i}}{dt} \right) + \dfrac{\partial f}{\partial t} = \sum_{i = 1}^{s}\left( \dfrac{\partial f}{\partial q_{i}}{\dot{q}}_{i} + \dfrac{\partial f}{\partial p_{i}}{\dot{p}}_{i} \right) + \dfrac{\partial f}{\partial t}
+\]
+
+Per le equazioni canoniche di Hamilton:
+
+\[
+\begin{cases}
+{\dot{q}}_{i} = \dfrac{\partial H}{\partial p_{i}} \\[0.7em]
+{\dot{p}}_{i} = - \dfrac{\partial H}{\partial q_{i}}
+\end{cases}
+\]
+
+La derivata temporale della funzione \(f\) può essere riscritta come:
+
+\[
+\dfrac{df}{dt} = \sum_{i = 1}^{s}\left( \dfrac{\partial f}{\partial q_{i}}\dfrac{\partial H}{\partial p_{i}} - \dfrac{\partial f}{\partial p_{i}}\dfrac{\partial H}{\partial q_{i}} \right) + \dfrac{\partial f}{\partial t}
+\]
+
+Per semplificare la notazione e per la sua importanza fondamentale, si introduce la \textbf{parentesi di Poisson} di due funzioni generiche $A$ e $B$:
+
+\begin{equation}\label{eq:1_parentesi-di-poisson}
+\left\{ A,B \right\} = \sum_{i = 1}^{s}\left( \dfrac{\partial A}{\partial q_{i}}\dfrac{\partial B}{\partial p_{i}} - \dfrac{\partial A}{\partial p_{i}}\dfrac{\partial B}{\partial q_{i}} \right)
+\end{equation}
+
+Con questa definizione, la derivata totale temporale della grandezza $f$ è data da \cite{arnold1992matematici}:
+
+\[
+\dfrac{df}{dt} = \left\{ f,H \right\} + \dfrac{\partial f}{\partial t}
+\]
+
+\subsection{Hamiltoniana per sistema con un grado di libertà}\label{hamiltoniana-per-sistema-con-un-grado-di-libertuxe0}
+
+Si vuole valutare la funzione di Hamilton per un sistema con un grado di libertà immerso in un potenziale quadratico, come la forza di richiamo elastica. Questa condizione si applica anche nei punti di minimo del potenziale \(U\), in cui vale un'approssimazione del secondo ordine. Per definizione, l'hamiltoniana è data da:
+
+\[
+H = E = T + U
+\]
+
+Dove:
+
+\[
+T = \dfrac{1}{2}mv^{2}
+\]
+
+Si scrive l'energia cinetica \(T\) in funzione della quantità di moto. Risulta:
+
+\[
+p = mv
+\]
+
+Elevando al quadrato, si ottiene:
+
+\[
+p^{2} = m^{2}v^{2}
+\]
+
+Isolando la velocità:
+
+\[
+v^{2} = \dfrac{p^{2}}{m^{2}}
+\]
+
+Si sostituisce questo risultato nell'energia cinetica:
+
+\[
+T = \dfrac{1}{2}mv^{2} = \dfrac{1}{2}m\dfrac{p^{2}}{m^{2}} = \dfrac{p^{2}}{2m}
+\]
+
+Il potenziale, invece, dipende solamente dalla posizione, per cui è dato da:
+
+\[
+U = \dfrac{1}{2}kq^{2}
+\]
+
+L'hamiltoniana può essere scritta come:
+
+\[
+H = \dfrac{p^{2}}{2m} + \dfrac{1}{2}kq^{2}
+\]
+
+Si applicano le proprietà dell'hamiltoniana, dunque, si eseguono le derivate parziali:
+
+\[
+\begin{cases}
+{\dot{q}}_{i} = \dfrac{\partial H}{\partial p_{i}} \\[0.7em]
+{\dot{p}}_{i} = - \dfrac{\partial H}{\partial q_{i}}
+\end{cases} \Leftrightarrow \begin{cases}
+\dot{q} = \dfrac{p}{m} \\[0.7em]
+\dot{p} = - kq
+\end{cases}
+\]
+
+Risolvendo il sistema, si ottiene l'andamento della traiettoria generalizzata \(q\). A tale scopo si deriva la prima equazione rispetto al tempo:
+
+\[
+\ddot{q} = \dfrac{\dot{p}}{m}
+\]
+
+Sostituendo la seconda equazione, si ottiene l'equazione dell'oscillatore armonico:
+
+\[
+\ddot{q} = - \dfrac{k}{m}q
+\]
+
+\section{Metodo di Eulero}\label{metodo-di-eulero}
+Il metodo di Eulero è un procedimento numerico per risolvere problemi con condizioni iniziali (IVP) che coinvolgono equazioni differenziali ordinarie (ODE). Per comprendere il metodo, si considera il sistema di equazioni differenziali del secondo ordine, nelle funzioni incognite \(y_{1}\left(t\right)\) e \(y_{2}\left(t\right)\):
+
+\[
+\begin{cases}
+{\ddot{y}}_{1} = f_{1}\!\left( {\dot{y}}_{1},{\dot{y}}_{2},y_{1},y_{2} \right) \\
+{\ddot{y}}_{2} = f_{2}\!\left( {\dot{y}}_{1},{\dot{y}}_{2},y_{1},y_{2} \right)
+\end{cases}
+\]
+
+dove \(f_{1}\) e \(f_{2}\) sono due funzioni qualsiasi che legano la derivata seconda di una funzione incognita con le derivate prime e le funzioni incognite stesse. Per ridurre il sistema a un sistema di equazioni del primo ordine, si considerano le variabili ausiliarie di stato:
+
+\[
+\begin{cases}
+A_{1} = {\dot{y}}_{1} \\
+A_{2} = {\dot{y}}_{2}
+\end{cases}
+\]
+
+Si ottiene così un sistema del primo ordine con quattro funzioni di stato incognite, indicate con il vettore $\mathbf{Y} = \left(y_1, y_2, A_1, A_2\right)^T$:
+
+\[
+\begin{cases}
+{\dot{y}}_{1} = A_{1} \\
+{\dot{y}}_{2} = A_{2} \\
+{\dot{A}}_{1} = f_{1}\left( A_{1},A_{2},y_{1},y_{2} \right) \\
+{\dot{A}}_{2} = f_{2}\left( A_{1},A_{2},y_{1},y_{2} \right)
+\end{cases}
+\]
+
+Il sistema può essere risolto mediante il \textbf{metodo di Eulero esplicito}. Quest'ultimo si basa sull'approssimazione della derivata $dY / dt \approx \Delta Y / \Delta t$. Si considera il generico passo temporale $t_k$. La soluzione al passo successivo $t_{k+1} = t_k + \Delta t$ è data da $Y_{k+1} = Y_k + \Delta Y$. Per la prima equazione (ad esempio):
+
+\[
+\dfrac{dy_{1}}{dt} \simeq A_{1}\!\left(t_k\right) \Rightarrow \dfrac{y_{1}^{k+1} - y_{1}^{k}}{\Delta t} \simeq A_{1}^{k}
+\]
+
+Passando alla formulazione esplicita per il passo $k \rightarrow k+1$:
+
+\begin{equation}\label{eq:1_metodo-di-eulero}
+\begin{cases}
+y_{1}^{k+1} = y_{1}^{k} + A_{1}^{k}\Delta t \\
+y_{2}^{k+1} = y_{2}^{k} + A_{2}^{k}\Delta t \\
+A_{1}^{k+1} = A_{1}^{k} + f_{1}\!\left( A_{1}^{k},A_{2}^{k},y_{1}^{k},y_{2}^{k} \right)\Delta t \\
+A_{2}^{k+1} = A_{2}^{k} + f_{2}\!\left( A_{1}^{k},A_{2}^{k},y_{1}^{k},y_{2}^{k} \right)\Delta t
+\end{cases}
+\end{equation}
+
+Tale metodo è in grado di fornire soluzioni valide solamente se le funzioni incognite non variano troppo rapidamente rispetto gli intervalli di tempo scelti per l'analisi \(\Delta t\). Il metodo di Eulero (di ordine 1) è noto per introdurre un errore significativo se $\Delta t$ non è sufficientemente piccolo.
+
+\subsection{Risoluzione sistema con MatLab}\label{risoluzione-sistema-con-matlab}
+
+Si considera il seguente sistema di equazioni differenziali del secondo ordine, nelle funzioni incognite \(y_{1}\) e \(y_{2}\) \cite{landau1994meccanica}:
+
+\[
+\begin{cases}
+{\ddot{y}}_{1} = - 5.5y_{1} + 1.1y_{2} \\
+{\ddot{y}}_{2} = 1.1y_{1} - 1.2y_{2}
+\end{cases}
+\]
+
+Ponendo \(z_{1} = {\dot{y}}_{1},z_{2} = {\dot{y}}_{2}\), si ottiene il sistema:
+
+\[
+\begin{cases}
+{\dot{y}}_{1} = z_{1} \\
+{\dot{y}}_{2} = z_{2} \\
+{\dot{z}}_{1} = - 5.5y_{1} + 1.1y_{2} \\
+{\dot{z}}_{2} = 1.1y_{1} - 1.2y_{2}
+\end{cases}
+\]
+
+Si pone il sistema in forma matriciale:
+
+\[
+\begin{pmatrix}
+{\dot{y}}_{1} \\
+{\dot{y}}_{2} \\
+{\dot{z}}_{1} \\
+{\dot{z}}_{2}
+\end{pmatrix} = \begin{pmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+- 5.5 & 1.1 & 0 & 0 \\
+1.1 & - 1.2 & 0 & 0
+\end{pmatrix}\begin{pmatrix}
+y_{1} \\
+y_{2} \\
+z_{1} \\
+z_{2}
+\end{pmatrix}
+\]
+
+Utilizzando le variabili ausiliarie \(z_{1}\) e \(z_{2}\), è possibile avere una matrice quadrata. Si pone:
+
+\[\textbf{A} = \begin{pmatrix}
+- 5.5 & 1.1 \\
+1.1 & - 1.2
+\end{pmatrix}\]
+
+La matrice dei termini noti \(\textbf{C}\) può essere scritta come:
+
+\[\textbf{C} = \begin{pmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+- 5.5 & 1.1 & 0 & 0 \\
+1.1 & - 1.2 & 0 & 0
+\end{pmatrix} = \begin{pmatrix}
+{\textbf{0}}_{2 \times 2} & {\textbf{I}}_{2 \times 2} \\
+\textbf{A} & \textbf{0}_{2 \times 2}
+\end{pmatrix}\]
+
+Dove \({\textbf{I}}_{2 \times 2}\) è la matrice identità \(2 \times 2\), mentre \(\textbf{0}_{2 \times 2}\) è la matrice nulla \(2 \times 2\).
+
+Definendo \(\vec{y}\) il vettore delle funzioni incognite:
+
+\[\vec{y} = \begin{pmatrix}
+y_{1} \\
+y_{2} \\
+z_{1} \\
+z_{2}
+\end{pmatrix}\]
+
+Il sistema può essere scritto come:
+
+\[
+\dot{\vec{y}} = \textbf{C}\vec{y}
+\]
+
+La soluzione di questa equazione è del tipo:
+
+\[
+\vec{y} = \vec{k}\exp\!\left( \lambda\textbf{I}t \right)
+\]
+
+Sostituendo nel sistema, si ottiene:
+
+\[
+\lambda\vec{k}\textbf{I}\exp\!\left( \lambda\textbf{I}t \right) = \textbf{C}\vec{k}\exp\!\left( \lambda\textbf{I}t \right)
+\]
+
+Poiché la funzione esponenziale è sempre non nulla, esiste l'inversa a \(\vec{k}\exp\!\left( \lambda\textbf{I}t \right)\), si ha:
+
+\[
+\lambda\textbf{I} = \textbf{C} \Leftrightarrow \textbf{C} - \lambda\textbf{I} = \textbf{0}
+\]
+
+Affinché il sistema ammetta soluzioni non banali bisogna porre:
+
+\[
+\det\!\left( \textbf{C} - \lambda\textbf{I} \right) = 0
+\]
+
+Di conseguenza, \(\lambda\) sono gli autovalori della matrice dei coefficienti. Si calcolano, dunque, gli autovalori:
+
+\[
+\det\!\left( \textbf{C} - \lambda\textbf{I} \right) = \begin{vmatrix}
+- \lambda & 0 & 1 & 0 \\
+0 & - \lambda & 0 & 1 \\
+- 5.5 & 1.1 & - \lambda & 0 \\
+1.1 & - 1.2 & 0 & - \lambda
+\end{vmatrix} = 0
+\]
+
+Le cui soluzioni sono:
+
+\[
+\begin{cases}
+\lambda_{1} = j2.4011 \\
+\lambda_{2} = - j2.4011 \\
+\lambda_{3} = j0.9669 \\
+\lambda_{4} = - j0.9669
+\end{cases}
+\]
+
+Di conseguenza, le soluzioni sono del tipo:
+
+\[
+y_{i} = k_{i,1}\cos\!\left( \omega_{i,1}t + \vartheta_{i,1} \right) + k_{i,2}\cos\!\left( \omega_{i,2}t + \vartheta_{i,2} \right), \quad i = 1,2
+\]
+
+Dove \(k_{i,j}\) e \(\vartheta_{i,j}\), con \(i,j = 1,2\) sono costanti ottenute imponendo le condizioni iniziali; mentre \(\omega_{i,1}\) sono le pulsazioni naturali del sistema.
+
+Per ottenere la soluzione numerica si ricorre a MATLAB. Per prima cosa, si pulisce l'ambiente.
+
+\begin{lstlisting}
+clear all
+close all
+\end{lstlisting}
+
+Si definiscono i parametri del sistema. La matrice dei coefficienti è definita come globale perché deve essere letta anche da una funzione, richiamata dalla \emph{main function}.
+
+\begin{lstlisting}
+global A
+A=[-5.5 1.1;1.1 -1.2]; % matrice dei coefficienti del sistema
+Ts=0.001;
+t_span=0:Ts:200;
+y0 = [0.5,0.5,0,0]'; % il trasposto serve per avere un vettore colonna
+\end{lstlisting}
+
+Si risolve il sistema mediante ode45, il risolutore di equazioni differenziali. Bisogna utilizzare una funzione che implementa il sistema di equazioni differenziali.
+
+\begin{lstlisting}
+eq=@sistema_f;
+[t,s]=ode45(eq,t_span,y0);
+a_val=eig(A);
+w=abs(a_val);
+w1=sqrt(w(1))
+w2=sqrt(w(2))
+\end{lstlisting}
+
+risulta che $\omega_{1} = 2.4011$ e $\omega_{2} = 0.9669$. Si plottano le due funzioni e i picchi spettrali.
+
+\begin{lstlisting}
+subplot(1,2,1)
+plot(t,[s(:,1) s(:,2)])
+subplot(1,2,2)
+L = length(t);
+fax = (1/Ts)*(0:L-1)/L; %Si normalizza l'asse delle frequenze
+plot(fax,abs(fft(s(:,1:2))))
+set(gca,'xlim',[0 1])
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{scale=0.437, max width=\textwidth, keepaspectratio}
+\includegraphics{media/1_Meccanica/spettro_segnali.eps}
+\end{adjustbox}
+\caption{Andamento delle soluzioni e relativa risposta spettrale}
+\label{fig:1_spettro_segnali}
+\end{figure}
+
+Come si vede dalla trasformata di Fourier (\autoref{fig:1_spettro_segnali}), le soluzioni del sistema accoppiato contengono due frequenze di oscillazione ben distinte (\(\omega_{1}\) e \(\omega_{2}\)). A causa dell'interazione tra le due funzioni, entrambe le soluzioni \(y_{1}\) e \(y_{2}\) sono una combinazione di queste due frequenze, che sono differenti dal caso non interagente.

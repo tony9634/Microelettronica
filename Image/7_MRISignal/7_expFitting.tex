@@ -1,0 +1,25 @@
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$y$},
+    grid=major,
+    legend pos=north west
+]
+    % 1. Add the raw data points
+    \addplot[only marks, blue] table {
+        x   y
+        0   1.1
+        1   2.8
+        2   7.5
+        3   20.2
+        4   54.1
+    };
+    \addlegendentry{Data}
+
+    % 2. Add the exponential fit
+    % Note: we use log(y) for the regression
+    \addplot[red, thick, domain=0:4] {1.05 * exp(0.98 * x)};
+    \addlegendentry{Fit: $y = a e^{bx}$}
+    
+\end{axis}
+\end{tikzpicture}

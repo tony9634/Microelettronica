@@ -1,0 +1,76 @@
+
+\begin{tikzpicture}[
+  base/.style={very thick},
+  pulse/.style={very thick},
+  dur/.style={<->, thick, blue},
+  vfield/.style={blue, very thick, -Stealth},
+  lab/.style={font=\large}
+]
+
+%--------------------
+% Parametri
+%--------------------
+\def\H{1.4}   % altezza totale blocchi
+\def\h{0.7}   % H/2
+
+% Livelli (zero)
+\def\rf{4.2}
+\def\gz{2.6}  % (linea etichettata Gz(t) come in figura)
+\def\gx{0}
+
+%--------------------
+% Linee di base + etichette
+%--------------------
+\foreach \y/\lab in {
+  \rf/{$RF$},
+  \gz/{$G_z\!\left(t\right)$},
+  \gx/{$G_x\!\left(t\right)$}
+}{
+  \node[left,lab] at (-0.5,\y) {\lab};
+}
+
+%--------------------
+% RF pi/2
+%--------------------
+\draw[pulse]
+  (0,\rf) -- (2,\rf) -- (2,\rf+0.8) --
+  (4,\rf+0.8) -- (4,\rf) -- (15,\rf);
+
+\node[lab] at (3,\rf+1.4) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+%--------------------
+% Blocco Gy su linea Gz(t)
+%--------------------
+\draw[pulse] (0, \gz) -- (5,\gz)-- (5,\gz-\h) rectangle (7.8,\gz+\h) -- (7.8,\gz) -- (15,\gz);
+\node[left,lab] at (5,\gz+\h-0.15) {$G_y$};
+
+% Linee interne simmetriche ±
+\foreach \y in {-0.5,-0.25,0, 0.25,0.5} {
+  \draw (5,\gz+\y) -- (7.8,\gz+\y);
+}
+
+% Freccia verticale
+\draw[vfield] (6.4,\gz-\h-0.4) -- (6.4,\gz+\h+0.6);
+
+% Durata tau_y
+\draw[dur] (5,\gz-\h-0.6) -- (7.8,\gz-\h-0.6)
+  node[midway, below] {$\tau_y$};
+
+%--------------------
+% Gx(t) sistemato
+%--------------------
+
+% Lobo negativo e positivo
+\draw[pulse]
+  (0,\gx) -- (7,\gx) -- (7,\gx-1.0) -- (9,\gx-1.0) -- (9,\gx) -- (10.5,\gx) -- (10.5,\gx+1.0) -- (13.5,\gx+1.0) -- (13.5,\gx) -- (15,\gx);
+
+\node at (7,\gx+0.2) {$t_1$};
+\node at (9,\gx+0.2) {$t_2$};
+
+
+\node at (10.5,\gx-0.25) {$t_3$};
+\node at (13.5,\gx-0.25) {$t_4$};
+
+\node at (12.0,\gx+1.25) {$T_E$};
+
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+
+\begin{axis}[
+    axis lines=middle,
+    xlabel={$V$},
+    ylabel={$\gamma$},
+    xmin=0, xmax=8.8,
+    ymin=1, ymax=6,
+    xtick={1.6, 3.2, 4.8, 6.4, 8},
+    xticklabels={$0.2c$, $0.4c$, $0.6c$, $0.8c$, $c$},
+    ytick={1},
+    domain=0:7.99,
+    samples=200,
+    smooth,
+    width=11cm,
+    height=7cm,
+    axis line style={->},
+    tick style={black},
+]
+
+% Curva gamma
+\addplot[black, thick] {1/sqrt(1-(x/8)^2)};
+
+% Linea tratteggiata vicino a c
+\draw[dashed] (axis cs:7.99,0) -- (axis cs:7.99,10);
+
+\end{axis}
+
+\end{tikzpicture}

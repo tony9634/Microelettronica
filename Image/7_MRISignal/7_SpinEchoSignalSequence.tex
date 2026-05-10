@@ -1,0 +1,53 @@
+\begin{tikzpicture}[>=stealth, line width=1pt]
+
+    % --- GRAFICO 1: IMPULSI RF ---
+    \begin{scope}[shift={(0,7)}]
+        % Asse del Tempo
+        \draw[->] (-0.5,0) -- (12,0) node[below] {$t$};
+        \node[left, font=\large] at (-0.5, 0) {rf};
+        
+        % Impulso pi/2 a t=0 (Etichetta tra $)
+        \draw[] (0.5,0) rectangle (0.8,3) node[above] {$(\pi/2)_{x'}$};
+        \node[below] at (0.65, 0) {$0$};
+
+        % Impulso pi a t=4.5 (Etichetta tra $)
+        \draw[] (4.5,0) rectangle (5.1,4) node[above] {$\left(\pi\right)_{y'}$};
+        
+        % Indicatori Tau (Etichette tra $)
+        \draw[<->] (0.8, 2.5) -- node[above, font=\large] {$\tau$} (4.5, 2.5);
+        \draw[<->] (5.1, 2.5) -- node[above, font=\large] {$\tau$} (8.8, 2.5);
+        
+        % Etichetta Tempo di Eco (Tra $)
+        \node[below] at (8.8, 0) {$T_E$};
+    \end{scope}
+
+    % --- GRAFICO 2: SEGNALE DI LABORATORIO ---
+    \begin{scope}[shift={(0,0)}]
+        % Asse del Tempo
+        \draw[->] (-0.5,0) -- (12,0) node[below] {$t$};
+        \node[left, font=\large, align=right] at (-0.5, 0) {laboratory\\signal};
+        
+        % Segnale FID iniziale (decadimento T2*)
+        \draw[blue!70!black, thin] plot[domain=0.8:3.5, samples=200] 
+            (\x, {2.8*exp(-(\x-0.8)/0.6) * cos(50*(\x-0.8) r)});
+        % Etichetta corretta con $
+        \node[blue!70!black, right] at (1.5, 1) {$s_0\exp\!\left(-t/T_2^*\right)$};
+
+        % SPIN ECHO (se) centrato a TE
+        \def\TE{8.8}
+        \draw[blue!70!black, thin] plot[domain=6.5:11, samples=400] 
+            (\x, {0.75*exp(-abs(\x-\TE)/0.8) * cos(50*(\x-\TE) r)});
+
+        % Inviluppo T2 (Decadimento naturale) - Etichetta con tutti i $
+        \draw[red, thick, dashed] plot[domain=0.8:11, samples=100] 
+            (\x, {2.8*exp(-(\x-0.8)/6)});
+        \node[red, right] at (5, 1.8) {$s_0 \exp{\left(-t/T_2\right)}$};
+        
+        % Riferimenti temporali verticali
+        \draw[dotted, gray] (0.65, 0) -- (0.65, 6.5);
+        \draw[dotted, gray] (4.8, 0) -- (4.8, 7);
+        \draw[dotted, gray] (8.8, 0) -- (8.8, 6.5);
+        \draw[dotted, gray] (8.8, 7.1) -- (8.8, 9.5);
+    \end{scope}
+
+\end{tikzpicture}

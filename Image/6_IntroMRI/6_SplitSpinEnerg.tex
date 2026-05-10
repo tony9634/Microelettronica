@@ -1,0 +1,88 @@
+\begin{tikzpicture}[>=Stealth]
+
+\tikzset{
+  lvl/.style={very thick},
+  dashbranch/.style={thick, dashed}
+}
+
+\def\Xstart{-4+0.9}
+\def\Xbranch{0.2}
+\def\Xend{10.2}
+
+\def\Ymid{2.5}   % livello non perturbato
+\def\Yoff{3.5}   % splitting verticale
+
+
+% ================= SINISTRA =================
+\node at (-5,8.3) {\parbox{10cm}{\centering \Large\textbf{Assenza di CME \\ (Campo Magnetico Esterno)}}};
+
+% Sfera grigia
+\shade[ball color=gray!60] (-4,2.5) circle (0.9);
+
+% Freccia momento magnetico
+\draw[->, very thick, red] (-4,2.5) -- (-4.8,3.5);
+\node[red] at (-4.6,3.5) {$\vec{\mu}$};
+
+% ================= DESTRA =================
+\node at (7.2,8.3) {\parbox{10cm}{\centering \Large\textbf{Introduzione CME (Campo Magnetico Esterno) di valore $B_0$}}};
+
+% Linee di campo magnetico (campo globale)
+\foreach \x in {0.2, 1,1.8,2.6,3.4,4.2,5, 5.8} {
+    \draw[->, gray!50] (\x,-2.5) -- (\x,7.2);
+}
+% ---------- SPIN UP ----------
+\shade[ball color=red!70] (3,6) circle (0.8);
+\node[right] at (6,6.4) {\Large Livello energetico UP};
+
+% Momento magnetico UP
+\draw[->, very thick, red] (3,6) -- (4.2,4.3);
+\node[red] at (4,5) {$\vec{\mu}$};
+
+% Precessione UP
+\draw[thick] (3,4.4) ellipse (1.2 and 0.45);
+\draw[->, thick] (4.2,4.4) arc (0:-60:1.2 and 0.45);
+
+% B0 locale UP
+\draw[->, thick, blue] (3,3.5) -- (3,7.3);
+\node[blue] at (3,3.1) {$\vec{B}_0$};
+
+% ---------- SPIN DOWN ----------
+\shade[ball color=green!60] (3,-1) circle (0.8);
+\node[right] at (6.2,-1.6) {\Large Livello energetico DOWN};
+
+% Momento magnetico DOWN
+\draw[->, very thick, red] (3,-1) -- (4.2,0.55) node[midway, right] {$\vec{\mu}$};
+
+
+% Precessione DOWN
+\draw[very thick] (3,0.6) ellipse (1.2 and 0.45);
+\draw[->, very thick] (4.2,0.6) arc (0:-60:1.2 and 0.45);
+
+
+% B0 locale DOWN
+\draw[->, very thick, blue] (3,-2) -- (3,1.5);
+\node[blue, below] at (3,2.2) {$\vec{B}_0$};
+
+% ---------- LIVELLI ENERGETICI ----------
+% Split energetico ΔE
+\draw[<->, very thick] (7.5,6) -- (7.5,-1);
+\node[right] at (7.6,2.5)
+{\Large $\Delta E = \hbar\omega_0 = \gamma \hbar B_0$};
+
+% --- Livello iniziale degenero ---
+\draw[lvl] (\Xstart,\Ymid) -- (\Xbranch,\Ymid);
+
+% --- Rami tratteggiati (biforcazione) ---
+\draw[dashbranch]
+(\Xbranch,\Ymid) -- ($( \Xbranch,\Ymid ) + (1.6,\Yoff)$);
+
+\draw[dashbranch]
+(\Xbranch,\Ymid) -- ($( \Xbranch,\Ymid ) + (1.6,-\Yoff)$);
+
+% --- Livelli finali orizzontali ---
+\draw[lvl]
+($( \Xbranch,\Ymid ) + (1.6,\Yoff)$) -- (\Xend,\Ymid+\Yoff);
+
+\draw[lvl]
+($( \Xbranch,\Ymid ) + (1.6,-\Yoff)$) -- (\Xend,\Ymid-\Yoff);
+\end{tikzpicture}

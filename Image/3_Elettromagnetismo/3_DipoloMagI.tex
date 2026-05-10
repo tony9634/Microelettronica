@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.2]
+
+  % Campo magnetico uniforme B (verso +z)
+  \foreach \x in {-0.9,0.9} {
+    \foreach \y in {-0.9,0.9} {
+      \draw[->, blue, very thick]
+        (\x+0.6*\y,0.6*\y-0.5) -- (\x+0.6*\y,0.6*\y+3.2);
+    }
+  }
+  \node[blue] at (1.9,2.1) {$\vec{B}$};
+
+  % Corrente nella spira
+  \draw[->, thick]
+    (30:2 and 0.8)
+    arc[start angle=-30, end angle=350,
+        x radius=2, y radius=0.8] node[right] {$I$};
+
+  % Normale alla spira
+  \draw[->, green!60!black, thick]
+    (0,0.6) -- (0,2);
+  \node[green!60!black] at (0,2.2) {$\vec{n}$};
+
+  % Elemento infinitesimo ds
+  \draw[->, purple, very thick]
+    (-1.73,0.4) -- ++(0.1,-0.07) node[midway, left, yshift=-8pt] {$d\vec{s}$};
+\end{tikzpicture}

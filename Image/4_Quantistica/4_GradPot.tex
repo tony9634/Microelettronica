@@ -1,0 +1,23 @@
+\begin{tikzpicture}[line width=0.9pt]
+
+    % Assi
+    \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,3) node[above] {$V(x)$};
+
+    % Parametro del gradino
+    \def\V{2.2}
+
+    % Parte sinistra: V = 0
+    \draw[thick] (-4,0) -- (0,0);
+
+    % Parte destra: V = V0
+    \draw[thick] (0,\V) -- (4,\V);
+
+    % Linea verticale del gradino
+    \draw[thick] (0,0) -- (0,\V);
+
+    % Etichette
+    \node at (-2,0.3) {$V=0$};
+    \node at (2,\V+0.3) {$V_0$};
+
+\end{tikzpicture}

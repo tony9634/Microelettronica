@@ -1,0 +1,55 @@
+\begin{tikzpicture}[>=stealth, scale=1.2]
+
+    % --- Parametri ---
+    % Costante di decadimento T2 (regola la velocità di sparizione del segnale)
+    \def\Ttwo{4.0} 
+    % Costante di dephasing T2* (regola la larghezza del singolo pacchetto/FID)
+    \def\Tstar{0.3}
+
+    % --- Assi ---
+    \draw[->] (-0.5,0) -- (9.5,0) node[right] {$t$};
+    \draw[->] (-0.5,-3) -- (9.5,-3) node[right] {$t$};
+
+    \node[left] at (-0.6,0) {rf};
+    \node[left] at (-0.6,-3) {signal};
+
+    % --- Impulsi RF ---
+    % pi/2 pulse
+    \draw[thick] (0,0) -- (0,0.6) -- (0.3,0.6) -- (0.3,0);
+    \node[above] at (0.15,0.6) {$\pi/2$};
+    \node[below] at (0.15,-0.1) {$0$};
+
+    % pi pulses a tau, 3tau, 5tau, 7tau
+    \foreach \x/\label in {1.5/\tau, 3.5/3\tau, 5.5/5\tau, 7.5/7\tau} {
+        \draw[thick] (\x,0) -- (\x,0.9) -- (\x+0.3,0.9) -- (\x+0.3,0);
+        \node[above] at (\x+0.15,0.9) {$\pi$};
+        \node[below] at (\x+0.15,-0.1) {$\label$};
+    }
+
+    % Marcatori 2n*tau
+    \foreach \x/\label in {2.5/2\tau, 4.5/4\tau, 6.5/6\tau, 8.5/8\tau} {
+        \draw (\x, 0.1) -- (\x, -0.1);
+        \node[below] at (\x, -0.1) {$\label$};
+    }
+
+    % --- Segnale con Modulazione T2 ---
+    
+    % Inviluppo tratteggiato T2 (Superiore e Inferiore)
+    \draw[dashed, domain=0:9, samples=100] plot (\x, {2.5*exp(-\x/\Ttwo) - 3});
+    \draw[dashed, domain=0:9, samples=100] plot (\x, {-2.5*exp(-\x/\Ttwo) - 3});
+
+    % FID Iniziale (Modulato correttamente)
+    \draw[shift={(0.15,-3)}, domain=0:1, samples=100] 
+        plot (\x, {2.5*exp(-(0.15+\x)/\Ttwo)*exp(-\x/\Tstar)*cos(1800*\x)});
+
+    % Echi di Spin a 2tau, 4tau, 6tau, 8tau
+    % Ogni eco ha ampiezza A = S0 * exp(-t_centro / T2)
+    \foreach \center in {2.5, 4.5, 6.5, 8.5} {
+        \draw[shift={(\center,-3)}, domain=-0.9:0.9, samples=150] 
+            plot (\x, {2.5*exp(-\center/\Ttwo) * exp(-abs(\x)/\Tstar) * cos(1800*\x)});
+    }
+
+    % --- Annotazione ---
+    \draw[<-] (3.8, -2) -- (4.8, -1.6) node[right] {$s_0 \exp\!\left(-t/T_2\right)$};
+
+\end{tikzpicture}

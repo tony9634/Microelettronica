@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.2]
+    % Coordinate
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (2,0);
+    \coordinate (B) at (3,1);
+
+    % Vettori
+    \fill (O) circle (1pt);
+    \node[left] at (O) {$O$};
+    \draw[->, thick] (O) -- (A) node[midway, below] {$\vec{r}$};
+    \draw[->, thick] (A) -- (B) node[midway, above] {$\vec{F}$};
+
+    % Disegno dell'angolo tra i due vettori
+    \draw (A) -- ++(-0.5,0) coordinate (aux); % punto ausiliario per l'arco
+    \pic [draw, "$\theta$", angle radius=0.7cm] {angle = B--A--O};
+
+\end{tikzpicture}

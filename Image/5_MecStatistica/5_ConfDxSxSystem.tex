@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=stealth,thick]
+
+% --- Parametri estetici (modificabili) ---
+\def\xmin{-0.5}
+\def\xmax{7}
+\def\ymin{-0.8}
+\def\ymax{4}
+
+% --- Assi con frecce ---
+\draw[->] (\xmin,0) -- (\xmax,0);   % asse x
+\draw[->] (0,\ymin) -- (0,\ymax);   % asse y
+
+% --- Etichette degli assi ---
+\node[below,font=\bfseries] at (\xmax*1.15, -0.05) {Configurazioni};
+\node[rotate=0,above,font=\bfseries] at (-0.05, \ymax) {Percentuale};
+
+% --- Tacche e label percentuali su Y ---
+% Posizioni: 12.5% -> y=1 ; 37.5% -> y=3
+\draw (-0.15,1) -- (0.15,1);
+\draw (-0.15,3) -- (0.15,3);
+\node[left] at (-0.05,1) {\bfseries 12.5\%};
+\node[left] at (-0.05,3) {\bfseries 37.5\%};
+
+% --- Tacche e label sull'asse X ---
+\foreach \x/\lab in {1/SSS, 2.5/SSD, 4/SDD, 5.5/DDD}{
+  \draw (\x,0.1) -- (\x,-0.1);
+  \node[below,font=\bfseries\itshape] at (\x,-0.05) {\lab};
+}
+
+% --- Spezzata (trapezio) ---
+\draw (1,1) -- (2.5,3) -- (4,3) -- (5.5,1);
+
+% --- Puntini sui vertici ---
+\foreach \px/\py in {1/1, 2.5/3, 4/3, 5.5/1}{
+  \fill (\px,\py) circle (2.2pt);
+}
+
+\end{tikzpicture}

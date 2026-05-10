@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+\tikzstyle directed=[postaction={decorate,decoration={markings, % arrows on the field lines
+  mark=at position .1 with {\arrowreversed[scale=1.5]{stealth}},
+  mark=at position .9 with {\arrowreversed[scale=1.5]{stealth}}}}]
+\tikzstyle fLines=[thick,dashed, directed]
+\def\lmag{2}  % length of magnet
+\def\wmag{.5}  % thickness of magnet
+\def\nc{5}      % no. of lines = 2*\nc+1
+
+\begin{scope}[rotate=90]
+\coordinate (A) at (-\lmag/2,\wmag/2);
+\coordinate (B) at (\lmag/2,-\wmag/2);
+
+\draw[ultra thick, ->] (-2.5,0) -- (2.5, 0) node[above left]
+{$\vec{\mu}$};
+
+\shade[ball color=blue!30!white, opacity=1] (0,0) circle (1cm);
+   \foreach \x/\y in {
+      -0.5/0.3, 0.4/0.6, -0.2/-0.4,
+      0.6/-0.2
+    }{
+      \node[scale=0.8] at (\x,\y) {\small\bfseries +};
+    }
+    
+\foreach \r in {1,...,\nc}{
+\draw[fLines]($(A)-(0,0.5*\r*\wmag/\nc)$) arc(({270-asin(\lmag/(2*\r))}):({-90+asin(\lmag/(2*\r))}):\r);
+\draw[fLines]($(B)+(0,0.5*\r*\wmag/\nc)$) arc(({90-asin(\lmag/(2*\r))}):({-270+asin(\lmag/(2*\r))}):\r); }
+\draw[fLines] (-\lmag/2,0) -- ++(-6,0);
+\draw[fLines] (\lmag/2,0) ++(6,0)--(\lmag/2,0);
+\end{scope}
+
+
+\draw[->, very thick] (2,-0.5) arc[start angle=-20, end angle=200, x radius=2, y radius=0.5] node[below]{$\omega$};
+
+\end{tikzpicture}

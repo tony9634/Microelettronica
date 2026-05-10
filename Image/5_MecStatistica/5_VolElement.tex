@@ -1,0 +1,84 @@
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.0]
+  % ---------- COLORI & STILI ----------
+  \colorlet{axisblue}{blue!70!cyan}
+  \colorlet{arrblue}{blue!70}
+  \colorlet{cubeLeft}{black!60}   % lato sinistro
+  \colorlet{cubeRight}{black!75}  % lato destro
+  \colorlet{cubeTop}{black!35}    % top
+  \colorlet{cubeFront}{black!70}  % faccia frontale
+  \colorlet{cubeBottom}{black!80} % parte bassa/triangolo visibile
+
+\tikzset{
+  arrow/.style={-{Latex}},               % punta Latex di default
+  arrblue/.style={draw=blue},            % tratto blu
+  axis/.style={arrow, line width=1.8pt}, % ora 'arrow' è noto
+  Varr/.style={arrblue, -{Latex[length=3.5mm,width=2mm]}, line width=1.6pt},
+  edge/.style={draw=black, line width=0.8pt},
+}
+
+
+  % ---------- ASSI ----------
+  \coordinate (O) at (0,0);
+  \coordinate (X) at (-3.2,-1.9);
+  \coordinate (Y) at (10,0);
+  \coordinate (Z) at (0,7.5);
+  \draw[axis] (O) -- (X) node[below left, xshift=-2pt, yshift=-1pt, black] {\Large $x$};
+  \draw[axis] (O) -- (Y) node[right, xshift=2pt, black] {\Large $y$};
+  \draw[axis] (O) -- (Z) node[above, yshift=2pt, black] {\Large $z$};
+
+  % ---------- DIREZIONI PROIEZIONE ----------
+  \coordinate (ey) at (1,0);             % verso y (destra)
+  \coordinate (ex) at (-0.78,-0.52);     % verso x (giù/sinistra)
+  \coordinate (ez) at (0,1);             % verso z (su)
+
+  % ---------- DIMENSIONI CUBO ----------
+  \def\a{2.4}  % y
+  \def\b{1.8}  % x
+  \def\h{2.4}  % z
+
+  % ---------- POSIZIONE DEL CUBO (NON ALL'ORIGINE) ----------
+  \coordinate (Ccube) at ($(O) + 4.0*(ey) + 0.6*(ez)$);
+  \coordinate (B)  at ($(Ccube) + (0.10,-0.02)$); % piccolo offset
+
+  % ---------- VERTICI ----------
+\coordinate (v0) at (B);
+\coordinate (v1) at ($(B)+\a*(ey)$);
+\coordinate (v2) at ($(B)+\a*(ey)+\b*(ex)$);
+\coordinate (v3) at ($(B)+\b*(ex)$);
+\coordinate (u0) at ($(v0)+\h*(ez)$);
+\coordinate (u1) at ($(v1)+\h*(ez)$);
+\coordinate (u2) at ($(v2)+\h*(ez)$);
+\coordinate (u3) at ($(v3)+\h*(ez)$);
+
+% === FACCE laterali + top ===
+% TOP (più chiara)
+\fill[black!25] (u0) -- (u1) -- (u2) -- (u3) -- cycle;   % top
+
+% LATO SINISTRO (medio, leggermente più chiaro del destro se la luce cade un po' da sinistra)
+\fill[black!55] (v3) -- (v0) -- (u0) -- (u3) -- cycle;    % sinistra
+
+% LATO DESTRO (medio-scuro)
+\fill[black!65] (v1) -- (v2) -- (u2) -- (u1) -- cycle;    % destra
+
+% FRONTE (più scura tra le visibili)
+\fill[black!80] (v0) -- (v1) -- (u1) -- (u0) -- cycle;    % fronte inferiore/anteriore
+
+% BASE/RETRO (se visibile, di solito la più scura)
+\fill[black!85] (v0) -- (v1) -- (v2) -- (v3) -- cycle;    % base/retro
+
+% === CONTORNI ===
+\draw[black, line width=0.8pt] (v0)--(v1)--(v2)--(v3)--cycle;
+\draw[black, line width=0.8pt] (u0)--(u1)--(u2)--(u3)--cycle;
+\draw[black, line width=0.8pt] (v0)--(u0) (v1)--(u1) (v2)--(u2) (v3)--(u3);
+
+
+
+  % ---------- FRECCE VERTICALI (B0) ----------
+  \coordinate (fA) at ($(u3)!0.32!(u1)$);
+  \coordinate (fB) at ($(u3)!0.58!(u1)$);
+  \coordinate (fC) at ($(u1)!0.82!(u2)$);
+  \draw[Varr] ($(fA)+(0,0.25)$) -- ($(fA)+(0,1.95)$);
+  \draw[Varr] ($(fB)+(0,0.25)$) -- ($(fB)+(0,1.95)$);
+  \draw[Varr] ($(fC)+(0,0.25)$) -- ($(fC)+(0,1.95)$);
+  \node[black, font=\Large\bfseries] at ($(fB)+(-0.5,1.45)$) {$B_0$};
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+    >=stealth, 
+    arrow_blue/.style={blue!80!black, thick, ->},
+    arrow_black/.style={thick, ->},
+    node_num/.style={circle, draw, inner sep=1pt, font=\small, fill=white}
+]
+
+    % --- Asse Orizzontale ---
+    \draw[thick, ->] (-5,0) -- (5,0) node[below] {$k_z$};
+
+    % --- Linee tratteggiate verticali ---
+    \draw[blue!80!black, dashed] (-3,0) -- (-3,2.5);
+    \draw[blue!80!black, dashed] (0,0) -- (0,1);
+    \draw[blue!80!black, dashed] (3,0) -- (3,2.5);
+
+    % --- Etichette sull'asse ---
+    \node[below=2pt] at (-3,0) {$-k_{min}$};
+    \node[below=2pt] at (0,0) {$0$};
+    \node[below=2pt] at (3,0) {$k_{max}$};
+
+    % --- Percorso 1 (In basso a destra) ---
+    \draw[arrow_blue] (0,1) -- (3,1);
+    \node[node_num] at (1.5,1.3) {1};
+
+    % --- Percorso 3 (In mezzo) ---
+    \draw[arrow_blue] (-3,2.5) -- (3,2.5);
+    \node[node_num] at (1.5,2.8) {3};
+
+    % --- Percorso 2 (Arco superiore) ---
+    % Disegna una linea verticale e poi un arco con freccia
+    \draw[thick] (3,1) -- (3,3); % Connessione verticale da 1
+    \draw[arrow_black] (3,3) .. controls (3,4.5) and (-3,4.5) .. (-3,2.5);
+    \node[node_num] at (0,4.5) {2};
+
+\end{tikzpicture}

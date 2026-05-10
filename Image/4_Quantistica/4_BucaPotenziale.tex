@@ -1,0 +1,49 @@
+\begin{tikzpicture}[line width=0.8pt]
+
+    % --- Parametri della buca ---
+    \def\depth{2}       % profondità (non usata come tale, ma per la buca)
+    \def\width{3}       % larghezza della buca
+    \def\horiz{1.5}     % lunghezza delle linee orizzontali esterne (ridotta per gli assi)
+    \def\asseXlunghezza{\width+\horiz+0.5} % Lunghezza dell'asse x
+    \def\asseVlunghezza{\depth+0.5}       % Lunghezza dell'asse V (verticale)
+
+    % --- Assi Cartesiani ---
+    
+    % Asse Orizzontale (x) con freccia
+    \draw[->] (-\horiz, -3) -- (\asseXlunghezza, -3) node[right] {$x$};
+    
+    % Asse Verticale (V(x)) con freccia (parte superiore)
+    \draw[->] (0, -3) -- (0, \asseVlunghezza) node[above] {$V(x)$};
+    
+    % Origine (0,0) - Ticked
+    \node[below left] at (0,-3) {$0$};
+
+    % --- Buca di Potenziale ---
+
+    % Linea orizzontale sinistra (V=0) - Già inclusa nell'asse, ma la prolunghiamo leggermente
+    \draw[line width=0.8pt] (-\horiz,0) -- (0,0); % Assicuriamo il tratto fino a 0
+
+    % Buca verticale (V=\infty)
+    \draw[line width=1.5pt] (0,0) -- (0,-\depth);
+    \draw[line width=1.5pt] (\width,0) -- (\width,-\depth);
+    
+    % Fondo della buca (V=0)
+    \draw[line width=0.8pt] (0,-\depth) -- (\width,-\depth);
+
+    % Linea orizzontale destra (V=0)
+    \draw[line width=0.8pt] (\width,0) -- (\width+\horiz,0);
+
+    % --- Etichette ---
+    
+    % Larghezza della buca 'a' (aggiunta tick su x)
+    \draw[dashed, thick] (3, -3) -- (3, -2);
+    \node[below] at (\width, -3) {${x=a}$}; 
+    
+    % Potenziale infinito
+    \node at (-\horiz*0.6, 0.4) {$V\to\infty$};
+    \node at (\width+\horiz*0.6, 0.4) {$V\to\infty$};
+    
+    % Etichetta Potenziale zero (opzionale, per chiarezza)
+    \node[below right] at (\width/3, -\depth*0.7) {$V=V_0$};
+    
+\end{tikzpicture}

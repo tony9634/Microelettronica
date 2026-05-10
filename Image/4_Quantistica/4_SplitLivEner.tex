@@ -1,0 +1,36 @@
+\begin{tikzpicture}[line cap=round]
+
+% --- Parametri per posizionamento (nomi sicuri, niente \x) ---
+\def\Xstart{0.0}     % inizio della linea En
+\def\Xbranch{4.0}    % punto in cui parte la biforcazione
+\def\Xend{8.2}       % fine dei livelli scissi
+\def\Ymid{0.0}       % quota del livello En
+\def\Yoff{1.4}       % offset verticale dei due livelli scissi
+
+% Spessori e stili
+\tikzset{
+  lvl/.style={black, thick},
+  dashbranch/.style={black, thick, dashed}
+}
+
+% --- Livello iniziale En ---
+% linea orizzontale iniziale
+\draw[lvl] (\Xstart,\Ymid) -- (\Xbranch,\Ymid);
+% etichetta En (in corsivo matematico a sinistra)
+\node[anchor=east] at (\Xstart-0.4,\Ymid) {$E_n$};
+
+% --- Rami tratteggiati (biforcazione) ---
+\draw[dashbranch] (\Xbranch,\Ymid) -- ($( \Xbranch,\Ymid ) + (1.6,\Yoff)$);   % ramo verso alto
+\draw[dashbranch] (\Xbranch,\Ymid) -- ($( \Xbranch,\Ymid ) + (1.6,-\Yoff)$);  % ramo verso basso
+
+% --- Livelli finali orizzontali ---
+\draw[lvl] ($( \Xbranch,\Ymid ) + (1.6,\Yoff)$) -- (\Xend,\Ymid+\Yoff);   % livello alto
+\draw[lvl] ($( \Xbranch,\Ymid ) + (1.6,-\Yoff)$) -- (\Xend,\Ymid-\Yoff);  % livello basso
+
+% --- Etichette dei livelli scissi ---
+\node[anchor=west] at (\Xend+0.2,\Ymid+\Yoff)
+  {$E_n + \dfrac{\gamma B \hbar}{2}$};
+\node[anchor=west] at (\Xend+0.2,\Ymid-\Yoff)
+  {$E_n - \dfrac{\gamma B \hbar}{2}$};
+
+\end{tikzpicture}

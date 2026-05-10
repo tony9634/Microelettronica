@@ -1,0 +1,70 @@
+\begin{tikzpicture}[x=1cm, y=1cm, line width=1pt, >=stealth]
+
+  % --- COORDINATE TEMPORALI ---
+  \def\xStart{0}
+  \def\xRFs{1.5} \def\xRFe{3} 
+  \def\xTzero{2.25} 
+  
+  \def\xTone{5}      % Posticipato (era 4.5)
+  \def\xTtwo{7}      % Durata de-fase aumentata (era 6)
+  
+  \def\xTthree{9.5}  % Più spazio tra i gradienti (era 7.5)
+  \def\xTe{11.5}     % Tempo di Eco ricalibrato (era 9)
+  \def\xTfour{13.5}  % Durata re-fase aumentata (era 11)
+  
+  \def\xEnd{16}      % Fine asse (era 13.5)
+
+  % --- LIVELLI VERTICALI ---
+  \def\yRF{9}
+  \def\yGz{6}
+  \def\yk{3.3}
+  \def\yPhi{0}
+
+  % --- TRACCIA RF ---
+  \node[anchor=east] at (-0.2, \yRF) {$RF$};
+  \draw (\xStart, \yRF) -- (\xRFs, \yRF) -- (\xRFs, \yRF+1) -- (\xRFe, \yRF+1) -- (\xRFe, \yRF) -- (\xEnd, \yRF);
+  \node[above] at (\xTzero, \yRF+1) { $\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+  % --- TRACCIA Gz(t) ---
+  \node[anchor=east] at (-0.2, \yGz) {$G_z\!\left(t\right)$};
+  \draw (\xStart, \yGz) -- (\xTone, \yGz) 
+        -- (\xTone, \yGz-1) node[below left] {$-G_z$} -- (\xTtwo, \yGz-1) -- (\xTtwo, \yGz) 
+        -- (\xTthree, \yGz) node[above left, yshift=20pt] {$G_z$}
+        -- (\xTthree, \yGz+1) -- (\xTfour, \yGz+1) -- (\xTfour, \yGz) 
+        -- (\xEnd, \yGz);
+  
+  \node[above] at (\xTone, \yGz) {$t_1$};
+  \node[above] at (\xTtwo, \yGz) {$t_2$};
+  \node[below left] at (\xTthree, \yGz) {$t_3$};
+  \node[below right] at (\xTfour, \yGz) {$t_4$};
+
+  % --- TRACCIA k ---
+  \node[anchor=east] at (-0.2, \yk) {\textbf{$k$}};
+  \draw (\xStart, \yk) -- (\xTone, \yk) -- (\xTtwo, \yk-1) -- (\xTthree, \yk-1) -- (\xTfour, \yk+1) -- (\xEnd, \yk+1);
+  
+  % Formule k
+  \node[above] at (\xTzero, \yk) {0};
+  \node[below left] at (\xTone+2.2, \yk+1) {$- \dfrac{\gamma}{2\pi}G_z \left(t-t_1\right)$};
+  \node[below] at (\xTtwo+1.1, \yk-1) {$-\dfrac{\gamma}{2\pi} G_z \left(t_2-t_1\right)$};
+  \node[below right] at (\xTthree+2, \yk-0.2) {$\dfrac{\gamma}{2\pi} G_z \left(t-t_3\right) - \dfrac{\gamma}{2\pi} G_z \left(t_2-t_1\right)$};
+
+  % --- TRACCIA FASI (phi) ---
+  \node[anchor=east] at (-0.2, \yPhi) {\textbf{$\phi$}};
+  \draw (\xStart, \yPhi) -- (\xTone, \yPhi);
+  
+  % Ventaglio delle fasi
+  \foreach \slope in {0.8, 0.4, -0.4, -0.8} {
+    \def\offTwo{\slope*1.5} % Accumulo tra t1 e t2
+    \draw (\xTone, \yPhi) -- (\xTtwo, \yPhi+\offTwo) -- (\xTthree, \yPhi+\offTwo) 
+          -- (\xTe, \yPhi) -- (\xTfour, \yPhi-\offTwo*0.6) -- (\xEnd, \yPhi-\offTwo*0.6);
+  }
+
+  % --- LINEE TRATTEGGIATE E TE ---
+  \draw[dashed, thin] (\xTzero, \yRF+1) -- (\xTzero, \yGz-0.2) node[below] {$t_0$};
+  \draw[dashed, thin] (\xTone, \yGz) -- (\xTone, \yPhi);
+  \draw[dashed, thin] (\xTtwo, \yGz) -- (\xTtwo, \yPhi-1.5);
+  \draw[dashed, thin] (\xTthree, \yGz+1) -- (\xTthree, \yPhi-1.5);
+  \draw[dashed, thin] (\xTe, \yGz+1) -- (\xTe, \yPhi-0.5) node[below right] {$T_E$};
+  \draw[dashed, thin] (\xTfour, \yGz+1) -- (\xTfour, \yPhi-1.5);
+
+\end{tikzpicture}

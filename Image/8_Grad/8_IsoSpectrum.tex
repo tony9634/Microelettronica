@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+
+  % Parametri della funzione Gaussiana e intervalli degli assi
+  \def\xmin{-3}
+  \def\xmax{15}
+  \def\ymin{-0.5}
+  \def\ymax{6.0}
+  \def\wzero{9.5}    % Posizione di omega_0 sull'asse x
+  \def\amplitude{4.5} % Altezza del picco
+  \def\sigma{0.7}    % Larghezza del picco
+
+  % Disegno degli assi coordinati
+  \draw[->] (\xmin, 0) -- (\xmax, 0) node[below] {$\omega$}; % Asse x
+  \draw[->] (0, \ymin) -- (0, \ymax); % Asse y
+
+  % Aggiunta dei marcatori di tacca (piccoli e fitti)
+  \foreach \x in {-2,-1,0,...,14}
+    \draw (\x, 0.07) -- (\x, -0.07);
+  \foreach \y in {0,1,...,5}
+    \draw (0.07, \y) -- (-0.07, \y);
+
+  % Disegno della curva della funzione Gaussiana, a tratti per le code piatte
+  % Curva principale
+  \draw[color=purple, thick, smooth, samples=200, domain=5:14] plot (\x, {\amplitude * exp(-((\x-\wzero)/\sigma)^2 / 2)});
+  % Code piatte orizzontali
+  \draw[color=purple, thick] (\xmin, 0) -- (5, 0);
+  \draw[color=purple, thick] (14, 0) -- (\xmax, 0);
+
+  % Etichettatura di omega_0 sotto il picco
+  \node at (\wzero, -0.15) [anchor=north, font=\Large] {\(\omega_0\)};
+
+\end{tikzpicture}

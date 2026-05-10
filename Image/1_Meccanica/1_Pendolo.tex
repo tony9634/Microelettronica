@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=3, thick, >=stealth]
+
+% --- Parametri ---
+\coordinate (B) at (0,-1);
+\coordinate (O) at (0,0);
+\def\L{2}
+\def\ang{35}
+
+% --- Massa ---
+\coordinate (M) at (\ang:-\L);
+
+% --- Linea verticale di riferimento ---
+\draw[dashed, gray] (O) -- (0,-\L-0.3) node[below] {Verticale};
+
+% --- Filo del pendolo ---
+\draw[black] (O) -- (M) node[midway, right=2pt] {$L$};
+
+% --- Massa ---
+\filldraw[fill=gray!30] (M) circle (0.08) node[right=5pt] {$m$};
+
+% --- Angolo θ ---
+\pic [draw, "$\theta$", angle radius=1cm] {angle = M--O--B};
+
+% --- Forze ---
+\draw[->, blue, thick] (M) -- ++(\ang:0.7) node[above right=-1pt and -6pt] {$\vec{T}$};
+\draw[->, red!80!black, thick] (M) -- ++(270:0.9) node[right] {$\vec{P}=m\vec{g}$};
+\draw[->, red!60!black, thick] (M) -- ++(\ang-90:0.7)
+  node[below right=-15pt and 1pt] {$\vec{P_r}=mg\cos\theta$};
+\draw[->, red!60!black, thick] (M) -- ++(\ang-180:0.4)
+  node[above left=2pt and -2pt] {$\vec{P_t}=mg\sin\theta$};
+
+\coordinate (Pr) at ($(M)+(\ang-90:0.7)$);
+\coordinate (P)  at ($(M)+(0,-0.9)$);
+\pic [draw, "$\theta$", angle radius=1cm] {angle = P--M--Pr};
+
+\fill (O) circle (0.04);
+
+\end{tikzpicture}

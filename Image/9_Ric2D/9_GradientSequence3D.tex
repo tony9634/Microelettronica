@@ -1,0 +1,81 @@
+\begin{tikzpicture}[
+    xscale=1.2,
+    yscale=1,
+    pulse/.style={very thick},
+    brace/.style={decorate,decoration={brace,amplitude=4pt}},
+]
+
+%--------------------
+% Livelli verticali
+%--------------------
+\def\rf{4.5}
+\def\gz{3}
+\def\gy{1.5}
+\def\gx{0}
+
+%--------------------
+% Assi temporali
+%--------------------
+\foreach \y/\label in {
+  \rf/{$RF$},
+  \gz/{$G_z\!\left(t\right)$},
+  \gy/{$G_y\!\left(t\right)$},
+  \gx/{$G_x\!\left(t\right)$}
+}{
+
+  \node[left] at (-0.3,\y) {\label};
+}
+
+%--------------------
+% Impulso RF pi/2
+%--------------------
+\draw[pulse]
+  (0,\rf) -- (2,{\rf}) -- (2,{\rf+0.6}) --
+  (4,{\rf+0.6}) -- (4,{\rf})  -- (14, \rf);
+
+\node at (3,{\rf+1.2}) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+% Linea tratteggiata t0
+\draw[densely dotted, thick] (3,0) -- (3,{\rf+0.6});
+\node[below] at (3,-0.2) {$t_0$};
+
+%--------------------
+% Gradiente Gz
+%--------------------
+\draw[pulse]
+  (0,\gz) -- (5,\gz) -- (5,{\gz+0.6}) --
+  (7,{\gz+0.6}) -- (7,\gz) -- (14, \gz);
+
+\node[left] at (5,{\gz+0.7}) {$G_z$};
+
+\draw[<->, thick, blue]
+  (5,\gz-0.15) -- (7,\gz-0.15)
+  node[midway,yshift=-8pt] {$\tau_z$};
+
+%--------------------
+% Gradiente Gy
+%--------------------
+\draw[pulse]
+  (0, \gy) -- (5,\gy) -- (5,{\gy+0.6}) --
+  (8,{\gy+0.6}) -- (8,\gy) -- (14, \gy);
+
+\node[left] at (5,{\gy+0.7}) {$G_y$};
+
+\draw[<->, thick, blue]
+  (5,\gy-0.15) -- (8,\gy-0.15)
+  node[midway,yshift=-8pt] {$\tau_y$};
+
+%--------------------
+% Gradiente Gx
+%--------------------
+\draw[pulse]
+  (0,\gx) -- (8,\gx) -- (8,{\gx+0.6}) --
+  (12,{\gx+0.6}) -- (12,\gx) -- (14, \gx);
+
+\node[left] at (8,{\gx+0.7}) {$G_x$};
+
+\draw[<->, thick, blue]
+  (8,\gx-0.15) -- (12,\gx-0.15)
+  node[midway,yshift=-8pt] {$\tau_x$};
+
+\end{tikzpicture}

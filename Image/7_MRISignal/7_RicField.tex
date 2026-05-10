@@ -1,0 +1,88 @@
+\begin{tikzpicture}[
+    scale=1.2,
+    >=Latex,
+    axis/.style={->, thick, black},
+    vec/.style={->, very thick, red},
+]
+
+% Assi
+\draw[axis] (0,0,0) -- (4,0,0) node[below left] {$x$};
+\draw[axis] (0,0,0) -- (0,4,0) node[right] {$y$};
+\draw[axis] (0,0,0) -- (0,0,4) node[above] {$z$};
+
+% Parametri cubo
+\def\cx{2.2}
+\def\cy{2}
+\def\cz{0.8}
+\def\l{1.5}
+
+% Vertici
+\coordinate (A) at (\cx,\cy,\cz);
+\coordinate (B) at (\cx+\l,\cy,\cz);
+\coordinate (C) at (\cx+\l,\cy+\l,\cz);
+\coordinate (D) at (\cx,\cy+\l,\cz);
+
+\coordinate (A1) at (\cx,\cy,\cz+\l);
+\coordinate (B1) at (\cx+\l,\cy,\cz+\l);
+\coordinate (C1) at (\cx+\l,\cy+\l,\cz+\l);
+\coordinate (D1) at (\cx,\cy+\l,\cz+\l);
+
+% --- CUBO CON SHADING MIGLIORATO ---
+
+% Faccia superiore (più chiara)
+\fill[
+    shading=flat,
+    top color=gray!25,
+    bottom color=gray!45
+] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+
+% Faccia destra (media)
+\fill[
+    shading=flat,
+    top color=gray!40,
+    bottom color=gray!65
+] (B) -- (C) -- (C1) -- (B1) -- cycle;
+
+% Faccia frontale (più scura)
+\fill[
+    shading=flat,
+    top color=gray!55,
+    bottom color=gray!80
+] (A) -- (B) -- (B1) -- (A1) -- cycle;
+
+% Bordi sopra lo shading
+\draw[black] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[black] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+\draw[black] (A) -- (A1);
+\draw[black] (B) -- (B1);
+\draw[black] (C) -- (C1);
+\draw[black] (D) -- (D1);
+
+\node at ($(A)!0.5!(C1)+(0.1, 0.1)$) {$V'$};
+
+% Punto r'
+\coordinate (Rp) at ($(A)!0.4!(C1)$);
+
+% Superficie S
+\begin{scope}[shift={(5,2,1.5)}]
+    % Ellisse con due frecce aderenti al tracciato
+    \draw[thick,
+          postaction={decorate},
+          decoration={
+            markings,
+            % posizioni lungo la curva [0..1]
+            mark=at position 0.20 with {\arrow{stealth}},
+            mark=at position 0.70 with {\arrow{stealth}}
+          }
+    ] (1,0) ellipse (0.8 and 2);
+
+    \node at (1.3,1) {$S$};
+    \coordinate (Rs) at (0,0,0);
+    \node at (2.3, 1) {$I = \SI{1}{\ampere}$};
+\end{scope}
+
+% Vettori
+\draw[vec] (Rp) -- (2,5,2) node[midway, above left, xshift=-8pt] {$\vec{M}$};
+\draw[vec] (6,2,1.5) -- (2,1.2,-1) node[midway, below] {$\vec{B}_\mathrm{ric}$};
+
+\end{tikzpicture}

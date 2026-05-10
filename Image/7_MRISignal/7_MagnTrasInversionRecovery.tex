@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=stealth, scale=1.2]
+
+    % --- Parametri Fisici ---
+    \def\Mzero{4.0}  % Valore di M0
+    \def\Tone{3.5}   % Costante di tempo T1
+    \def\TImax{10}   % Limite asse TI
+
+    % --- Assi ---
+    \draw[->] (0,0) -- (\TImax+0.5,0) node[right] {$T_I$};
+    \draw[->] (0,0) -- (0,\Mzero+1) node[left] {$M_\perp(T_I)$};
+
+    % --- Etichette Assi ---
+    \draw (2pt,\Mzero) -- (-2pt,\Mzero) node[left] {$M_0$};
+    
+    % Calcolo del punto di nullo: TI = T1 * ln(2)
+    \def\NullPoint{2.426} % 3.5 * ln(2)
+    \draw (\NullPoint, 2pt) -- (\NullPoint, -2pt) node[below] {$T_1 \log 2$};
+
+    % --- Plot della Funzione Magnitudo ---
+    % L'equazione è |M0 * (1 - 2*exp(-TI/T1))|
+    % Usiamo due segmenti per gestire graficamente il valore assoluto in modo pulito
+    
+    % 1. Parte decrescente (da TI=0 a TI=T1*ln2)
+    \draw[thick, domain=0:\NullPoint, samples=100] 
+        plot (\x, {abs(\Mzero * (1 - 2*exp(-\x/\Tone)))});
+        
+    % 2. Parte crescente (da TI=T1*ln2 in poi) - Tratteggiata come nell'originale
+    \draw[thick, domain=\NullPoint:\TImax, samples=100] 
+        plot (\x, {\Mzero * (1 - 2*exp(-\x/\Tone))});
+
+    % --- Annotazione Equazione ---
+    \node[anchor=west] at (4.1, 1.4) {$M_{\perp} \propto \left| 1 - 2e^{-T_I/T_1} \right|$};
+
+\end{tikzpicture}

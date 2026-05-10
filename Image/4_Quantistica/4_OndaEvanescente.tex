@@ -1,0 +1,56 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+
+% --- Parametri disegno ---
+\def\xmin{-8} % limite sinistro
+\def\xmax{ 8} % limite destro
+\def\stepx{0} % posizione del gradino (x=0)
+\def\Vh{3.4}% altezza del gradino
+\def\baseline{-1.2}% livello di riferimento in basso
+
+% --- Potenziale a gradino V(x) ---
+% Regione I: V=0 (solo linea orizzontale sottile per riferimento)
+\draw[line width=1.0pt] (\xmin,0) -- (\stepx,0);
+% Salto del potenziale a x=0
+\draw[line width=1.2pt] (\stepx,0) -- (\stepx,\Vh);
+% Regione II: V=V0
+\draw[line width=1.2pt] (\stepx,\Vh) -- (\xmax,\Vh);
+
+% Etichetta V0
+\node[scale=1.2,blue!50!black] at (0.7,\Vh+0.45) {$V_0$};
+
+% --- Onde in Regione I (x<0) ---
+% Onda incidente: A e^{-ikx} ~ sinusoide che viaggia verso +x
+
+\draw[blue, ->, ultra thick, decorate, 
+      decoration={snake, amplitude=2mm, segment length=10mm}] 
+      (-2.5,0.7) -- (-0.5,0.7);
+    
+\node[blue] at (-1.8,1.18) {Onda incidente};
+
+% Onda riflessa: B e^{+ikx} ~ sinusoide che viaggia verso -x
+\draw[red!70!black, ->, ultra thick, decorate, 
+      decoration={snake, amplitude=2mm, segment length=10mm}] 
+      (-0.5,2.2) -- (-2.5,2.2);
+\node[red!70!black] at (-1.5,2.75) {Onda riflessa};
+
+% --- Linee guida regione e asse x ---
+\draw[->,gray!70] (\xmin,0) -- (\xmax,0) node[below right] {$x$};
+\node[gray!60] at (-6.5,\Vh+0.3) {Regione I};
+\node[gray!60] at ( 5.2,\Vh+0.3) {Regione II};
+
+% Punto del gradino
+\fill[black] (\stepx,0) circle (1.3pt);
+
+% --- Onda evanescente (decadimento esponenziale) in Regione II (x>0) ---
+% psi(x) ~ C e^{-kappa x}, con kappa = sqrt{2m(V0 - E)}/hbar. Qui è illustrativa.
+\begin{scope}
+% Parametri stilistici dell'esponenziale
+\def\A{2.2}% ampiezza iniziale
+\def\kap{0.6}% tasso di decadimento (solo grafico)
+\draw[thick,teal!70!black,domain=\stepx:\xmax,samples=300]
+plot (\x,{\A*exp(-\kap*(\x-\stepx))});
+% freccia che indica penetrazione/decadimento
+
+\end{scope}
+\node[teal!70!black] at (4.8,2.05) {Decadimento esponenziale (onda evanescente)};
+\end{tikzpicture}

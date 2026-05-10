@@ -1,0 +1,36 @@
+\begin{tikzpicture}
+    \begin{axis}[
+        view={120}{30}, 
+        axis lines=center,
+        width=10cm, height=10cm,
+        xtick=\empty, ytick=\empty, ztick=\empty,
+        xlabel={$x$}, ylabel={$y$}, zlabel={$z$},
+        xmin=0, xmax=1.2,
+        ymin=0, ymax=1.2,
+        zmin=0, zmax=1.5,
+        axis line style={-latex},
+    ]
+        
+        \addplot3[
+            thick,
+            black,
+            domain=0:5, 
+            samples=600,
+            samples y=0,
+            % --- Configurazione Frecce Multiple ---
+            postaction={decorate, decoration={
+                markings,
+                mark=at position 0.15 with {\arrow{stealth}},
+                mark=at position 0.45 with {\arrow{stealth}},
+                mark=at position 0.75 with {\arrow{stealth}},
+                mark=at position 1.00 with {\arrow{stealth}}
+            }}
+            % --------------------------------------
+        ] (
+            {exp(-x) * cos(deg(1*pi*x))}, 
+            {exp(-x) * sin(deg(1*pi*x))}, 
+            {1 - exp(-x)}
+        );
+        
+    \end{axis}
+\end{tikzpicture}

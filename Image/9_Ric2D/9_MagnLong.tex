@@ -1,0 +1,38 @@
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    axis line style={very thick, ->},
+    xmin=0, xmax=5,
+    ymin=0, ymax=1.1,
+    ticks=none,
+    xlabel={$t$},
+    ylabel={$M_z$},
+    xlabel style={at={(axis description cs:1.0,0.02)},anchor=west},
+    ylabel style={at={(axis description cs:0.02,1)},anchor=south},
+    width=10cm,
+    height=7cm,
+    clip=false
+]
+
+% Curva Mz(t) = M0*(1 - exp(-t/T1))
+\addplot[
+    domain=0:5,
+    samples=200,
+    very thick,
+    color=black
+]
+{1 - exp(-x)};
+
+% Linea orizzontale M0
+\addplot[
+    dashed,
+    thick,
+    color=black
+]
+coordinates {(0,1) (5,1)};
+
+% Etichetta M0
+\node[left] at (axis cs:0,1) {$M_0$};
+
+\end{axis}
+\end{tikzpicture}

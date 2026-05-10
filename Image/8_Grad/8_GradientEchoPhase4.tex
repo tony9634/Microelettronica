@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+
+% --- MACRO PER IL CILINDRO ---
+\newcommand{\drawCylinder}[1]{
+    \begin{scope}[shift={#1}]
+        \draw[thick] (0,-1) -- (0,1); % asse centrale
+        \draw[fill=white] (-0.3,-0.7) arc (180:360:0.3 and 0.1) -- (0.3,0.7) arc (0:180:0.3 and 0.1) -- cycle;
+        \draw (0,0.7) ellipse (0.3 and 0.1);
+        \draw[dashed] (-0.3,-0.7) arc (180:0:0.3 and 0.1);
+    \end{scope}
+}
+
+% --- MACRO PER GLI ASSI VETTORIALI ---
+\newcommand{\drawVectorAxes}[1]{
+    \begin{scope}[shift={#1}, scale=0.8]
+        \draw[->] (0,0) -- (1,0);
+        \draw[->] (0,0) -- (0,1);
+        \draw[->] (0,0) -- (-0.5,-0.4);
+    \end{scope}
+}
+
+    % Gradiente opposto
+    \draw[thick] (-1.4,2.2) -- (-0.9,-0.2) node[below] {$\Delta B\!\left(z\right) = Gz$};    
+    \draw[->, dashed] (-0.8,0) -- (-0.8,2.2) node[above] {$B_0$};
+    \draw[->] (-0.1,0) -- (-0.1,2.2) node[above] {$z$};
+    \draw[->] (0.5,1) -- (-1.5,1) node[below]{$B_z$};
+    \node[right] at (-0.1,0.8) {$0$};
+
+    \drawCylinder{(1,1)}
+    \drawVectorAxes{(3.5,1)}
+    % Ventaglio che si chiude
+    \foreach \ang in {-30,-15,0,15,30}
+        \draw[->, dashed] (3.5,1) -- ($(3.5,1)+({cos(\ang)},{sin(\ang)})$);
+    \draw[->] (4.6,1.5) arc (30:10:1);
+    \draw[->] (4.6,0.5) arc (-30:-10:1);
+
+    % Sequenza
+    \draw (0,-1.5) node[left]{$RF$} -- (0.4,-1.5) -- (0.4,-1.1) -- (0.8,-1.1) -- (0.8,-1.5) -- (4,-1.5); 
+    \draw (0,-2.4) node[left]{$G_z$} -- (0.8,-2.4) -- (0.8,-2.7) -- (2,-2.7) -- (2, -2.4) node[above]{$t_2$} -- (2.2, -2.4) -- (2.2, -2.1) node[above]{$t_3$} -- (3.5,-2.1) node[above]{$t_4$} -- (3.5,-2.4) -- (4,-2.4);
+
+\draw[domain=0:4, samples=300] 
+plot (\x, {
+    (\x < 0.8)*(-3.3) +
+    (\x >= 0.8 && \x < 2.2)*(-3.3 + 0.4*exp(-4*(\x-0.8))*cos(1500*(\x-0.8))) +
+    (\x >= 2.2 && \x <= 3.5)*(-3.3 + 0.5*exp(-6*abs(\x-2.85))*cos(2000*(\x-2.85))) +
+    (\x > 3.5)*(-3.3)
+});
+\end{tikzpicture}

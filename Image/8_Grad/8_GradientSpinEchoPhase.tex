@@ -1,0 +1,46 @@
+\begin{tikzpicture}[xscale=1.2, yscale=1.5, thick]
+
+% --- Assi Temporali ---
+
+\draw[thin] (3,2) -- (0.2,2) node[left] {$G_z\!\left(t\right)$}; 
+\draw (10.5,0) -- (0.2,0)  node[left] {$\phi\!\left(t\right)$};
+
+% --- Canale RF ---
+% Impulso 90 (aperto)
+\draw (0.2, 4) node[below, left] {$RF$} -- (1,4) -- (1,4.5) -- (2,4.5) node[midway, above] {$\left(\dfrac{\pi}{2}\right)_{x'}$} -- (2,4);
+% Impulso 180 (aperto)
+\draw (2,4) -- (4.8,4) -- (4.8,5) -- (5.2,5) node[above] {$\left(\pi\right)_{x'}$} -- (5.2,4) -- (10.5, 4);
+
+% --- Canale Gradiente Gz ---
+% Primo gradiente
+\draw (3,2) -- (3,2.5) -- (4,2.5) node[midway, above] {$G_z$} -- (4,2) -- (6,2);
+% Secondo gradiente
+\draw (6,2) -- (6,2.5) -- (9,2.5) node[midway, above] {$G_z$} -- (9,2) -- (10.5, 2);
+
+% --- Evoluzione della FASE phi(t) ---
+% 1. Fase zero fino al primo gradiente
+\draw[blue, very thick] (1.5,0) -- (3,0);
+% 2. Accumulo fase negativa durante Gz1 (pendenza -0.5)
+\draw[blue, very thick] (3,0) -- (4,-0.5);
+% 3. Fase costante fino a metà dell'impulso pi (t_ref = 5)
+\draw[blue, very thick] (4,-0.5) -- (5,-0.5);
+% 4. EFFETTO IMPULSO PI: inversione istantanea della fase (-0.5 -> +0.5)
+\draw[blue, dashed, thin] (5,-0.5) -- (5,0.5);
+% 5. Fase costante fino all'inizio di Gz2
+\draw[blue, very thick] (5,0.5) -- (6,0.5);
+% 6. Decadimento durante Gz2: passa per lo ZERO a T_E=7.5
+% Pendenza identica alla prima: (0.5 - 0) / (6 - 7.5) = -0.33
+\draw[blue, very thick] (6,0.5) -- (7.5,0) -- (9,-0.5);
+% 7. Fase costante dopo Gz2
+\draw[blue, very thick] (9,-0.5) -- (10.5,-0.5);
+
+% --- Linee tratteggiate di riferimento e Label ---
+\draw[dashed, thin] (1.5,4.5) -- (1.5,-0.1) node[below] {$t_0$};
+\draw[dashed, thin] (3,2.5) -- (3,-0.1) node[below] {$t_1$};
+\draw[dashed, thin] (4,2.5) -- (4,-0.1) node[below] {$t_2$};
+\draw[dashed, thin] (5,5) -- (5,2) node[below right] {$t_{ref}$};
+\draw[dashed, thin] (6,2.5) -- (6,-0.1) node[below] {$t_3$};
+\draw[dashed, thin] (7.5,2.5) -- (7.5,0) node[below right] {$T_E$};
+\draw[dashed, thin] (9,2.5) -- (9,-0.1) node[below] {$t_4$};
+
+\end{tikzpicture}

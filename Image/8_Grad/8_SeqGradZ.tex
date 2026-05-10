@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+  % Traccia RF (Radiofrequenza)
+  % Posizionamento dell'etichetta RF a sinistra
+  \node at (-1.2, 2) {RF};
+  % Disegno della traccia RF con impulso a scalino
+  \draw[thick] (-0.5, 2) -- (0.5, 2) -- (0.5, 3) -- (1.5, 3) -- (1.5, 2) -- (6, 2);
+  % Etichetta dell'impulso RF sopra il rettangolo
+  \node[above] at (1, 3) {$(\frac{\pi}{2})_{x'}$};
+
+  % Traccia Gz(t) (Gradiente sull'asse z nel tempo)
+  % Posizionamento dell'etichetta Gz(t) a sinistra
+  \node at (-1.2, 0) {$G_z(t)$};
+  % Disegno della traccia del gradiente con impulso a scalino negativo
+  \draw[thick] (-0.5, 0) -- (3.5, 0) -- (3.5, -0.8) -- (4.5, -0.8) -- (4.5, 0) -- (6, 0);
+
+  % Allineamento temporale e etichette
+  % Linea tratteggiata per allineare il centro dell'impulso RF con t0
+  \draw[dashed] (1, 2) -- (1, 0);
+  % Etichetta temporale t0 sulla traccia del gradiente
+  \node[below] at (1, 0) {$t_0$};
+  % Etichetta temporale t1 all'inizio dell'impulso negativo
+  \node[above left] at (3.5, 0) {$t_1$};
+  % Etichetta temporale t2 alla fine dell'impulso negativo
+  \node[above right] at (4.5, 0) {$t_2$};
+  % Etichetta dell'ampiezza del gradiente negativo sotto l'impulso
+  \node[below] at (4, -0.8) {$-G_z$};
+
+\end{tikzpicture}

@@ -1,0 +1,90 @@
+\begin{tikzpicture}[
+    pulse/.style={very thick},
+    base/.style={very thick},
+    dur/.style={<->, thick, blue},
+    vfield/.style={blue, very thick, -Stealth}
+]
+
+%--------------------
+% Parametri
+%--------------------
+\def\H{1.2}        % altezza totale blocco
+\def\h{0.6}        % H/2
+
+% Livelli di base (zero)
+\def\rf{7.5}
+\def\gz{5}
+\def\gy{2.5}
+\def\gx{0}
+
+%--------------------
+% Linee di base
+%--------------------
+\foreach \y/\lab in {
+  \rf/{$\mathrm{RF}$},
+  \gz/{$G_z\!\left(t\right)$},
+  \gy/{$G_y\!\left(t\right)$},
+  \gx/{$G_x\!\left(t\right)$}
+}{
+  \node[left] at (-0.4,\y) {\lab};
+}
+
+%--------------------
+% RF pi/2
+%--------------------
+\draw[pulse]
+  (0, \rf) -- (2,\rf) -- (2,\rf+0.6) --
+  (4,\rf+0.6) -- (4,\rf) -- (14, \rf);
+
+\node at (3,\rf+1.2) {$\left(\dfrac{\pi}{2}\right)_{x'}$};
+
+%--------------------
+% Gz: positivo e negativo
+%--------------------
+\draw[pulse]
+  (0,\gz) -- (5,\gz)--(5,\gz-\h) rectangle (7,\gz+\h) -- (7,\gz) -- (14, \gz);
+
+\node[left] at (5.1,\gz+\h-0.1) {$G_z$};
+
+% Linee interne ±
+\foreach \y in {-0.4,-0.2,0,0.2,0.4} {
+  \draw (5,\gz+\y) -- (7,\gz+\y);
+}
+
+% Freccia centrata su zero
+\draw[vfield] (6,\gz-\h-0.4) -- (6,\gz+\h+0.4);
+
+% Durata
+\draw[dur] (5,\gz-\h-0.5) -- (7,\gz-\h-0.5)
+  node[midway, below] {$\tau_z$};
+
+%--------------------
+% Gy: positivo e negativo
+%--------------------
+\draw[pulse]
+  (0,\gy) -- (5,\gy) -- (5,\gy-\h) rectangle (8,\gy+\h) -- (8,\gy) -- (14, \gy);
+
+\node[left] at (5.1,\gy+\h-0.1) {$G_y$};
+
+\foreach \y in {-0.4,-0.2, 0,0.2,0.4} {
+  \draw (5,\gy+\y) -- (8,\gy+\y);
+}
+
+\draw[vfield] (6.5,\gy-\h-0.4) -- (6.5,\gy+\h+0.4);
+
+\draw[dur] (5,\gy-\h-0.5) -- (8,\gy-\h-0.5)
+  node[midway, below] {$\tau_y$};
+
+%--------------------
+% Gx (solo positivo, come in figura)
+%--------------------
+\draw[pulse]
+  (0,\gx) -- (9,\gx) -- (9,\gx+0.8) --
+  (12,\gx+0.8) -- (12,\gx) -- (14, \gx);
+
+\node[left] at (9.1,\gx+0.5) {$G_x$};
+
+\draw[dur] (9,\gx-0.4) -- (12,\gx-0.4)
+  node[midway, below] {$\tau_x$};
+
+\end{tikzpicture}

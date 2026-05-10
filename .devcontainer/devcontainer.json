@@ -1,0 +1,12 @@
+{
+  "name": "LaTeX",
+  "image": "texlive/texlive:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "James-Yu.latex-workshop"
+      ]
+    }
+  },
+  "postCreateCommand": "tlmgr option repository https://mirror.ctan.org/systems/texlive/tlnet && tlmgr update --self"
+}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1.00, transform shape, /tikz/circuitikz/bipoles/length=1.50cm, american currents, american voltages, voltage dir=RP]
+  \coordinate (1L) at (0,3);
+  \coordinate (0L) at (0,1);
+  \coordinate (1) at (1.5,3);
+  \coordinate (0) at (1.5,1);
+  \coordinate (2) at (7.5,3);
+  \coordinate (2a) at (7.5,1);
+  \coordinate (Cable1@mid) at (4.5,3);
+  \coordinate (Cable1@in) at (2.5,3);
+  \coordinate (Cable1@out) at (6.5,3);
+  \coordinate (Cable1@ignd) at (2.5,2.5);
+  \coordinate (1_0) at (2.5,1);
+  \coordinate (14_0) at (1.5,1);
+  \coordinate (0_split0) at (2.5,0);
+  \coordinate (0_split1) at (7.5,0);
+  \draw (0L) to [V, l^=Vs, n=Vs] (1L);
+  \draw (1L) to (1);
+  \draw (0L) to (0);
+  \draw (1) to [R, l_=$R_s$, n=Rpar] (0);
+  \draw (2) to [R, l_=$R_{s}$, n=Rs] (2a);
+  \draw[] (4.55,3) node[cylinder, draw, rotate=0, minimum width=1.0cm, minimum height=4.0cm, xscale=-1.025] {};
+  \draw (4.5,3.9) node {$Z_0$};
+  \draw[-] (Cable1@in) to (Cable1@out);
+  \draw (1) to [short, i=i] (Cable1@in);
+  \draw (Cable1@out) to (2);
+  \draw (Cable1@ignd) to (1_0);
+  \draw (14_0) to (1_0);
+  \draw (1_0) to (0_split0);
+  \draw (2a) to (0_split1);
+  \draw (1) node[circ] {};
+  \draw (1_0) node[circ] {};
+  \draw (14_0) node[ocirc] {};
+  \draw (0_split0) node[ground] {};
+  \draw (0_split1) node[ground] {};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+    >=stealth,
+    thick,
+    every node/.style={font=\small}
+]
+
+% Origine
+\coordinate (O) at (0,0);
+
+% Assi
+\draw[->] (O) -- (5,0) node[right] {$k_x$};
+\draw[->] (O) -- (0,4.5) node[above] {$k_z$};
+\draw[->] (O) -- (-2.5,-2.5) node[below left] {$k_y$};
+
+% Punti lungo kx (linea orizzontale)
+\foreach \x in {-3.5,-3.0,...,4.5} {
+    \fill (\x,1) circle (2.5pt);
+}
+
+\end{tikzpicture}

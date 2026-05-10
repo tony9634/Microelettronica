@@ -1,0 +1,31 @@
+\begingroup
+    \setlength{\parindent}{0pt}
+    \centering % Centra la griglia nella pagina
+    
+    \foreach \immagine in {
+        spin_0001.eps, spin_0026.eps, spin_0051.eps, spin_0076.eps,
+        spin_0101.eps, spin_0126.eps, spin_0151.eps, spin_0176.eps,
+        spin_0201.eps, spin_0226.eps, spin_0251.eps, spin_0276.eps,
+        spin_0301.eps, spin_0326.eps, spin_0351.eps, spin_0376.eps,
+        spin_0401.eps, spin_0426.eps, spin_0451.eps, spin_0476.eps,
+        spin_0501.eps, spin_0526.eps, spin_0551.eps, spin_0576.eps,
+        spin_0601.eps, spin_0626.eps, spin_0651.eps, spin_0676.eps,
+        spin_0701.eps, spin_0726.eps, spin_0751.eps, spin_0776.eps,
+        spin_0801.eps, spin_0826.eps, spin_0851.eps, spin_0876.eps,
+        spin_0901.eps, spin_0926.eps, spin_0951.eps, spin_0976.eps%
+    } {%
+        \begin{adjustbox}{scale=0.16, max width=\textwidth, keepaspectratio}
+        \includegraphics[]{media/7_MRISignal/MultiSpinEcho/\immagine}%
+        \end{adjustbox}%
+        \hspace{0.01\textwidth}%
+        % LaTeX gestisce automaticamente il salto pagina qui
+    }
+
+    \vspace{10pt} % Spazio prima della didascalia
+    
+    % Questa riga crea la didascalia numerata per l'intero blocco
+    \captionsetup{hypcap=false} % Disabilita l'opzione per evitare il warning
+    \captionof{figure}{Evoluzione temporale della configurazione di spin per multi-echo.}%
+    \label{fig:MultiSpinEchoFrame}
+
+\endgroup

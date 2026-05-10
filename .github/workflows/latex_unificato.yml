@@ -1,0 +1,84 @@
+name: Unisci e Prepara Documento LaTeX (ZIP)
+
+on:
+  workflow_dispatch: # esecuzione manuale dalla UI di GitHub
+
+jobs:
+  unisci_latex:
+    runs-on: ubuntu-latest
+
+    env:
+      SCRIPT_PATH: ./Script/unisci_tex.py
+      MAIN_FILE: ./main.tex
+      OUTPUT_DIR: output_tex_unito
+      ZIP_NAME: latex_unificato.zip
+
+    steps:
+      - name: Checkout del codice
+        uses: actions/checkout@v4
+        # Se usi submodules, abilita:
+        # with:
+        #   submodules: recursive
+
+      - name: Installazione dipendenze di sistema (Ghostscript + TeX Live)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghostscript
+          sudo apt-get install -y \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-pictures \
+            texlive-science
+
+      - name: Prepara requirements.txt
+        run: |
+          echo "Pillow" > requirements.txt
+          echo "PyMuPDF" >> requirements.txt
+
+      - name: Setup Python (con cache pip)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Installazione Librerie Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Esecuzione dello script di unione e conversione
+        run: |
+          echo "Esecuzione dello script $GITHUB_WORKSPACE/${{ env.SCRIPT_PATH }}"
+          python ${{ env.SCRIPT_PATH }} ${{ env.MAIN_FILE }} --output_dir ${{ env.OUTPUT_DIR }}
+
+      - name: Verifica Struttura di Output
+        run: |
+          echo "Contenuto della cartella di output:"
+          ls -R ${{ env.OUTPUT_DIR }} || true
+          if [ -f "${{ env.OUTPUT_DIR }}/unificazione.log" ]; then
+            echo "--- Log di Unificazione ---"
+            cat "${{ env.OUTPUT_DIR }}/unificazione.log"
+            echo "--------------------------"
+          else
+            echo "Nota: File di log non trovato (non è obbligatorio)."
+          fi
+
+      - name: Creazione dell'archivio ZIP
+        run: |
+          if [ -d "${{ env.OUTPUT_DIR }}" ]; then
+            zip -r "${{ env.ZIP_NAME }}" "${{ env.OUTPUT_DIR }}"
+            echo "ZIP creato: ${{ env.ZIP_NAME }}"
+          else
+            echo "Errore: La cartella ${{ env.OUTPUT_DIR }} non esiste. Impossibile creare lo ZIP."
+            exit 1
+          fi
+
+      - name: Caricamento dell'archivio ZIP (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ZIP_NAME }}
+          path: ${{ env.ZIP_NAME }}
+          retention-days: 7

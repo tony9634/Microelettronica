@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth]
+
+% Parametri
+\def\R{2.2}     % raggio
+\def\H{5}       % altezza
+\def\E{0.5}     % schiacciamento ellisse
+
+% Corpo del cilindro
+\shade[left color=blue!70!black, right color=blue!40!black]
+  (-\R,0) -- (-\R,\H)
+  arc[start angle=180,end angle=0,x radius=\R,y radius=\E]
+  -- (\R,0)
+  arc[start angle=0,end angle=180,x radius=\R,y radius=\E]
+  -- cycle;
+
+% Base inferiore
+\shade[bottom color=blue!80!black, top color=blue!50!black]
+  (0,0) ellipse[x radius=\R, y radius=\E];
+
+% Superficie superiore
+\shade[top color=blue!30, bottom color=blue!60!black]
+  (0,\H) ellipse[x radius=\R, y radius=\E];
+
+% Asse verticale tratteggiato
+\draw[dashed, line width=1.2pt]
+  (0,-1) -- (0,\H+1);
+
+% Freccia superiore
+\draw[->, line width=1.4pt]
+  (0,\H) -- (0,\H+2);
+
+% Freccia inferiore
+\draw[line width=1.4pt]
+  (0,-1.8) -- (0,0);
+
+\end{tikzpicture}

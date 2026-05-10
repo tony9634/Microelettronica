@@ -1,0 +1,31 @@
+\begin{tikzpicture}[line cap=round]
+  % --- Stili ---
+  \tikzset{
+    axis/.style={black, line width=2pt, ->, >=Stealth},
+    maincircle/.style={draw=blue!80!black, line width=2pt},
+    smallring/.style={draw=blue!80!black, line width=1.6pt}
+  }
+
+  % --- Assi ---
+  \draw[axis] (-5,0) -- (5.2,0) node[below right=-6pt, below=10pt] {$x$};
+  \draw[axis] (0,-5) -- (0,5.6) node[above=-6pt, left=4pt] {$y$};
+
+  % --- Cerchio principale ---
+  \def\R{3} % raggio del cerchio
+  \draw[maincircle] (0,0) circle[radius=\R];
+
+  % --- Piccole frecce lungo la circonferenza (senso antiorario) ---
+  % Archi corti con freccia alla fine, a tre posizioni
+  \foreach \a/\b in {35/55, 130/150, 245/265}{
+    \draw[blue!80!black, line width=2pt, ->]
+      ({\R*cos(\a)}, {\R*sin(\a)})
+        arc[start angle=\a, end angle=\b, radius=\R];
+  }
+
+  % --- "Bersaglio" al centro: anello + punto ---
+  \draw[smallring] (0,0) circle[radius=0.35];
+  \fill[blue!80!black] (0,0) circle[radius=0.09];
+
+  % --- Etichetta z vicino al centro ---
+  \node[black] at (0.35,-0.35) {$z$};
+\end{tikzpicture}

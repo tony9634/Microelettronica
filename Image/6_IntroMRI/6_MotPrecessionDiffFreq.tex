@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0,
+    axis/.style={line width=1.4pt,black,->},
+    vec/.style={line width=1.4pt,blue!70,->},
+    bzero/.style={line width=2pt,red!80,->},
+    dashedring/.style={dash pattern=on 6pt off 4pt, line width=1.4pt, draw=black!70}
+]
+
+% Assi
+\draw[axis] (0,0) -- (5,0) node[black, below right] {$y$};
+\draw[axis] (0,0) -- (-2,-3) node[black, below left] {$x$};
+\draw[axis] (0,0) -- (0,6) node[black, above] {$z$};
+
+% Vettore B0 lungo z
+\draw[bzero] (0,0) -- (0,5) node[midway,xshift=15pt,above=2pt] {$\mathbf{B_0}$};
+
+% Ellissi tratteggiate centrate sull'asse z
+\draw[dashedring] (0,2) ellipse (4 and 0.5);
+\draw[dashedring] (0,4) ellipse (2 and 0.25);
+
+% Vettori blu inclinati verso ellissi
+\draw[vec] (0,0) -- (4,1.95);
+\draw[vec] (0,0) -- (2.0,4.0);
+
+\end{tikzpicture}

@@ -1,0 +1,95 @@
+\begin{tikzpicture}[>=stealth]
+
+    % --- Configurazione Prospettiva ---
+    % k = fattore di accorciamento, alpha = angolo asse y'
+    \def\k{0.5} 
+    \def\alpha{30} % Angolo asse y' per la prospettiva richiesta
+
+    % Definizione dei vettori di base (assonometria cavalliera modificata)
+    \tikzset{
+        x axis/.style={black, ->, thick},
+        y axis/.style={black, ->, thick},
+        z axis/.style={black, ->, thick},
+        point/.style={circle, fill, inner sep=1pt}
+    }
+
+    % --- Coordinate di proiezione 3D -> 2D ---
+    % x_3d -> (1,0), y_3d -> (k*cos(alpha), k*sin(alpha)), z_3d -> (0,1)
+    
+    % --- Parametri Cilindro (Valori 3D) ---
+    \def\R{1.5}       % Raggio
+    \def\h{2.2}       % Metà altezza (z0)
+
+    % --- Definizione Colori ---
+    % Un blu più ricco per il corpo, un blu chiaro per le luci
+    \colorlet{cylinderbody}{blue!80!black}
+    \colorlet{cylinderlight}{blue!20!white}
+    \colorlet{cylindertop}{blue!40!white}
+
+
+    % ==========================================================
+    % --- Disegno del Cilindro Migliorato ---
+    % ==========================================================
+
+    % 1. Superficie Laterale con Sfumatura Complessa per Effetto 3D
+    % Usiamo una sfumatura lineare a 3 colori per simulare la luce che colpisce il lato
+    \filldraw[
+        draw=blue!50!black, thick,
+        left color=cylinderbody!90!black,   % Ombra profonda a sinistra
+        right color=cylinderbody!80,        % Colore base a destra
+        middle color=cylinderlight!80!blue, % Luce speculare al centro-destra
+        shading angle=10                    % Angolo per far sembrare la luce inclinata
+    ] 
+        (\R, -\h) -- (\R, \h) arc (0:-180:{\R} and {\R*\k}) -- (-\R, -\h) arc (-180:0:{\R} and {\R*\k}) -- cycle;
+
+    % 2. Tappo Superiore con Sfumatura Radiale
+    % Una sfumatura radiale dal centro chiaro verso i bordi scuri simula un tappo piano ben illuminato
+    \filldraw[
+        draw=blue!50!black, thick,
+        inner color=cylindertop!60,         % Centro più chiaro
+        outer color=cylinderbody!90,        % Bordo più scuro
+        shading=radial
+    ] 
+        (0,\h) ellipse ({\R} and {\R*\k});
+
+    % 4. Linea di contorno della base (solo parte visibile davanti)
+    \draw[blue!50!black, thick] (-\R, -\h) arc (-180:0:{\R} and {\R*\k});
+
+
+    % ==========================================================
+    % --- Disegno degli assi (Parte 2: Davanti/Sopra) ---
+    % ==========================================================
+
+    % Asse Z superiore (visibile), continuo con freccia
+    \draw[ ->, thick] (0, \h) -- (0, 5) node[left] {$z$};
+
+    % Assi X e Y esterni finali con frecce
+    \draw[ ->, thick] (1.5,0) -- (6,0) node[below] {$x'$};
+    \draw[ ->, thick] ({\k*4*cos(\alpha)}, {\k*4*sin(\alpha)}) -- ({\k*6*cos(\alpha)}, {\k*6*sin(\alpha)}) node[below] {$y'$};
+
+
+    % ==========================================================
+    % --- Etichette Punti ---
+    % ==========================================================
+    \node[anchor=south west, xshift=2pt, yshift=-1pt] at (0,\h) {\Large $z_0$};
+    \node[anchor=north west, xshift=2pt, yshift=1pt] at (0,-\h) {\large $-z_0$};
+    % ==========================================================
+    % --- Disegno degli assi (Parte 1: Dietro il cilindro) ---
+    % ==========================================================
+    
+    % Asse Z inferiore (da -z0 a giù), continuo
+    \draw[ thick] (0, -4.5) -- (0, -\h);
+    % Asse Z interno (tratteggiato da -z0 a z0)
+    \draw[ thick, dashed] (0, -\h) -- (0, \h);
+
+    % Assi X e Y interni/dietro (da origine a bordo interno)
+    % Asse x' (destra)
+    \draw[ thick, dashed] (-1.5,0) -- (1.5,0);
+    % Asse y' (inclinato)
+    \draw[thick, dashed] ({-\k*4*cos(\alpha)}, {-\k*4*sin(\alpha)}) -- ({\k*4*cos(\alpha)}, {\k*4*sin(\alpha)});
+    
+    % Assi X e Y esterni (sinistra/basso, continui)
+    \draw[ thick] (-\R,0) -- (-4,0);
+    \draw[ thick] (({-\k*4*cos(\alpha)}, {-\k*4*sin(\alpha)}) -- ({-\k*7*cos(\alpha)}, {-\k*7*sin(\alpha)});
+
+\end{tikzpicture}

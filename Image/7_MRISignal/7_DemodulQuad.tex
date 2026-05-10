@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+    node distance=1.5cm and 2cm,
+    block/.style={draw, rectangle, minimum width=1.2cm, minimum height=1cm, thick, font=\bfseries\Large},
+    mixer/.style={draw, circle, minimum size=0.8cm, thick, inner sep=0pt},
+    arrow/.style={-Stealth, thick}
+]
+
+    % --- Ingressi ---
+    \node (input) {\huge $s(t)$};
+
+    % --- Mixer (Moltiplicatori) ---
+    % Mixer superiore
+    \node [mixer, right=2cm of input, yshift=2cm] (mix1) {};
+    \draw [thick] (mix1.north west) -- (mix1.south east);
+    \draw [thick] (mix1.north east) -- (mix1.south west);
+    
+    % Mixer inferiore
+    \node [mixer, right=2cm of input, yshift=-2cm] (mix2) {};
+    \draw [thick] (mix2.north west) -- (mix2.south east);
+    \draw [thick] (mix2.north east) -- (mix2.south west);
+
+    % --- Connessione Ingresso a Mixer ---
+    \draw [thick] (input.east) -- ++(0.8,0) |- (mix1.west);
+    \draw [thick] (input.east) -- ++(0.8,0) |- (mix2.west);
+
+    % --- Oscillatori Locali ---
+    \node [above=1cm of mix1] (lo1) {\huge $\sin(\omega_0 t)$};
+    \draw [arrow] (lo1) -- (mix1);
+    
+    \node [below=1cm of mix2] (lo2) {\huge $\cos(\omega_0 t)$};
+    \draw [arrow] (lo2) -- (mix2);
+
+    % --- Blocco Sfasatore (pi/2) ---
+    \node [block, minimum width=0.8cm] (phase) at ($(mix1)!0.5!(mix2)$) {\huge $\dfrac{\pi}{2}$};
+    \draw [thick] (mix1) -- (phase);
+    \draw [thick] (phase) -- (mix2);
+
+    % --- Filtri Passa-Basso (LPF) ---
+    \node [block, right=1.5cm of mix1] (lpf1) {LPF};
+    \node [block, right=1.5cm of mix2] (lpf2) {LPF};
+
+    \draw [arrow] (mix1) -- (lpf1);
+    \draw [arrow] (mix2) -- (lpf2);
+
+    % --- Uscite ---
+    \node [right=1.5cm of lpf1] (out1) {\huge $\cos(\delta\omega_0)$};
+    \node [right=1.5cm of lpf2] (out2) {\huge $\sin(\delta\omega_0)$};
+
+    \draw [thick] (lpf1) -- (out1);
+    \draw [thick] (lpf2) -- (out2);
+
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=stealth]
+
+    % --- Impostazioni Colori ---
+    \def\axiscolor{black}
+    \def\deltacolor{red!90!black}
+    \def\filtercolor{blue!40!black}
+
+    % --- Assi ---
+    % Asse Orizzontale (f)
+    \draw[thick, ->, \axiscolor] (-6.5,0) -- (6.5,0) node[below right, black] {\Large $f$};
+    % Asse Verticale (S(f))
+    \draw[thick, ->, \axiscolor] (0,0) -- (0,5.5) node[left, black] {\Large $S(f)$};
+
+    % --- Filtro (Rettangolo) ---
+    % Disegnato dietro le delta per chiarezza
+    \draw[thick, \filtercolor] (-3.2,0) -- (-3.2,2.8) -- (3.2,2.8) -- (3.2,0);
+
+    % --- Delta di Dirac (Frecce Rosse) ---
+    % Delta esterne (più alte)
+    \draw[ultra thick, ->, \deltacolor] (5.2,0) -- ++(0,1.2);
+    \draw[ultra thick, ->, \deltacolor] (-5.2,0) -- ++(0,1.2);
+    
+    % Delta interne (più basse, dentro il filtro)
+    \draw[ultra thick, ->, \deltacolor] (1.8,0) -- ++(0,2.2);
+    \draw[ultra thick, ->, \deltacolor] (-1.8,0) -- ++(0,2.2);
+
+    % --- Etichette (Labels) ---
+    % Utilizziamo font di dimensioni adeguate e posizionamento relativo
+    
+    % Esterna Destra
+    \node[below=3pt, font=\Large] at (5.2,0) {$2f_0 + \delta f_0$};
+    % Esterna Sinistra
+    \node[below=3pt, font=\Large] at (-5.2,0) {$-2f_0 - \delta f_0$};
+    
+    % Interna Destra
+    \node[below=3pt, font=\Large] at (1.8,0) {$\delta f_0$};
+    % Interna Sinistra
+    \node[below=3pt, font=\Large] at (-1.8,0) {$-\delta f_0$};
+
+\end{tikzpicture}
